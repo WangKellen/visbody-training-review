@@ -358,7 +358,7 @@ function actionCard(action,index,last) {
     '<div class="row-tools">'+button('上移','move-up','data-index="'+index+'" '+(index===0?'disabled':''))+button('下移','move-down','data-index="'+index+'" '+(last?'disabled':''))+button('移除','delete-action','data-index="'+index+'"')+'</div></div>'+
     '<div class="panel-body">'+(guide?'<details class="unit"><summary>安装示意</summary>'+
       (guide.image?'<img width="150" alt="安装示意" src="'+(guide.image.startsWith('https://')?esc(guide.image):photo(guide.image))+'">':'')+
-      (guide.video?.startsWith('https://')?'<a href="'+esc(guide.video)+'" target="_blank" rel="noopener">观看安装示意视频</a>':'')+'</details>':'')+(noLoad?'<p class="unit meta">阻力在训练时调节</p>':
+      (guide.video?.startsWith('https://')?'<a href="'+esc(guide.video)+'" target="_blank" rel="noopener">观看安装示意视频</a>':'')+'</details>':'')+(noLoad?'':
       '<label class="unit">配重单位 <select data-field="unit" aria-label="配重单位"><option value="rm">RM</option><option value="kg" '+(kg?'selected':'')+'>kg</option></select></label>')+
     '<div class="set-row set-labels'+(noLoad?' no-load':'')+'" aria-hidden="true"><span>组</span>'+
       (noLoad?'':'<span>模式</span><span>配重 '+(kg?'kg':'RM')+'</span>')+'<span>次数</span><span>休息秒</span><span></span></div>'+

@@ -144,7 +144,8 @@
       "category": "力量",
       "image": "ms-s-row.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "lat",
@@ -153,7 +154,8 @@
       "category": "力量",
       "image": "ms-s-lat.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "chop",
@@ -162,7 +164,8 @@
       "category": "力量",
       "image": "ms-s-chop.jpg",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "curl",
@@ -171,7 +174,8 @@
       "category": "力量",
       "image": "ms-s-curl.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "press",
@@ -180,7 +184,8 @@
       "category": "力量",
       "image": "ms-s-stand.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "kneel",
@@ -189,7 +194,8 @@
       "category": "普拉提",
       "image": "ms-p-kneel.jpg",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "side",
@@ -198,7 +204,8 @@
       "category": "普拉提",
       "image": "ms-p-side.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "plank",
@@ -207,7 +214,8 @@
       "category": "普拉提",
       "image": "ms-p-plank.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "cardio",
@@ -216,7 +224,8 @@
       "category": "有氧",
       "image": "ms-w-front.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "db_bent_row",
@@ -225,7 +234,8 @@
       "category": "力量",
       "image": "ex/db_bent_row.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "db_one_arm_row",
@@ -234,7 +244,8 @@
       "category": "力量",
       "image": "ex/db_one_arm_row.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "band_kneel_pulldown",
@@ -243,7 +254,8 @@
       "category": "力量",
       "image": "ex/band_kneel_pulldown.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "db_seated_press",
@@ -252,7 +264,8 @@
       "category": "力量",
       "image": "ex/db_seated_press.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "db_lateral_raise",
@@ -261,7 +274,8 @@
       "category": "力量",
       "image": "ex/db_lateral_raise.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "goblet_squat",
@@ -270,7 +284,8 @@
       "category": "力量",
       "image": "ex/goblet_squat.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "bird_dog",
@@ -279,7 +294,8 @@
       "category": "普拉提",
       "image": "ex/bird_dog.webp",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "band_ext_rotation",
@@ -288,7 +304,8 @@
       "category": "拉伸康复",
       "image": "ex/band_ext_rotation.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "band_pull_apart",
@@ -297,7 +314,8 @@
       "category": "拉伸康复",
       "image": "ex/band_pull_apart.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "thoracic_rotation",
@@ -306,7 +324,8 @@
       "category": "拉伸康复",
       "image": "ex/thoracic_rotation.webp",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "jumping_jack",
@@ -315,7 +334,8 @@
       "category": "有氧",
       "image": "ex/jumping_jack.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "air_bike",
@@ -324,7 +344,8 @@
       "category": "有氧",
       "image": "ex/air_bike.webp",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "row_close",
@@ -333,7 +354,8 @@
       "category": "力量",
       "image": "ms-s-row.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "lat_reverse",
@@ -342,7 +364,8 @@
       "category": "力量",
       "image": "ms-s-lat.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "chop_high",
@@ -351,7 +374,8 @@
       "category": "力量",
       "image": "ms-s-chop.jpg",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "curl_single",
@@ -360,7 +384,8 @@
       "category": "力量",
       "image": "ms-s-curl.jpg",
       "reps": 12,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "kneel_single",
@@ -369,7 +394,8 @@
       "category": "普拉提",
       "image": "ms-p-kneel.jpg",
       "reps": 10,
-      "restricted": false
+      "restricted": false,
+      "status": "active"
     },
     {
       "id": "rowing_warmup",
@@ -378,7 +404,8 @@
       "category": "有氧",
       "image": "ms-w-front.jpg",
       "reps": 12,
-      "restricted": true
+      "restricted": true,
+      "status": "active"
     },
     {
       "id": "rowing_interval",
@@ -387,7 +414,8 @@
       "category": "有氧",
       "image": "ms-w-front.jpg",
       "reps": 12,
-      "restricted": true
+      "restricted": true,
+      "status": "active"
     }
   ],
   "assessments": {
@@ -467,5 +495,70 @@
       ]
     }
   },
-  "installationGuides": {"row":{"id":"收起/双手柄","image":"ms-s-row.jpg"},"lat":{"id":"收起/长杆","image":"ms-s-lat.jpg"},"chop":{"id":"收起/单手柄","image":"ms-s-chop.jpg"},"curl":{"id":"收起/双手柄","image":"ms-s-row.jpg"},"press":{"id":"收起/双手柄","image":"ms-s-row.jpg"},"kneel":{"id":"展开并锁定/脚踏板 + 软垫","image":"ms-p-kneel.jpg"},"side":{"id":"展开并锁定/脚环","image":"ms-p-side.jpg"},"plank":{"id":"展开并锁定/软垫","image":"ms-p-plank.jpg"},"cardio":{"id":"/划船座","image":"training-cardio-row.webp"},"row_close":{"id":"收起/双手柄","image":"ms-s-row.jpg"},"lat_reverse":{"id":"收起/长杆","image":"ms-s-lat.jpg"},"chop_high":{"id":"收起/单手柄","image":"ms-s-chop.jpg"},"curl_single":{"id":"收起/单手柄","image":"ms-s-chop.jpg"},"kneel_single":{"id":"展开并锁定/脚踏板 + 软垫","image":"ms-p-kneel.jpg"},"rowing_warmup":{"id":"/划船座","image":"training-cardio-row.webp"},"rowing_interval":{"id":"/划船座","image":"training-cardio-row.webp"}}
+  "installationGuides": {
+    "row": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "lat": {
+      "id": "收起/长杆",
+      "image": "ms-s-lat.jpg"
+    },
+    "chop": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "curl": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "press": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "kneel": {
+      "id": "展开并锁定/脚踏板 + 软垫",
+      "image": "ms-p-kneel.jpg"
+    },
+    "side": {
+      "id": "展开并锁定/脚环",
+      "image": "ms-p-side.jpg"
+    },
+    "plank": {
+      "id": "展开并锁定/软垫",
+      "image": "ms-p-plank.jpg"
+    },
+    "cardio": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    },
+    "row_close": {
+      "id": "收起/双手柄",
+      "image": "ms-s-row.jpg"
+    },
+    "lat_reverse": {
+      "id": "收起/长杆",
+      "image": "ms-s-lat.jpg"
+    },
+    "chop_high": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "curl_single": {
+      "id": "收起/单手柄",
+      "image": "ms-s-chop.jpg"
+    },
+    "kneel_single": {
+      "id": "展开并锁定/脚踏板 + 软垫",
+      "image": "ms-p-kneel.jpg"
+    },
+    "rowing_warmup": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    },
+    "rowing_interval": {
+      "id": "/划船座",
+      "image": "training-cardio-row.webp"
+    }
+  }
 }
