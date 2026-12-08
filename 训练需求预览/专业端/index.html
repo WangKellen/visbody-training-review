@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisBody · 专业端原型</title>
+<style>
+  :root{color-scheme:light;--ink:#151f3b;--muted:#52617a;--line:#dce3ee;--blue:#0065df;--pale:#eaf2ff;--bg:#f0f3f8;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #4589e8;outline-offset:2px}button,a,summary{touch-action:manipulation}
+  .app{height:100dvh;max-width:440px;margin:auto;background:#fafbfe;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 0 40px #111e3612}
+  header{padding:10px 16px;min-height:55px;display:grid;grid-template-columns:65px minmax(0,1fr) 65px;align-items:center;text-align:center;border-bottom:1px solid var(--line);background:#fff}
+  .link{padding:6px 3px;background:none;border:0;color:var(--blue);font-size:13px}.back{text-align:left}.reset{text-align:right}
+  main{min-width:0;overflow:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#c9d3e3 transparent}h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.25;font-weight:740}h2{font-size:15px;margin:20px 0 8px}h3{font-size:14px}small,.meta{font-size:12px;color:var(--muted)}.heading .meta{margin-top:4px}
+  .card,.task,.summary{width:100%;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;text-align:left}.card+.card,.task+.task{margin-top:8px}
+  .task{display:flex;gap:10px;align-items:center}.task:hover{border-color:#8eb4e8}.task-body{flex:1;min-width:0}.task strong,.task small{display:block}.task small{margin-top:2px}.arrow{color:#6f7c94;font-size:21px}.avatar{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:#e9f0fc;color:#294c84;font-weight:700}
+  .status{display:inline-flex;align-items:center;background:#fff2d8;color:#795314;font-size:11px;font-weight:650;padding:3px 8px;border-radius:99px;margin-top:7px}.status.done{background:#e2f6ee;color:#056244}.status.hold{background:#eef1f6;color:#485972}
+  .summary{margin-top:12px;background:var(--pale);border:0}.summary strong{font-size:14px}.summary p{margin-top:2px;font-size:13px}.person{margin:13px 0 0;display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.person .link{margin-left:auto;white-space:nowrap}
+  .comparison{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:3px 0 5px;font-size:14px}.comparison .old{color:var(--muted)}.change{font-size:13px;margin-top:4px}.change-list{display:grid;gap:7px}.pick{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.pick:hover{border-color:#8eb4e8}.pick[aria-pressed=true]{color:var(--muted);background:#f4f6fa}.pick[aria-pressed=true] .comparison{text-decoration:line-through}.choice{min-width:2.7em;text-align:center;color:#086040;background:#e4f6ef;border-radius:6px;font-size:12px;padding:3px 6px}.pick[aria-pressed=true] .choice{background:#e6eaf2;color:#4a5971}
+  .bodycard{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}.body{position:relative;width:104px;height:156px;background:#eff4fb;border-radius:12px}.body img{display:block;width:100%;height:100%;object-fit:contain}.dot{position:absolute;left:64%;top:23%;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#e96082;box-shadow:0 0 0 4px #e9608232}
+  .recovery-action{display:flex;justify-content:space-between;gap:10px;align-items:center}.recovery-action input{accent-color:var(--blue);height:16px;width:16px}.recovery-action span{font-size:13px}
+  dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:13px;margin:0}dt{color:var(--muted)}dd{margin:0;font-weight:600}details.card{padding:10px 12px}summary{cursor:pointer;font-weight:650}details p{margin-top:7px;color:var(--muted);font-size:13px}
+  footer:empty{display:none}footer{background:#fff;border-top:1px solid var(--line);padding:10px 16px 13px;display:grid;gap:7px}footer .buttons{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+  .btn{border:1px solid var(--line);background:#fff;font-size:13px;font-weight:650;min-height:40px;padding:7px 10px;border-radius:999px}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover:not(:disabled){filter:brightness(.96)}.secondary-link{border:0;background:none;color:var(--muted);min-height:26px;font-size:12px;text-decoration:underline}
+  @media(max-width:330px){main{padding:12px}footer{padding-inline:12px}.bodycard{grid-template-columns:82px minmax(0,1fr)}.body{width:82px;height:128px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><button class="link back" id="back" type="button">‹ 待办</button><strong>专业端</strong><button class="link reset" id="reset" type="button">重置</button></header>
+  <main id="screen"></main>
+  <footer id="actions"></footer>
+</div>
+<script>
+const tasks = {
+  outline: {
+    title:'训练大纲审核', name:'王可', avatar:'王', plan:'四周力量训练', sub:'每周训练 3 次 · 第 1 周已编排',
+    basis:'11 月 18 日体测 · 会员目标：提升力量',
+    items:[
+      ['第 1 周 · 第 1 天','上肢基础','坐姿划船 · 3 组 × 12 次 · 每侧 12 kg','动作与重量取自官方计划'],
+      ['第 1 周 · 第 2 天','下肢力量','深蹲 · 3 组 × 10 次 · 每侧 10 kg','匹配本周训练目标'],
+    ],
+  },
+  week2: {
+    title:'第 2 周计划调整', name:'一然', avatar:'陈', plan:'背部与肩胛稳定', sub:'3 项建议 · 影响下一场训练',
+    basis:'首周有 2 次同条件记录，左侧动作幅度偏小。',
+    items:[
+      ['换动作','站姿推举','肩部活动度练习','左侧动作幅度偏小'],
+      ['调顺序','单臂斜拉 · 先右后左','先左后右','这场可以分侧完成'],
+      ['延长热身','热身 5 分钟','热身 8 分钟','按当前安排增加 3 分钟'],
+    ],
+  },
+  week3: {
+    title:'第 3 周进阶审核', name:'一然', avatar:'陈', plan:'背部与肩胛稳定', sub:'1 项建议 · 影响第 3 周待练场次',
+    basis:'第 2 周有两场同类训练按计划完成，会员反馈「刚好」。',
+    items:[['增加组数','坐姿划船 · 3 组','坐姿划船 · 4 组','每侧重量和目标次数保持原安排']],
+  },
+};
+const valid = ['inbox', ...Object.keys(tasks), 'recovery', 'member'];
+const requested = new URLSearchParams(location.search).get('scene') || 'inbox';
+const initial = valid.includes(requested) ? requested : 'inbox';
+const screen = document.getElementById('screen');
+const actions = document.getElementById('actions');
+const back = document.getElementById('back');
+const profileButton = '<button class="link" type="button" data-open="member">看年表 ›</button>';
+let current = initial;
+let returnTo = 'inbox';
+let results = {};
+let omitted = {};
+let adjusting = false;
+const recoveryActions = ['站姿推举','坐姿划船','单臂斜拉'];
+
+function badge(text, tone = '') {
+  return '<span class="status '+tone+'">'+text+'</span>';
+}
+function heading(text, hint) {
+  return '<div class="heading"><h1>'+text+'</h1><p class="meta">'+hint+'</p></div>';
+}
+function person(avatar, text) {
+  return '<div class="person"><span class="avatar" aria-hidden="true">'+avatar+'</span><strong>'+text+'</strong>'+profileButton+'</div>';
+}
+function taskCard(id, avatar, name, text, status) {
+  return '<button class="task" type="button" data-open="'+id+'"><span class="avatar" aria-hidden="true">'+avatar+'</span><span class="task-body"><strong>'+name+'</strong><small>'+text+'</small>'+status+'</span><span class="arrow" aria-hidden="true">›</span></button>';
+}
+function inbox() {
+  const pending = Object.keys(tasks).length + 1 - Object.keys(results).length;
+  const rows = Object.entries(tasks).map(([id, task]) =>
+    taskCard(id, task.avatar, task.name+' · '+task.title, task.plan,
+      results[id] ? badge(results[id].label, results[id].tone) : badge('待审核'))).join('');
+  const recovery = results.recovery;
+  return heading(pending ? '今天有 '+pending+' 件待确认' : '今日待办已处理', '周教练 · 滨江训练馆')+'<h2>待办</h2>'+
+    taskCard('recovery','陈','一然 · 训练不适复核','会员已提交恢复申请',recovery ? badge(recovery.label,recovery.tone) : badge('待复核'))+
+    rows+'<h2>我的会员</h2>'+taskCard('member','陈','陈一然','健康档案 · 身体年表','');
+}
+function review(id) {
+  const task = tasks[id];
+  const exclusions = omitted[id] || new Set();
+  const result = results[id];
+  const list = task.items.map(([label, oldValue, newValue, reason], index) => {
+    const removed = exclusions.has(index);
+    const detail = '<span><strong>'+label+'</strong><span class="comparison"><span class="old">'+oldValue+'</span><span aria-hidden="true">→</span><strong>'+newValue+'</strong></span><small>依据 · '+reason+'</small></span>';
+    if (id === 'outline' || result) {
+      return '<div class="card pick">'+detail+(id === 'outline' ? '' : '<span class="choice">'+(removed ? '已去掉' : '保留')+'</span>')+'</div>';
+    }
+    return '<button class="card pick" type="button" data-toggle="'+index+'" aria-pressed="'+removed+'">'+detail+'<span class="choice">'+(removed ? '去掉' : '保留')+'</span></button>';
+  }).join('');
+  if (!result) {
+    const noneLeft = id !== 'outline' && exclusions.size === task.items.length;
+    actions.innerHTML = '<div class="buttons"><button class="btn" type="button" data-result="return">退回重生成</button><button class="btn primary" type="button" data-result="approve"'+(noneLeft ? ' disabled' : '')+'>'+
+      (exclusions.size ? '去掉 '+exclusions.size+' 项后通过' : '审核通过')+'</button></div>';
+  }
+  return heading(task.title,task.plan)+'<p class="meta">'+task.sub+'</p>'+
+    (result ? badge(result.label,result.tone) : badge('待审核'))+person(task.avatar,task.name)+
+    '<div class="summary"><strong>审核依据</strong><p>'+task.basis+'</p></div><h2>夸父'+(id==='outline' ? '生成的大纲' : '建议的调整')+'</h2><div class="change-list">'+list+'</div>'+
+    (result ? '<div class="summary" role="status">'+result.detail+'</div>' : '');
+}
+function recovery() {
+  const result = results.recovery;
+  if (adjusting) {
+    actions.innerHTML = '<div class="buttons"><button class="btn" type="button" data-result="cancel-adjust">返回</button><button class="btn primary" type="submit" form="recovery-scope">确认恢复范围</button></div>';
+    return heading('调整后恢复','一然 · 背部与肩胛稳定')+
+      '<h2>选择继续暂缓的动作</h2><form id="recovery-scope">'+recoveryActions.map((name,index) =>
+        '<label class="card recovery-action"><strong>'+name+'</strong><span><input type="checkbox" name="hold" value="'+name+'"'+(index===0?' checked':'')+'> 暂缓</span></label>'
+      ).join('')+'</form>';
+  }
+  if (!result) {
+    actions.innerHTML = '<div class="buttons"><button class="btn" type="button" data-result="hold">继续暂缓</button><button class="btn primary" type="button" data-result="resume">恢复原安排</button></div>'+
+      '<button class="secondary-link" type="button" data-result="adjust">调整后恢复</button>';
+  }
+  return heading('训练不适复核','背部与肩胛稳定')+
+    (result ? badge(result.label,result.tone) : badge('待教练确认'))+person('陈','陈一然')+
+    '<h2>训练反馈</h2><div class="card bodycard"><div class="body"><img src="body.webp" alt="人体正面，标出左肩"><span class="dot" aria-hidden="true"></span></div>'+
+    '<dl><dt>时间</dt><dd>12 月 7 日 19:24</dd><dt>动作</dt><dd>站姿推举 · 第 2 组</dd><dt>部位</dt><dd>左肩</dd><dt>程度</dt><dd>明显疼</dd></dl></div>'+
+    '<div class="summary"><strong>会员已确认缓解</strong><p>12 月 9 日 09:10 提交恢复申请</p></div>'+
+    (result ? '<div class="summary" role="status">'+result.detail+'</div>' : '');
+}
+function member() {
+  if (returnTo === 'outline') {
+    return heading('王可','滨江训练馆 · 周教练')+
+      '<h2>健康档案</h2><div class="card"><dl><dt>训练目标</dt><dd>提升力量</dd><dt>训练频率</dt><dd>每周 3 次</dd></dl></div>'+
+      '<h2>身体年表</h2><details class="card"><summary>11 月 18 日 · VISBODY M60 体测</summary><p>该次体测用于本期训练大纲。</p></details>';
+  }
+  return heading('陈一然','滨江训练馆 · 周教练')+
+    '<h2>健康档案</h2><div class="card bodycard"><div class="body"><img src="body.webp" alt="人体正面，标出左肩"><span class="dot" aria-hidden="true"></span></div>'+
+    '<dl><dt>训练目标</dt><dd>改善上背与肩胛稳定</dd><dt>训练频率</dt><dd>每周 3 次</dd><dt>近期反馈</dt><dd>左肩 · 站姿推举</dd></dl></div>'+
+    '<h2>身体年表</h2><details class="card"><summary>12 月 7 日 · 背部与肩胛稳定</summary><p>已训练 28 分钟。站姿推举第 2 组反馈左肩不适。</p></details>'+
+    '<details class="card"><summary>12 月 5 日 · 核心与普拉提</summary><p>已训练 26 分钟。会员反馈「刚好」。</p></details>'+
+    '<details class="card"><summary>11 月 18 日 · VISBODY M60 体测</summary><p>体脂率 24.8% · 腰围 72.5 cm</p></details>';
+}
+function render({scroll = true} = {}) {
+  back.hidden = current === 'inbox';
+  back.textContent = current === 'member' && returnTo !== 'inbox' ? '‹ 返回' : '‹ 待办';
+  actions.replaceChildren();
+  screen.innerHTML = current === 'inbox' ? inbox() :
+    current === 'recovery' ? recovery() : current === 'member' ? member() : review(current);
+  if (scroll) screen.scrollTop = 0;
+}
+function record(outcome) {
+  if (current === 'recovery') {
+    if (outcome === 'adjust' || outcome === 'cancel-adjust') {
+      adjusting = outcome === 'adjust';
+      return;
+    }
+    const choices = {
+      resume:{label:'已确认恢复',tone:'done',detail:'左肩相关动作从下一场恢复原安排。'},
+      hold:{label:'继续暂缓',tone:'hold',detail:'左肩相关动作仍暂缓。会员可重新提交恢复申请。'},
+    };
+    results.recovery = choices[outcome];
+    return;
+  }
+  results[current] = outcome === 'return'
+    ? {label:'已退回',tone:'hold',detail:'已退回夸父重新生成，原安排继续保留。'}
+    : {label:'已审核 · 待会员确认',tone:'done',detail:'审核结果已提交，等待会员查看并确认。'};
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  const {open, toggle, result} = button.dataset;
+  if (open) {
+    if (open === 'member') returnTo = current;
+    adjusting = false;
+    current = open;
+  } else if (toggle != null) {
+    const selected = omitted[current] ||= new Set();
+    const index = Number(toggle);
+    selected.has(index) ? selected.delete(index) : selected.add(index);
+    render({scroll:false});
+    screen.querySelector('[data-toggle="'+index+'"]').focus({preventScroll:true});
+    return;
+  } else if (result) {
+    record(result);
+  } else if (button.id === 'back') {
+    adjusting = false;
+    current = current === 'member' ? returnTo : 'inbox';
+  } else if (button.id === 'reset') {
+    current = initial;
+    returnTo = 'inbox';
+    results = {};
+    omitted = {};
+    adjusting = false;
+  } else {
+    return;
+  }
+  render();
+});
+document.addEventListener('submit', event => {
+  if (event.target.id !== 'recovery-scope') return;
+  event.preventDefault();
+  const held = new FormData(event.target).getAll('hold');
+  const remaining = recoveryActions.filter(action => !held.includes(action));
+  results.recovery = remaining.length === 0
+    ? {label:'继续暂缓',tone:'hold',detail:'相关动作继续暂缓。'}
+    : {label:'已确认恢复范围',tone:'done',detail:'下次可恢复'+remaining.join('、')+'。'+(held.length ? held.join('、')+'继续暂缓。' : '')};
+  adjusting = false;
+  render();
+});
+render();
+</script>
+</body>
+</html>

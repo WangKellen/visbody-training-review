@@ -130,15 +130,54 @@
       ]
     },
     {
-      "id": "assessment",
-      "title": "评估筛查",
-      "cover": "ms-s-stand.jpg",
-      "assessment": "standard"
+      "id": "shoulder-back-basics",
+      "title": "肩背基础",
+      "cover": "ms-s-row.jpg",
+      "description": "练习肩胛控制和上背部发力。",
+      "actions": [
+        {
+          "exercise": "row",
+          "usesKg": true,
+          "sets": [
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            }
+          ]
+        },
+        {
+          "exercise": "lat",
+          "usesKg": true,
+          "sets": [
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            },
+            {
+              "mode": "standard",
+              "weightKg": 5,
+              "reps": 10,
+              "rest": 45
+            }
+          ]
+        }
+      ]
     }
   ],
   "exercises": [
     {
       "id": "row",
+      "muscleGroups": ["背部", "手臂"],
       "name": "坐姿划船",
       "equipment": "双手柄",
       "category": "力量",
@@ -149,6 +188,7 @@
     },
     {
       "id": "lat",
+      "muscleGroups": ["背部", "手臂"],
       "name": "高位下拉",
       "equipment": "长杆",
       "category": "力量",
@@ -159,6 +199,7 @@
     },
     {
       "id": "chop",
+      "muscleGroups": ["腹部", "腰部"],
       "name": "单臂斜拉",
       "equipment": "单手柄",
       "category": "力量",
@@ -169,6 +210,7 @@
     },
     {
       "id": "curl",
+      "muscleGroups": ["手臂"],
       "name": "弯举",
       "equipment": "双手柄",
       "category": "力量",
@@ -179,6 +221,7 @@
     },
     {
       "id": "press",
+      "muscleGroups": ["肩部", "手臂"],
       "name": "站姿推举",
       "equipment": "双手柄",
       "category": "力量",
@@ -189,6 +232,7 @@
     },
     {
       "id": "kneel",
+      "muscleGroups": ["腹部", "背部", "肩部"],
       "name": "跪姿直臂划船",
       "equipment": "脚踏板 + 软垫",
       "category": "普拉提",
@@ -199,6 +243,7 @@
     },
     {
       "id": "side",
+      "muscleGroups": ["臀部", "大腿"],
       "name": "侧卧开合",
       "equipment": "脚环",
       "category": "普拉提",
@@ -209,6 +254,7 @@
     },
     {
       "id": "plank",
+      "muscleGroups": ["腹部", "腰部", "肩部"],
       "name": "平板支撑拉",
       "equipment": "软垫",
       "category": "普拉提",
@@ -219,6 +265,7 @@
     },
     {
       "id": "cardio",
+      "muscleGroups": ["背部", "手臂", "臀部", "大腿"],
       "name": "阻力划船",
       "equipment": "划船座",
       "category": "有氧",
@@ -229,6 +276,7 @@
     },
     {
       "id": "db_bent_row",
+      "muscleGroups": ["背部", "腰部", "手臂"],
       "name": "哑铃俯身划船",
       "equipment": "哑铃",
       "category": "力量",
@@ -239,6 +287,7 @@
     },
     {
       "id": "db_one_arm_row",
+      "muscleGroups": ["背部", "手臂"],
       "name": "单臂哑铃划船",
       "equipment": "哑铃 · 训练凳",
       "category": "力量",
@@ -249,6 +298,7 @@
     },
     {
       "id": "band_kneel_pulldown",
+      "muscleGroups": ["背部", "手臂"],
       "name": "跪姿弹力带下拉",
       "equipment": "弹力带",
       "category": "力量",
@@ -259,6 +309,7 @@
     },
     {
       "id": "db_seated_press",
+      "muscleGroups": ["肩部", "手臂"],
       "name": "哑铃坐姿推举",
       "equipment": "哑铃 · 训练凳",
       "category": "力量",
@@ -269,6 +320,7 @@
     },
     {
       "id": "db_lateral_raise",
+      "muscleGroups": ["肩部"],
       "name": "哑铃侧平举",
       "equipment": "哑铃",
       "category": "力量",
@@ -279,6 +331,7 @@
     },
     {
       "id": "goblet_squat",
+      "muscleGroups": ["臀部", "大腿"],
       "name": "哑铃高脚杯深蹲",
       "equipment": "哑铃",
       "category": "力量",
@@ -289,6 +342,7 @@
     },
     {
       "id": "bird_dog",
+      "muscleGroups": ["腹部", "腰部", "臀部"],
       "name": "鸟狗式",
       "equipment": "瑜伽垫",
       "category": "普拉提",
@@ -299,6 +353,7 @@
     },
     {
       "id": "band_ext_rotation",
+      "muscleGroups": ["肩部"],
       "name": "弹力带肩外旋",
       "equipment": "弹力带",
       "category": "拉伸康复",
@@ -309,6 +364,7 @@
     },
     {
       "id": "band_pull_apart",
+      "muscleGroups": ["肩部", "背部"],
       "name": "弹力带拉开",
       "equipment": "弹力带",
       "category": "拉伸康复",
@@ -319,6 +375,7 @@
     },
     {
       "id": "thoracic_rotation",
+      "muscleGroups": ["背部", "胸部"],
       "name": "跪姿胸椎旋转",
       "equipment": "瑜伽垫",
       "category": "拉伸康复",
@@ -329,6 +386,7 @@
     },
     {
       "id": "jumping_jack",
+      "muscleGroups": ["肩部", "大腿", "小腿"],
       "name": "开合跳",
       "equipment": "自重",
       "category": "有氧",
@@ -339,6 +397,7 @@
     },
     {
       "id": "air_bike",
+      "muscleGroups": ["手臂", "肩部", "大腿", "小腿"],
       "name": "风阻单车",
       "equipment": "风阻单车",
       "category": "有氧",
@@ -349,6 +408,7 @@
     },
     {
       "id": "row_close",
+      "muscleGroups": ["背部", "手臂"],
       "name": "双手近距划船",
       "equipment": "双手柄",
       "category": "力量",
@@ -359,6 +419,7 @@
     },
     {
       "id": "lat_reverse",
+      "muscleGroups": ["背部", "手臂"],
       "name": "反手高位下拉",
       "equipment": "长杆",
       "category": "力量",
@@ -369,6 +430,7 @@
     },
     {
       "id": "chop_high",
+      "muscleGroups": ["腹部", "腰部", "肩部"],
       "name": "高位单臂斜拉",
       "equipment": "单手柄",
       "category": "力量",
@@ -379,6 +441,7 @@
     },
     {
       "id": "curl_single",
+      "muscleGroups": ["手臂"],
       "name": "单臂弯举",
       "equipment": "单手柄",
       "category": "力量",
@@ -389,6 +452,7 @@
     },
     {
       "id": "kneel_single",
+      "muscleGroups": ["腹部", "背部", "肩部"],
       "name": "单臂跪姿划船",
       "equipment": "脚踏板 + 软垫",
       "category": "普拉提",
@@ -399,22 +463,24 @@
     },
     {
       "id": "rowing_warmup",
+      "muscleGroups": ["背部", "手臂", "大腿"],
       "name": "划船热身",
       "equipment": "划船座",
       "category": "有氧",
       "image": "ms-w-front.jpg",
       "reps": 12,
-      "restricted": true,
+      "restricted": false,
       "status": "active"
     },
     {
       "id": "rowing_interval",
+      "muscleGroups": ["背部", "手臂", "臀部", "大腿"],
       "name": "间歇划船",
       "equipment": "划船座",
       "category": "有氧",
       "image": "ms-w-front.jpg",
       "reps": 12,
-      "restricted": true,
+      "restricted": false,
       "status": "active"
     }
   ],
