@@ -18,6 +18,7 @@
   .comparison{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:3px 0 5px;font-size:14px}.comparison .old{color:var(--muted)}.change{font-size:13px;margin-top:4px}.change-list{display:grid;gap:7px}.pick{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.pick:hover{border-color:#8eb4e8}.pick[aria-pressed=true]{color:var(--muted);background:#f4f6fa}.pick[aria-pressed=true] .comparison{text-decoration:line-through}.choice{min-width:2.7em;text-align:center;color:#086040;background:#e4f6ef;border-radius:6px;font-size:12px;padding:3px 6px}.pick[aria-pressed=true] .choice{background:#e6eaf2;color:#4a5971}
   .bodycard{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}.body{position:relative;width:104px;height:156px;background:#eff4fb;border-radius:12px}.body img{display:block;width:100%;height:100%;object-fit:contain}.dot{position:absolute;left:64%;top:23%;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#e96082;box-shadow:0 0 0 4px #e9608232}
   .recovery-action{display:flex;justify-content:space-between;gap:10px;align-items:center}.recovery-action input{accent-color:var(--blue);height:16px;width:16px}.recovery-action span{font-size:13px}
+  .status.priority{background:#ffe6ea;color:#a02745}.follow-up-area{border-left:3px solid #be3b5a}
   dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:13px;margin:0}dt{color:var(--muted)}dd{margin:0;font-weight:600}details.card{padding:10px 12px}summary{cursor:pointer;font-weight:650}details p{margin-top:7px;color:var(--muted);font-size:13px}
   footer:empty{display:none}footer{background:#fff;border-top:1px solid var(--line);padding:10px 16px 13px;display:grid;gap:7px}footer .buttons{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
   .btn{border:1px solid var(--line);background:#fff;font-size:13px;font-weight:650;min-height:40px;padding:7px 10px;border-radius:999px}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover:not(:disabled){filter:brightness(.96)}.secondary-link{border:0;background:none;color:var(--muted);min-height:26px;font-size:12px;text-decoration:underline}
@@ -56,8 +57,14 @@ const tasks = {
   },
 };
 const valid = ['inbox', ...Object.keys(tasks), 'recovery', 'member'];
-const requested = new URLSearchParams(location.search).get('scene') || 'inbox';
+const params = new URLSearchParams(location.search);
+const requested = params.get('scene') || 'inbox';
 const initial = valid.includes(requested) ? requested : 'inbox';
+const repeatRecovery = params.get('round') === '2';
+const feedbackOnly = params.get('stage') === 'feedback';
+const discomfortLabel = params.get('severity') === 'swelling' ? '疼 · 肿' : '明显疼';
+const highAttention = discomfortLabel === '疼 · 肿';
+const followUpBadge = highAttention ? badge('优先关注','priority') : badge('待跟进');
 const screen = document.getElementById('screen');
 const actions = document.getElementById('actions');
 const back = document.getElementById('back');
@@ -88,7 +95,9 @@ function inbox() {
       results[id] ? badge(results[id].label, results[id].tone) : badge('待审核'))).join('');
   const recovery = results.recovery;
   return heading(pending ? '今天有 '+pending+' 件待确认' : '今日待办已处理', '周教练 · 滨江训练馆')+'<h2>待办</h2>'+
-    taskCard('recovery','陈','一然 · 训练不适复核','会员已提交恢复申请',recovery ? badge(recovery.label,recovery.tone) : badge('待复核'))+
+    taskCard('recovery','陈',feedbackOnly?'一然 · 训练不适反馈':'一然 · 训练不适复核',
+      feedbackOnly?discomfortLabel+' · 已结束本场':repeatRecovery?'会员已提交第 2 次恢复申请':'会员已提交恢复申请',
+      feedbackOnly?followUpBadge:recovery?badge(recovery.label,recovery.tone):badge('待复核'))+
     rows+'<h2>我的会员</h2>'+taskCard('member','陈','陈一然','健康档案 · 身体年表','');
 }
 function review(id) {
@@ -117,20 +126,23 @@ function recovery() {
   const result = results.recovery;
   if (adjusting) {
     actions.innerHTML = '<div class="buttons"><button class="btn" type="button" data-result="cancel-adjust">返回</button><button class="btn primary" type="submit" form="recovery-scope">确认恢复范围</button></div>';
-    return heading('调整后恢复','一然 · 背部与肩胛稳定')+
+    return heading('调整后恢复','一然 · 肩背力量')+
       '<h2>选择继续暂缓的动作</h2><form id="recovery-scope">'+recoveryActions.map((name,index) =>
         '<label class="card recovery-action"><strong>'+name+'</strong><span><input type="checkbox" name="hold" value="'+name+'"'+(index===0?' checked':'')+'> 暂缓</span></label>'
       ).join('')+'</form>';
   }
-  if (!result) {
+  if (!result && !feedbackOnly) {
     actions.innerHTML = '<div class="buttons"><button class="btn" type="button" data-result="hold">继续暂缓</button><button class="btn primary" type="button" data-result="resume">恢复原安排</button></div>'+
       '<button class="secondary-link" type="button" data-result="adjust">调整后恢复</button>';
   }
-  return heading('训练不适复核','背部与肩胛稳定')+
-    (result ? badge(result.label,result.tone) : badge('待教练确认'))+person('陈','陈一然')+
-    '<h2>训练反馈</h2><div class="card bodycard"><div class="body"><img src="body.webp" alt="人体正面，标出左肩"><span class="dot" aria-hidden="true"></span></div>'+
-    '<dl><dt>时间</dt><dd>12 月 7 日 19:24</dd><dt>动作</dt><dd>站姿推举 · 第 2 组</dd><dt>部位</dt><dd>左肩</dd><dt>程度</dt><dd>明显疼</dd></dl></div>'+
-    '<div class="summary"><strong>会员已确认缓解</strong><p>12 月 9 日 09:10 提交恢复申请</p></div>'+
+  return heading(feedbackOnly?'训练不适反馈':'训练不适复核',
+    feedbackOnly?'肩背力量 · 会员已结束本场':'肩背力量 · 第 '+(repeatRecovery?'2':'1')+' 次恢复申请')+
+    (feedbackOnly?followUpBadge:result?badge(result.label,result.tone):badge('待教练确认'))+person('陈','陈一然')+
+    '<h2>训练反馈</h2><div class="card bodycard'+(feedbackOnly&&highAttention?' follow-up-area':'')+'"><div class="body"><img src="body.webp" alt="人体正面，标出左肩"><span class="dot" aria-hidden="true"></span></div>'+
+    '<dl><dt>时间</dt><dd>12 月 5 日 10:00</dd><dt>动作</dt><dd>坐姿划船 · 第 1 组</dd><dt>部位</dt><dd>左肩</dd><dt>程度</dt><dd>'+discomfortLabel+'</dd></dl></div>'+
+    (feedbackOnly?'<div class="summary"><strong>等待会员发起恢复申请</strong><p>可先跟进这次反馈。会员确认已缓解并提交后，再进入恢复复核。</p></div>':
+      '<div class="summary"><strong>会员已确认缓解</strong><p>'+ (repeatRecovery?'12 月 7 日 10:00 再次提交':'12 月 6 日 10:00 提交恢复申请')+'</p></div>')+
+    (repeatRecovery?'<div class="summary"><strong>上一轮处理</strong><p>12 月 7 日 08:00 · 继续暂缓左肩相关动作</p></div>':'')+
     (result ? '<div class="summary" role="status">'+result.detail+'</div>' : '');
 }
 function member() {
@@ -162,7 +174,7 @@ function record(outcome) {
     }
     const choices = {
       resume:{label:'已确认恢复',tone:'done',detail:'左肩相关动作从下一场恢复原安排。'},
-      hold:{label:'继续暂缓',tone:'hold',detail:'左肩相关动作仍暂缓。会员可重新提交恢复申请。'},
+      hold:{label:'继续暂缓',tone:'hold',detail:'本轮已处理。左肩相关动作维持暂缓。会员从「今天 → 训练不适复核」确认已缓解后可再次申请。'},
     };
     results.recovery = choices[outcome];
     return;
@@ -208,8 +220,8 @@ document.addEventListener('submit', event => {
   const held = new FormData(event.target).getAll('hold');
   const remaining = recoveryActions.filter(action => !held.includes(action));
   results.recovery = remaining.length === 0
-    ? {label:'继续暂缓',tone:'hold',detail:'相关动作继续暂缓。'}
-    : {label:'已确认恢复范围',tone:'done',detail:'下次可恢复'+remaining.join('、')+'。'+(held.length ? held.join('、')+'继续暂缓。' : '')};
+    ? {label:'继续暂缓',tone:'hold',detail:'相关动作继续暂缓。会员缓解后可再次申请。'}
+    : {label:'已确认恢复范围',tone:'done',detail:'下次可恢复'+remaining.join('、')+'。'+(held.length ? held.join('、')+'继续暂缓。会员缓解后可申请恢复这些动作。' : '')};
   adjusting = false;
   render();
 });
