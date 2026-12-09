@@ -74778,7 +74778,7 @@
     openSection() {
       var $async$goto = 0,
         $async$completer = A._makeAsyncAwaitCompleter(type$.void),
-        $async$returnValue, t2, t3, t4, _0_0, t5, t6, target, details, root, example, example0, record, _i, controls, floorAction, t7, t8, discomfortSession, request, _2_2, _2_6, _2_8, _2_10, _2_12, _2_16, _2_18, _2_20, _1_0, report, map, attempt, t1, $async$temp1, $async$temp2, $async$temp3;
+        $async$returnValue, t2, t3, t4, _0_0, t5, t6, target, details, root, example, example0, reportId, t7, record, _i, controls, floorAction, t8, t9, discomfortSession, request, _2_2, _2_6, _2_8, _2_10, _2_12, _2_16, _2_18, _2_20, _1_0, report, map, attempt, t1, $async$temp1, $async$temp2, $async$temp3;
       var $async$openSection = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
         if ($async$errorCode === 1)
           return A._asyncRethrow($async$result, $async$completer);
@@ -75040,9 +75040,31 @@
               example = $.$get$personal();
               example0 = t5.find$1(example.id);
               example = example0 == null ? example : example0;
-              record = t5.find$1("training-report-preview-shoulder");
+              t6 = t1 === "loop-report";
+              reportId = "training-report-preview-shoulder";
+              if (t6) {
+                switch ($.$get$variant()) {
+                  case 2:
+                    t7 = "training-history-sample-booked";
+                    break;
+                  case 3:
+                    t7 = "training-history-sample-direct";
+                    break;
+                  case 4:
+                    t7 = "training-history-sample-follow";
+                    break;
+                  case 5:
+                    t7 = "training-history-sample-free";
+                    break;
+                  default:
+                    t7 = reportId;
+                    break;
+                }
+                reportId = t7;
+              }
+              record = t5.find$1(reportId);
               if (record == null)
-                record = B.JSArray_methods.firstWhere$1($.$get$historyPreview(), new A.openSection_closure2());
+                record = B.JSArray_methods.firstWhere$1($.$get$historyPreview(), new A.openSection_closure2(reportId));
               $async$goto = t1 === "prep" ? 45 : 46;
               break;
             case 45:
@@ -75086,150 +75108,150 @@
               break;
             case 46:
               // join
-              t6 = A.exerciseById("thoracic_rotation");
-              floorAction = A.TrainingAction$(t6, A.List_List$filled(4, new A.TrainingSet(B.SetMode_0_standard, null, null, t6.reps, 60, null, null), false, type$.TrainingSet), null, null, null, null);
-              t6 = t1 === "discomfort";
-              if (t6 && t3) {
-                t7 = $.$get$kuafuWeekPlan();
-                t8 = t5._clock.call$0();
-                discomfortSession = t5.sessionAt$2(t7.id, A.DateTime$(A.Primitives_getYear(t8), A.Primitives_getMonth(t8), A.Primitives_getDay(t8), 0, 0, 0, 0));
+              t7 = A.exerciseById("thoracic_rotation");
+              floorAction = A.TrainingAction$(t7, A.List_List$filled(4, new A.TrainingSet(B.SetMode_0_standard, null, null, t7.reps, 60, null, null), false, type$.TrainingSet), null, null, null, null);
+              t7 = t1 === "discomfort";
+              if (t7 && t3) {
+                t8 = $.$get$kuafuWeekPlan();
+                t9 = t5._clock.call$0();
+                discomfortSession = t5.sessionAt$2(t8.id, A.DateTime$(A.Primitives_getYear(t9), A.Primitives_getMonth(t9), A.Primitives_getDay(t9), 0, 0, 0, 0));
               } else
                 discomfortSession = null;
-              t7 = t1 === "floor";
-              if (t7)
-                t8 = floorAction.exercise.name;
+              t8 = t1 === "floor";
+              if (t8)
+                t9 = floorAction.exercise.name;
               else {
-                t8 = discomfortSession == null ? null : discomfortSession.get$title();
+                t9 = discomfortSession == null ? null : discomfortSession.get$title();
+                if (t9 == null)
+                  t9 = example.title;
+              }
+              if (t8)
+                t8 = A._setArrayType([floorAction], type$.JSArray_TrainingAction);
+              else {
+                t8 = discomfortSession == null ? null : discomfortSession.get$pendingActions();
                 if (t8 == null)
-                  t8 = example.title;
+                  t8 = example.actions;
               }
-              if (t7)
-                t7 = A._setArrayType([floorAction], type$.JSArray_TrainingAction);
-              else {
-                t7 = discomfortSession == null ? null : discomfortSession.get$pendingActions();
-                if (t7 == null)
-                  t7 = example.actions;
-              }
-              request = A.WorkoutRequest$(t7, null, null, B.List_empty3, discomfortSession, B.List_empty3, discomfortSession == null ? null : discomfortSession.get$template(), t8);
-              $label0$0: {
+              request = A.WorkoutRequest$(t8, null, null, B.List_empty3, discomfortSession, B.List_empty3, discomfortSession == null ? null : discomfortSession.get$template(), t9);
+              $label0$1: {
                 _2_2 = "templates" === t1;
                 if (_2_2 && $.$get$variant() === 1) {
                   t2 = A.PlanDetailsPage$(null, null, null, example.id, null, null, null, t5, $.$get$gateway());
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_2) {
                   t2 = new A.TemplatesPage(t5, $.$get$gateway(), null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if ("recommended" === t1) {
                   t2 = A.TrainingCatalogPage$plans(t5, $.$get$gateway());
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_6 = "library" === t1;
                 if (_2_6 && $.$get$variant() === 2) {
                   t2 = new A.FavoritesPage(t5, $.$get$gateway(), B.FavoritesTab_zSs, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_6 && $.$get$variant() === 3) {
                   t2 = $.$get$gateway();
                   t2 = new A.ExerciseDetailPage(t5, A.exerciseById("row"), t2, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_6) {
                   t2 = $.$get$gateway();
                   t2 = A.TrainingCatalogPage$($.$get$variant() === 4 ? B.ExerciseCategory_5Tk : B.ExerciseCategory_jih, t5, t2);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_8 = "plans" === t1;
                 if (_2_8 && $.$get$variant() > 0) {
                   t2 = $.$get$gateway();
                   switch ($.$get$variant()) {
                     case 2:
-                      t7 = "preview-kuafu-week-four";
+                      t8 = "preview-kuafu-week-four";
                       break;
                     case 3:
-                      t7 = $.$get$kuafuWeekPlan().id;
+                      t8 = $.$get$kuafuWeekPlan().id;
                       break;
                     default:
-                      t7 = $.$get$scheduledPlan().id;
+                      t8 = $.$get$scheduledPlan().id;
                       break;
                   }
-                  t2 = A.PlanDetailsPage$(null, null, null, t7, null, null, null, t5, t2);
-                  break $label0$0;
+                  t2 = A.PlanDetailsPage$(null, null, null, t8, null, null, null, t5, t2);
+                  break $label0$1;
                 }
                 if (_2_8) {
                   t2 = new A.PlansPage(t5, $.$get$gateway(), null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_10 = "schedule" === t1;
                 if (_2_10 && $.$get$variant() === 1) {
                   t2 = new A.PlansPage(t5, $.$get$gateway(), null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_10) {
                   t2 = new A.TrainingCalendarPage(t5, $.$get$gateway(), null, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_12 = "confirm" === t1;
                 if (_2_12 && $.$get$variant() === 1) {
                   t2 = A.PlanDetailsPage$(null, null, null, example.id, null, null, null, t5, $.$get$gateway());
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_12) {
                   t2 = $.$get$gateway();
-                  t7 = $.$get$scheduledPlan();
-                  t8 = t5._clock;
+                  t8 = $.$get$scheduledPlan();
+                  t9 = t5._clock;
                   if ($.$get$variant() === 2) {
-                    t8 = t8.call$0();
-                    t8 = A.DateTime$(A.Primitives_getYear(t8), A.Primitives_getMonth(t8), A.Primitives_getDay(t8), 0, 0, 0, 0);
-                    t8 = A.DateTime$(A.Primitives_getYear(t8), A.Primitives_getMonth(t8), A.Primitives_getDay(t8) + -2, 0, 0, 0, 0);
+                    t9 = t9.call$0();
+                    t9 = A.DateTime$(A.Primitives_getYear(t9), A.Primitives_getMonth(t9), A.Primitives_getDay(t9), 0, 0, 0, 0);
+                    t9 = A.DateTime$(A.Primitives_getYear(t9), A.Primitives_getMonth(t9), A.Primitives_getDay(t9) + -2, 0, 0, 0, 0);
                   } else {
-                    t8 = t8.call$0();
-                    t8 = A.DateTime$(A.Primitives_getYear(t8), A.Primitives_getMonth(t8), A.Primitives_getDay(t8), 0, 0, 0, 0);
+                    t9 = t9.call$0();
+                    t9 = A.DateTime$(A.Primitives_getYear(t9), A.Primitives_getMonth(t9), A.Primitives_getDay(t9), 0, 0, 0, 0);
                   }
-                  t2 = A.PlanExecutionPage$(t8, t7.id, null, true, t5, t2);
-                  break $label0$0;
+                  t2 = A.PlanExecutionPage$(t9, t8.id, null, true, t5, t2);
+                  break $label0$1;
                 }
                 if ("free" === t1) {
                   t2 = $.$get$gateway();
-                  t7 = $.$get$variant();
-                  t8 = B.JSInt_methods.clamp$2(t7, 0, 2);
+                  t8 = $.$get$variant();
+                  t9 = B.JSInt_methods.clamp$2(t8, 0, 2);
+                  if (!(t9 >= 0 && t9 < 3)) {
+                    $async$returnValue = A.ioore(B.List_YQD, t9);
+                    // goto return
+                    $async$goto = 1;
+                    break;
+                  }
+                  t9 = B.List_YQD[t9];
+                  t8 = B.JSInt_methods.clamp$2(t8, 0, 2);
                   if (!(t8 >= 0 && t8 < 3)) {
                     $async$returnValue = A.ioore(B.List_YQD, t8);
                     // goto return
                     $async$goto = 1;
                     break;
                   }
-                  t8 = B.List_YQD[t8];
-                  t7 = B.JSInt_methods.clamp$2(t7, 0, 2);
-                  if (!(t7 >= 0 && t7 < 3)) {
-                    $async$returnValue = A.ioore(B.List_YQD, t7);
-                    // goto return
-                    $async$goto = 1;
-                    break;
-                  }
-                  t8 = new A.LiveWorkoutPage(t5, t2, A.WorkoutRequest$(B.List_empty3, null, B.List_YQD[t7], B.List_empty3, null, B.List_empty3, null, t8.label + "\u81ea\u7531\u8bad\u7ec3"), null, null);
-                  t2 = t8;
-                  break $label0$0;
+                  t9 = new A.LiveWorkoutPage(t5, t2, A.WorkoutRequest$(B.List_empty3, null, B.List_YQD[t8], B.List_empty3, null, B.List_empty3, null, t9.label + "\u81ea\u7531\u8bad\u7ec3"), null, null);
+                  t2 = t9;
+                  break $label0$1;
                 }
                 _2_16 = "device" === t1;
                 if (_2_16 && $.$get$variant() === 1) {
                   t2 = new A.DevicePage($.$get$gateway(), false, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_16 && $.$get$variant() === 2) {
                   t2 = new A.DevicePage($.$get$gateway(), true, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_18 = "discomfort" === t1;
                 if (_2_18 && t2) {
                   t2 = new A.TrainingRecoveryPage(t5, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if (_2_18) {
                   t2 = $.$get$gateway();
                   t2 = new A.LiveWorkoutPage(t5, t2, request, $.$get$variant() >= 8 ? B.Duration_380000000 : B.Duration_45000000, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 _2_20 = "history" === t1;
                 if (_2_20) {
@@ -75239,41 +75261,45 @@
                   t2 = false;
                 if (t2) {
                   _1_0 = $.$get$variant();
-                  $label1$2: {
+                  $label1$3: {
                     if (3 === _1_0) {
                       t2 = B.TrainingHistoryPeriod_olm;
-                      break $label1$2;
+                      break $label1$3;
                     }
                     if (4 === _1_0 || 5 === _1_0) {
                       t2 = B.TrainingHistoryPeriod_Dx8;
-                      break $label1$2;
+                      break $label1$3;
                     }
                     t2 = B.TrainingHistoryPeriod_LIY;
-                    break $label1$2;
+                    break $label1$3;
                   }
                   t2 = new A.ProfileTrainingHistory(t5, t2, _1_0 === 5 ? B.TrainingRecordType_WKs : null, null);
-                  break $label0$0;
+                  break $label0$1;
                 }
-                if (_2_20) {
+                if (_2_20 || "loop-report" === t1) {
                   t2 = new A.WorkoutReport(record, t5.ofKind$1(B.TrainingKind_3), null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 if ("settle" === t1 && $.$get$variant() === 1) {
                   t2 = new A.WorkoutReport(record, t5.ofKind$1(B.TrainingKind_3), null);
-                  break $label0$0;
+                  break $label0$1;
                 }
                 t2 = new A.LiveWorkoutPage(t5, $.$get$gateway(), request, null, null);
-                break $label0$0;
+                break $label0$1;
               }
               t5 = $.$get$nav().get$currentState();
               t5.toString;
-              t7 = type$.void;
-              t5.push$1$1(A.MaterialPageRoute$(new A.openSection_closure4(t2), null, t7), t7);
+              t8 = type$.void;
+              t5.push$1$1(A.MaterialPageRoute$(new A.openSection_closure4(t2), null, t8), t8);
               $async$goto = 53;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_400000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_400000, t8), $async$openSection);
             case 53:
               // returning from await.
-              $async$goto = t1 === "history" && $.$get$variant() === 2 ? 54 : 55;
+              if (!(t6 && $.$get$variant() === 1))
+                t1 = t1 === "history" && $.$get$variant() === 2;
+              else
+                t1 = true;
+              $async$goto = t1 ? 54 : 55;
               break;
             case 54:
               // then
@@ -75284,7 +75310,7 @@
               // then
               A._tapLabel(A.label("\u5750\u59ff\u5212\u8239", report));
               $async$goto = 58;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_250000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_250000, t8), $async$openSection);
             case 58:
               // returning from await.
             case 57:
@@ -75292,7 +75318,7 @@
             case 55:
               // join
               controls = A.findElement(new A.openSection_closure6(), null);
-              $async$goto = t6 && t3 && controls != null ? 59 : 60;
+              $async$goto = t7 && t3 && controls != null ? 59 : 60;
               break;
             case 59:
               // then
@@ -75312,7 +75338,7 @@
             case 63:
               // then
               $async$goto = 65;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t8), $async$openSection);
             case 65:
               // returning from await.
             case 64:
@@ -75352,7 +75378,7 @@
                 break;
               }
               $async$goto = 71;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t8), $async$openSection);
             case 71:
               // returning from await.
               ++attempt;
@@ -75378,7 +75404,7 @@
                 break;
               }
               $async$goto = 76;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_100000, t8), $async$openSection);
             case 76:
               // returning from await.
               ++attempt;
@@ -75406,7 +75432,7 @@
               // then
               A.activateTooltip("\u5f00\u59cb\u8bad\u7ec3", controls);
               $async$goto = 80;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_200000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_200000, t8), $async$openSection);
             case 80:
               // returning from await.
               A._tapLabel(A.label("\u5b8c\u6210\u672c\u7ec4", controls));
@@ -75422,7 +75448,7 @@
               // then
               A.activateTooltip("\u5f00\u59cb\u8bad\u7ec3", controls);
               $async$goto = 84;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_200000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_200000, t8), $async$openSection);
             case 84:
               // returning from await.
               A._tapLabel(A.label("\u5b8c\u6210\u672c\u7ec4", controls));
@@ -75432,7 +75458,7 @@
               // returning from await.
               A._tapLabel(A.label("\u7ed3\u675f", controls));
               $async$goto = 86;
-              return A._asyncAwait(A.Future_Future$delayed(B.Duration_300000, t7), $async$openSection);
+              return A._asyncAwait(A.Future_Future$delayed(B.Duration_300000, t8), $async$openSection);
             case 86:
               // returning from await.
             case 83:
@@ -75479,7 +75505,8 @@
     },
     openSection_closure1: function openSection_closure1() {
     },
-    openSection_closure2: function openSection_closure2() {
+    openSection_closure2: function openSection_closure2(t0) {
+      this.reportId = t0;
     },
     openSection_closure3: function openSection_closure3() {
     },
@@ -310079,7 +310106,7 @@
   };
   A.openSection_closure2.prototype = {
     call$1(item) {
-      return type$.TrainingItem._as(item).id === "training-report-preview-shoulder";
+      return type$.TrainingItem._as(item).id === this.reportId;
     },
     $signature: 20
   };
@@ -310123,7 +310150,7 @@
   };
   A.ReviewObserver_didChangeTop_closure.prototype = {
     call$1(__wc0_formal) {
-      var t1, element, _1_0, t2, t3, request;
+      var t1, element, _1_0, t2, request;
       type$.Duration._as(__wc0_formal);
       t1 = this.topRoute;
       if (!t1.get$isCurrent() || !(A.BindingBase_checkInstance($.WidgetsBinding__instance, type$.WidgetsBinding).WidgetsBinding__buildOwner._globalKeyRegistry.$index(0, t1._subtreeKey) instanceof A.Element))
@@ -310132,21 +310159,20 @@
       _1_0 = element == null ? null : element.get$widget();
       $label1$1: {
         t1 = _1_0 instanceof A.LiveWorkoutPage;
-        t2 = "history";
         if (t1 && $.$get$module() === "prep") {
           t1 = "prep";
           break $label1$1;
         }
-        t3 = true;
+        t2 = true;
         if (!(_1_0 instanceof A.TrainingCatalogPage))
           if (!(_1_0 instanceof A.ExerciseDetailPage))
-            t3 = _1_0 instanceof A.FavoritesPage;
-        if (t3) {
+            t2 = _1_0 instanceof A.FavoritesPage;
+        if (t2) {
           t1 = "library";
           break $label1$1;
         }
         if (_1_0 instanceof A.WorkoutReport) {
-          t1 = t2;
+          t1 = "loop-report";
           break $label1$1;
         }
         if (_1_0 instanceof A.TrainingCalendarPage) {
@@ -310158,10 +310184,10 @@
           break $label1$1;
         }
         if (_1_0 instanceof A.PlanDetailsPage)
-          t3 = _1_0.publicTemplate != null;
+          t2 = _1_0.publicTemplate != null;
         else
-          t3 = false;
-        if (t3) {
+          t2 = false;
+        if (t2) {
           t1 = "follow";
           break $label1$1;
         }
@@ -310174,7 +310200,7 @@
           break $label1$1;
         }
         if (_1_0 instanceof A.ProfileTrainingHistory) {
-          t1 = t2;
+          t1 = "history";
           break $label1$1;
         }
         if (_1_0 instanceof A.TrainingRecoveryPage) {
@@ -323498,7 +323524,7 @@
             for (t4 = $.$get$historyPreview(), _i = 0; _i < 7; ++_i) {
               item = t4[_i];
               t5 = $.$get$module();
-              if (t5 === "history" || t5 === "profiledata" || item.id === "training-report-preview-shoulder")
+              if (t5 === "history" || t5 === "loop-report" || t5 === "profiledata" || item.id === "training-report-preview-shoulder")
                 t1.push(item);
             }
             t4 = $.$get$personal();

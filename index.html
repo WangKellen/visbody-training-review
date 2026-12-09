@@ -68,12 +68,9 @@ nav .folderlinks a{padding:5px 8px}
 .proto-foot{padding:10px 14px 14px;background:inherit}.proto-foot>button:last-child{flex:1}.proto-foot>button{min-height:40px}
 .proto .danger{color:#ef8fa8}
 .proto details{padding:8px 0}.proto details:last-child{padding-bottom:2px}.proto td,.proto th{text-align:left;padding:4px}
-.proto .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:2px}.proto .metric-grid strong{display:block;font-size:17px}.proto .metric-grid small{font-size:10px}
 .proto .proto-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.proto .proto-calendar button{min-height:38px;padding:2px}
-.proto .records button{white-space:nowrap;flex:0 0 auto}.proto .records{overflow:auto;padding-bottom:4px}
-.proto .summary-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.proto .summary-metrics strong{display:block;font-size:20px}
 .proto .bar{display:flex;width:100%;height:7px;overflow:hidden;border-radius:6px;background:#8cb8f4}.proto .bar b{height:100%;background:#0867df}
-.report-spec summary{color:#203b62}.proto-balance-figure{display:block;height:105px;margin:5px auto 9px}
+.report-spec summary{color:#203b62}
 .role-tabs{display:flex;justify-content:center;gap:5px;margin:0 auto 10px}
 .role-tabs a{display:block;padding:5px 12px;border:1px solid #c7d1df;border-radius:8px;color:#344762;background:white;font-size:13px}
 .role-tabs a[aria-current]{color:#184b9c;background:#e6eefc;border-color:#8ca9dc;font-weight:650}
@@ -2731,7 +2728,7 @@ const moduleSpecs = {
 };
 const overviews = {"app":{"title":"APP 训练需求概述","goal":"会员选择课程后，可在已连接的设备上训练。结束时由用户决定保存或放弃，日历、个人记录与肌群统计遵从同一结算结果。","roles":"会员使用手机；本人专属设备执行指令并保留设备记录；运营发布官方课程和推荐计划，会员也可维护自定义课程。夸父与首练衔接见黄色评审章节。","scope":"本轮覆盖训练 Banner、动作跟练、肌肉、自定义课程、推荐计划、加入计划、动作库及训练日历。","contracts":["开始一份课程即建立独立场次。离开手机仍可接回设备上正在进行的同一场。","结束保存后记录实际完成；计划当日部分完成可补练并合并，隔日历史只读。明确放弃不计入训练和计划。","保存的记录保留实际训练结果和原定目标。汇总以已保存场次为准。"],"handoff":"运营发布课程版本 → APP 获取已发布快照 → 开始时固定本场内容 → 设备记录训练结果 → 按保存决定进入报告和统计。"},"admin":{"title":"后台管理需求概述","goal":"管理员编排公共课程并发布，会员从 App 动作跟练查看同一份内容并开始。","roles":"管理员编辑、发布与下架公共课程。会员浏览和执行已发布课程。","scope":"管理员在「动作跟练」编排公共训练课程，配置运营专用动作，管理 APP 跟练卡片的顺序、发布和下架。","contracts":["同一份课程直接决定 App 卡片和详情。","普通会员可在已发布课程和对应训练记录中查看运营专用动作，个人课程不能新增这些动作。","已进入训练确认的场次使用当时的课程快照。"],"handoff":"创建课程 → 编排动作与逐组参数 → 发布到 App → 会员查看详情并开始"}};
 const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练数据","intent":"沿用旧版 7 天统计与「最近训练」记录卡，支持查看课程与计划产生的训练记录。"},{"id":"history","group":"训练结果","title":"训练记录","intent":"按实际训练日期回看单次报告、来源、完成情况及可用指标。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
-const variants={'loop-load':['同一动作下一组','即将换动作','设备拒绝'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','保存后 · 部分完成报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练数据'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练日历','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
+const variants={'loop-report':['训练报告','逐组明细','无 AI 动作评分 · 预约课程','无 AI 动作评分 · 直接开练','无 AI 动作评分 · 跟练','自由训练报告'],'loop-load':['同一动作下一组','即将换动作','设备拒绝'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','保存后 · 部分完成报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练数据'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练日历','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const loopPages=new Map(Array.from(document.querySelectorAll('template[data-loop]'),item=>[item.dataset.loop,item]));
 const reviewMessages={
@@ -2776,13 +2773,12 @@ const online=location.protocol==='http:'||location.protocol==='https:';
 const localApi=online&&['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 let active='muscle',variant=0,tab=0,rulePage=active,iframe=null,timer=null,readyMark=null,timeout=null;
 const localSite='http://127.0.0.1:53917';
-const appStates=id=>id==='loop-report'?['训练报告','逐组明细','无 AI 动作评分 · 预约课程','无 AI 动作评分 · 直接开练','无 AI 动作评分 · 跟练','自由训练报告']:id==='history'?['周 · 训练统计','月 · 训练日历','全部训练记录','自定义课程筛选']:variants[id];
-const previewModule=id=>id==='loop-report'?'history':id;
-const previewVariant=(id,v)=>id==='loop-report'?v+1:id==='history'?[0,3,4,5][v]:v;
+const appStates=id=>id==='history'?['周 · 训练统计','月 · 训练日历','全部训练记录','自定义课程筛选']:variants[id];
+const previewVariant=(id,v)=>id==='history'?[0,3,4,5][v]:v;
 const flutterUrl=(module,variant=0)=>'training-web/index.html?module='+module+'&v='+variant+(localApi?'':'&static=1');
-const url=(id,v)=>side==='admin'?(localApi?'/admin':'动作跟练后台演示.html')+'#/'+moduleSpecs[id].paths[v]:flutterUrl(previewModule(id),previewVariant(id,v));
+const url=(id,v)=>side==='admin'?(localApi?'/admin':'动作跟练后台演示.html')+'#/'+moduleSpecs[id].paths[v]:flutterUrl(id,previewVariant(id,v));
 $('appPreviewLink').href=(online?'':localSite+'/')+flutterUrl('app-preview');
-const shot=(id,v)=>'训练需求预览/截图/'+previewModule(id)+'-'+previewVariant(id,v)+'.png';
+const shot=(id,v)=>'训练需求预览/截图/'+id+'-'+previewVariant(id,v)+'.png';
 const appPages=pages.filter(p=>p.id!=='publish');
 const adminPages=Object.entries(moduleSpecs).filter(([,m])=>m.paths).map(([id,m])=>({id,title:m.title,intent:m.desc,group:'内容运营'}));
 const lists={app:appPages,admin:adminPages};
@@ -3006,77 +3002,6 @@ function restPrototype(container,variant,onDiscomfort){
  };
  render();
 }
-function reportPrototype(container,variant){
- const noAi=variant>=2, withBalance=variant<4;
- const strength=[['坐姿划船',[12,12.5,13]],['高位下拉',[10,10,10]],...(!noAi?[['单臂斜拉',[8,8,8]],['弯举',[16,16,16]]]:[])];
- const actions=withBalance?strength:variant===4?[['阻力划船',[4,4]]]:[['跪姿直臂划船',[6,6]],['侧卧开合',[4,4]]];
- let cable=0;
- function render(){
-   const rows=actions.map(([name,weights],index)=>{
-     const uniform=weights.every(weight=>weight===weights[0]);
-     const times=name==='单臂斜拉'||name==='跪姿直臂划船'?10:12;
-     const summary=uniform?weights.length+' 组 · '+weights[0]+' kg × '+times:weights.length+' 组 · '+(weights.length*times)+' 次';
-     return '<details'+(variant===1&&index===0?' open':'')+'><summary><span class="proto-row"><b>'+name+'</b><small>'+summary+'</small></span></summary>'+
-       table(['组次','设定阻力','次数'],weights.map((kg,i)=>['第 '+(i+1)+' 组',kg+' kg',times+' 次']))+'</details>';
-   }).join('');
-   const planned=['计划训练 · 背部与肩胛稳定','12月8日 20:10',['31:40','1626','35.6','186']];
-   const [label,date,metrics]=[
-    planned,planned,
-    ['自定义课程 · 肩背力量','12月8日 19:30',['18:00','810','16.2','72']],
-    ['自定义课程 · 肩背力量','12月6日 21:15',['24:00','810','9','68']],
-    ['跟练训练 · 有氧燃脂','12月7日 17:00',['12:00','96','2','31']],
-    ['自由训练 · 普拉提','12月5日 18:16',['02:57','216','1.2','9']]
-   ][variant];
-   container.innerHTML=protoFrame('训练报告',label+' · '+date,
-     protoCard('<h3>这次练了什么</h3><div class="metric-grid">'+[['时长',''],['容量','kg'],['输出能量','kJ'],['卡路里','kcal']].map(([name,unit],i)=>
-       '<div><small>'+name+'</small><strong>'+metrics[i]+'</strong><small>'+unit+'</small></div>').join('')+'</div>'+rows)+
-     (withBalance?protoCard('<h3>练得怎么样 · 训练评估</h3>'+(noAi?'':'<div class="proto-row"><b>AI 动作综合分</b><b>89 分</b></div><small>2 / 4 个动作有评分</small><details><summary>单臂斜拉 · 86 分</summary><small>幅度 91 · 左右对称 78 · 躯干稳定 84 · 节奏 89</small></details><details><summary>弯举 · 91 分</summary><small>幅度 92 · 左右对称 90 · 躯干稳定 91 · 节奏 91</small></details>')+'<small>坐姿划船 · 估算 1RM 38 kg</small>'):'')+
-     (withBalance?protoCard('<h3>左右力量</h3><div class="proto-row"><b>左 52%</b><b>右 48%</b></div><img class="proto-balance-figure" src="training-web/assets/assets/images/demo-strength-figure.png" alt="左侧蓝色，右侧淡蓝色"><small>左 · 幅度 40.2 cm　右 · 幅度 37.6 cm</small>')+
-     protoCard('<div class="proto-row"><b>每一组的左右力量</b>'+(!noAi?protoButton('切换动作','cable'):'')+'</div><small>'+(!noAi&&cable?'弯举':'坐姿划船')+'</small>'+
-       [53,52,51].map((left,i)=>'<details><summary>第 '+(i+1)+' 组</summary><div class="proto-row"><span>左 '+left+'%</span><span>右 '+(100-left)+'%</span></div><div class="bar"><b style="width:'+left+'%"></b></div></details>').join(''))+
-     protoCard('<h3>力量强度分布</h3><small>'+(noAi?'低 0%　中 83%　高 17%　极限 0%':'低 22%　中 26%　高 26%　极限 26%')+'</small>'):'')+'<a class="action" href="#app/history">完成</a>');
- }
- container.onclick=event=>{if(event.target.closest('button[data-action="cable"]')){cable=1-cable;render();}};
- render();
-}
-const historyTypes=['全部训练','计划训练','自由训练','跟练训练','自定义课程'];
-const historyRows=[
- ['12月8日','自定义课程','肩背力量','19:12','00:18:00','72'],
- ['12月8日','计划训练','背部与肩胛稳定','19:38','00:31:40','186'],
- ['12月7日','跟练训练','有氧燃脂','16:48','00:12:00','31'],
- ['12月6日','自定义课程','肩背力量','20:51','00:24:00','68'],
- ['12月5日','自由训练','普拉提','18:13','00:02:57','9']
-];
-function recordsPrototype(container,variant){
- let view=variant===0?0:variant===3?1:2, type=variant===5?4:0, date='', choose=false;
- const dates=[...new Set(historyRows.map(row=>row[0]))];
- function render(){
-   const tabs='<div class="proto-chips">'+['周','月','全部'].map((label,i)=>protoButton(label,'view:'+i,i===view)).join('')+'</div>';
-   const shown=[...historyRows].sort((a,b)=>b[0].localeCompare(a[0])||b[3].localeCompare(a[3])).filter(row=>(!date||row[0]===date)&&(view!==2||type===0||row[1]===historyTypes[type]));
-   const records=dates.filter(day=>shown.some(row=>row[0]===day)).map(day=>
-     '<h3>'+day+'</h3>'+shown.filter(row=>row[0]===day).map(([,kind,name,time,duration,kcal])=>'<a class="proto-card proto-row" href="#app/loop-report/'+reportRoute(day,kind)+'"><div><b>'+kind+' · '+name+'</b><small>2026/12/'+day.split('月')[1].slice(0,-1).padStart(2,'0')+' '+time+' · '+duration+'</small></div><b>'+kcal+' kcal ›</b></a>').join('')).join('');
-   const total=protoCard('<small>'+(view===0?'12月2日–12月8日 · 较前7天':'2026年12月 · 较上月')+'</small><div class="summary-metrics">'+
-     [['训练次数','5 次'],['累计时长','88.6 分钟'],['训练容量','3,558 kg'],['消耗热量','366 kcal']].map(([name,value])=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>').join('')+'</div>');
-   const calendar=protoCard('<h3>训练日历</h3><div class="proto-calendar">'+['一','二','三','四','五','六','日'].map(day=>'<small>'+day+'</small>').join('')+
-     '<span></span>'+Array.from({length:31},(_,i)=>protoButton(String(i+1),'date:12月'+(i+1)+'日',date==='12月'+(i+1)+'日')).join('')+'</div>');
-   const filters='<div class="proto-chips records">'+historyTypes.map((label,i)=>protoButton(label,'type:'+i,i===type)).join('')+protoButton('日期','date-picker',choose)+'</div>'+
-     (choose?'<div class="proto-chips records">'+['全部日期',...dates].map((label,i)=>protoButton(label,'date:'+(i===0?'':label),date===(i===0?'':label))).join('')+'</div>':'');
-   container.innerHTML=protoFrame('全部训练记录','',
-     tabs+(view===2?filters:total+(view===1?calendar:''))+
-     ((view===2||date)?(records||protoCard('没有符合条件的训练记录')):protoCard('<h3>训练容量</h3><small>柱状为每日容量　单位 kg</small><div class="proto-row" style="height:82px;align-items:end;margin-top:8px"><div style="flex:1;text-align:center"><div style="height:2px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D1</small></div><div style="flex:1;text-align:center"><div style="height:2px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D2</small></div><div style="flex:1;text-align:center"><div style="height:2px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D3</small></div><div style="flex:1;text-align:center"><div style="height:5.6000000000000005px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D4</small></div><div style="flex:1;text-align:center"><div style="height:20.720000000000002px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D5</small></div><div style="flex:1;text-align:center"><div style="height:2.24px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D6</small></div><div style="flex:1;text-align:center"><div style="height:56.00000000000001px;margin:0 auto;width:48%;border-radius:3px;background:#286bd1"></div><small>D7</small></div></div>')));
- }
- container.onclick=event=>{
-   const action=event.target.closest('button[data-action]')?.dataset.action;
-   if(!action)return;
-   const [key,value]=action.split(':');
-   if(key==='view'){view=Number(value);date='';}
-   if(key==='type')type=Number(value);
-   if(key==='date-picker')choose=!choose;
-   if(key==='date')date=value;
-   render();
- };
- render();
-}
 function calendarPrototype(container,bookingMode){
  let booked=false, selected=9;
  const labels=[['计划场次','背部与肩胛稳定','打开计划详情 · 第 2 周第 3 天','plans/1'],['课程预约','肩背力量','打开本次预约课程','templates/1'],['独立训练','力量训练','查看本场报告','loop-report/2']];
@@ -3104,9 +3029,6 @@ function mountDocPrototype(target,id,v){
  const openDiscomfort=()=>{location.hash=link('loop-discomfort');};
  switch(id){
    case 'loop-load':restPrototype(wrap,v,openDiscomfort);break;
-   case 'loop-report':reportPrototype(wrap,v);break;
-   case 'profiledata':profileDataPrototype(wrap);break;
-   case 'history':if(v===1||v===2)return false;recordsPrototype(wrap,v);break;
    case 'schedule':if(v<1)return false;calendarPrototype(wrap,false);break;
    case 'templates':if(v<2)return false;calendarPrototype(wrap,true);break;
    default:return false;
@@ -3114,17 +3036,6 @@ function mountDocPrototype(target,id,v){
  target.className='screen prototype';
  target.append(wrap);
  return true;
-}
-
-const reportRoute=(day,kind)=>kind==='计划训练'?0:kind==='自定义课程'?(day==='12月8日'?2:3):kind==='跟练训练'?4:5;
-function profileDataPrototype(container){
- const recent=[historyRows[1],historyRows[0],historyRows[2]];
- const cards=recent.map(([day,kind,name,time,length,kcal])=>'<a class="proto-card proto-row" href="#app/loop-report/'+reportRoute(day,kind)+'"><span><b>'+kind+' · '+name+'</b><small>2026/12/'+(kind==='跟练训练'?'07':'08')+' '+time+' · '+length+'</small></span><b>'+kcal+' kcal ›</b></a>').join('');
- container.innerHTML=protoFrame('陈一然','滨江训练馆 · 年卡会员',
-   '<h3>用户数据</h3>'+protoCard('<p>最近7天训练数据</p><div class="summary-metrics">'+
-   [['近7日训练','5 次'],['累计时长','1.5 小时'],['训练容量','3,558 kg'],['消耗热量','366 kcal']].map(([name,value])=>'<div><small>'+name+'</small><strong>'+value+'</strong><small>↑ 新增</small></div>').join('')+'</div>')+
-   '<div class="proto-row"><h3>最近训练</h3><a href="#app/history">全部记录 ›</a></div>'+cards+
-   '<h3>体测记录</h3>'+protoCard('VISBODY M60 · 11-18'));
 }
 
 function startRecoveryFrame(screen){
@@ -3169,21 +3080,9 @@ function startFrame(){clearInterval(timer);clearTimeout(timeout);iframe=null;rea
    return;
  }
  const href=url(active,variant);
- const recordedShot=active==='profiledata'||active==='history';
- const hasInline=active==='loop-report'||active==='loop-load'||active==='schedule'&&variant===1||active==='templates'&&variant===2||recordedShot;
- if(hasInline){
-   const show=new URLSearchParams(location.search).has('prototype');
-   if(recordedShot&&!show){
-     const picture=new Image();
-     picture.alt=selectedModule(active).title+' · '+appStates(active)[variant];
-     picture.src=shot(active,variant);
-     picture.onerror=()=>{s.replaceChildren();mountDocPrototype(s,active,active==='history'?previewVariant(active,variant):variant);};
-     s.className='screen still';s.append(picture);
-   }else mountDocPrototype(s,active,active==='history'?previewVariant(active,variant):variant);
-   $('external').hidden=!recordedShot;
-   $('external').href=location.pathname+(show?'':'?prototype=1')+location.hash;
-   $('external').textContent=show?'查看截图 ↗':'打开交互示意 ↗';
-   $('help').textContent=recordedShot&&!show?'界面示意图 · 使用当前训练样本。':'';
+ if(!admin&&mountDocPrototype(s,active,variant)){
+   $('external').hidden=true;
+   $('help').textContent='';
    return;
  }
  $('external').hidden=false;
@@ -3192,7 +3091,7 @@ $('help').textContent='';
 if(!live&&!admin){const img=new Image();img.src=shot(active,variant);img.alt=pages.find(p=>p.id===active).title+' · '+appStates(active)[variant]+' · 项目实拍';s.append(img);return;}
 iframe=document.createElement('iframe');iframe.title=admin?'内容运营后台':'VisBody Flutter 实际项目';iframe.src=href;s.append(iframe);if(admin)return;
 const loading=document.createElement('div');loading.className='loading';loading.textContent='正在载入 Flutter 页面';s.append(loading);
-timer=setInterval(()=>{let root;try{root=iframe?.contentDocument?.documentElement}catch{return}if(!root||root.dataset.reviewReady!==previewModule(active))return;clearTimeout(timeout);loading.remove();const seen=root.dataset.reviewPage||active;if(readyMark===null){readyMark=seen;return}if(readyMark!==seen){readyMark=seen;if(specFor(seen)&&seen!=='publish'){rulePage=seen;rules()}}},220);
+timer=setInterval(()=>{let root;try{root=iframe?.contentDocument?.documentElement}catch{return}if(!root||root.dataset.reviewReady!==active)return;clearTimeout(timeout);loading.remove();const seen=root.dataset.reviewPage||active;if(readyMark===null){readyMark=seen;return}if(readyMark!==seen){readyMark=seen;if(specFor(seen)&&seen!=='publish'){rulePage=seen;rules()}}},220);
 timeout=setTimeout(()=>{if(!loading.isConnected)return;loading.remove();$('help').innerHTML='页面载入较慢。<button id="retry">重新载入</button> <a target="_blank" href="'+shot(active,variant)+'">查看该页实际截图</a>';$('retry').onclick=startFrame;},20000);
 }
 function load(){
