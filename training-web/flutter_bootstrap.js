@@ -45,4 +45,7 @@ _flutter.buildConfig = {"engineRevision":"371f77202a73e8dff57a8b3bff75bca55c090a
 const debugPreview = _flutter.buildConfig.builds.some(
   (build) => build.compileTarget === "dartdevc",
 );
-_flutter.loader.load({ config: { canvasKitBaseUrl: new URL("canvaskit/", document.baseURI).href } });
+for (const build of _flutter.buildConfig.builds) {
+  if (build.mainJsPath) build.mainJsPath += '?rev=522391711daa';
+}
+_flutter.loader.load({config:{canvasKitBaseUrl:new URL('canvaskit/', document.baseURI).href}});
