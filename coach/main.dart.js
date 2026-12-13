@@ -62399,7 +62399,7 @@
     prepareCoachSession(scene) {
       var $async$goto = 0,
         $async$completer = A._makeAsyncAwaitCompleter(type$.void),
-        t2, t3, storage, sample, river, owners, tasks, _i, pendingTask, today, t1;
+        t2, t3, storage, sample, river, owners, tasks, _i, pendingTask, today, incident, t1;
       var $async$prepareCoachSession = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
         if ($async$errorCode === 1)
           return A._asyncRethrow($async$result, $async$completer);
@@ -62497,8 +62497,11 @@
             case 14:
               // then
               today = new A.DateTime(Date.now(), 0, false);
+              t2 = A.Uri_base().get$queryParameters().$index(0, "resume");
+              t3 = today._addMicroseconds$1(-864e8);
+              incident = new A.TrainingRecovery("\u5de6\u80a9", "\u660e\u663e", "row", 2, true, t3, false, 0, null, null, B.List_empty0, B.List_empty0);
               $async$goto = 16;
-              return A._asyncAwait(t1.submitRecovery$3("river", "demo", new A.TrainingRecovery("\u5de6\u80a9", "\u660e\u663e", "row", null, false, today._addMicroseconds$1(-864e8), true, 1, today, null, B.List_empty0, B.List_empty0)), $async$prepareCoachSession);
+              return A._asyncAwait(t1.submitRecovery$3("river", "demo", t2 === "609" ? incident : new A.TrainingRecovery("\u5de6\u80a9", "\u660e\u663e", "row", 2, true, t3, true, 1, today, null, B.List_empty0, B.List_empty0)), $async$prepareCoachSession);
             case 16:
               // returning from await.
             case 15:
@@ -215948,7 +215951,10 @@
       t3 = A._asInt(t2.$index(slot, 0));
       t4 = A._asInt(t2.$index(slot, 1));
       t5 = A._asInt(t2.$index(slot, 2));
-      t6 = A._asBool(t2.$index(slot, 3));
+      if (J.$eq$(t2.$index(slot, 3), true))
+        t6 = !(t2.get$length(slot) > 6 && J.$eq$(t2.$index(slot, 6), true));
+      else
+        t6 = false;
       t7 = A._asIntQ(t2.$index(slot, 4));
       t8 = A._asBool(t2.$index(slot, 5));
       t9 = t2.get$length(slot) > 6 && J.$eq$(t2.$index(slot, 6), true);
@@ -254126,25 +254132,45 @@
       return A._asyncStartSync($async$review$1, $async$completer);
     },
     build$1(context) {
-      var t2, t3, t4, t5, t6, t7, t8, t9, _this = this, _null = null,
-        t1 = _this._widget.task._values,
-        request = t1[2],
-        member = B.Map_R7AIK.$index(0, t1[1]);
+      var details, member, t5, t6, t7, t8, t9, t10, t11, _i, line, _this = this, _null = null,
+        t1 = _this._widget,
+        t2 = t1.task._values,
+        request = t2[2],
+        time = request.date.toLocal$0(),
+        t3 = B.JSString_methods.padLeft$2(B.JSInt_methods.toString$0(A.Primitives_getHours(time)), 2, "0"),
+        t4 = B.JSString_methods.padLeft$2(B.JSInt_methods.toString$0(A.Primitives_getMinutes(time)), 2, "0");
+      t1 = t1.local;
+      if (t1 != null)
+        details = A._asStringQ(type$.Map_dynamic_dynamic._as(B.C_JsonCodec.decode$2$reviver(t1.snapshot, _null)).$index(0, "workoutContext"));
+      else
+        details = t2[1] === "demo" && request.exerciseId === "row" && request.groupNumber === 2 ? "\u80cc\u90e8\u529b\u91cf\u8bad\u7ec3\n\u5750\u59ff\u5212\u8239 \xb7 \u7b2c 2 \u7ec4\u540e\n\u53cd\u9988\u65f6\u5df2\u7ec3\n\u9ad8\u4f4d\u4e0b\u62c9  3 \u7ec4 \xd7 10 \u6b21\n\u5750\u59ff\u5212\u8239  2 \u7ec4 \xd7 10 \u6b21\n\u53cd\u9988\u65f6\u672a\u6267\u884c\n\u5750\u59ff\u5212\u8239  1 \u7ec4 \xd7 10 \u6b21\n\u5355\u81c2\u659c\u62c9  2 \u7ec4 \xd7 10 \u6b21\n\u5df2\u9009\u62e9\u7ed3\u675f\u8bad\u7ec3" : _null;
+      member = B.Map_R7AIK.$index(0, _this._widget.task._values[1]);
       if (member == null)
         member = _this._widget.task._values[1];
       t1 = request.awaitingCoach;
       t2 = t1 ? "\u8bad\u7ec3\u4e0d\u9002\u590d\u6838" : "\u8bad\u7ec3\u4e0d\u9002\u8ddf\u8fdb";
-      t3 = t1 ? new A.Footer("\u901a\u8fc7\u6062\u590d\u7533\u8bf7", new A._CoachRecoveryReviewState_build_closure(_this), _this.saving, _null) : _null;
-      t4 = A.Text$0(member, _null, _null, _null, _null);
-      t5 = B.JSArray_methods.join$1(request.get$reportedAreas(), "\u3001");
-      t6 = A.DiscomfortSeverity_displayLabel(request.severity);
-      t7 = t1 ? "\u7b2c " + request.reviewRound + " \u6b21\u6062\u590d\u7533\u8bf7 \xb7 \u4f1a\u5458\u5df2\u53cd\u9988\u7f13\u89e3" : "\u5df2\u6536\u5230\u4e0d\u9002\u53cd\u9988\uff0c\u7b49\u5f85\u4f1a\u5458\u4e3b\u52a8\u7533\u8bf7\u6062\u590d\u3002";
-      t8 = request.get$blocksAll() ? "\u5f53\u524d\u6240\u6709\u8bad\u7ec3\u6682\u7f13" : "\u5f53\u524d\u4ec5\u6682\u7f13\u76f8\u5173\u52a8\u4f5c";
-      t9 = type$.JSArray_Widget;
-      t9 = A._setArrayType([new A.Surface(A.Column$(A._setArrayType([t4, B.SizedBox_null_6_null_null, new A.Meta(t5 + " \xb7 " + A.S(t6), _null, 13, _null), new A.Meta(t7, _null, 13, _null), new A.Meta(t8, _null, 13, _null)], t9), B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 0, B.VerticalDirection_1), _null, B.EdgeInsets_16_16_16_16, _null, 18, false, false, _null)], t9);
+      t5 = t1 ? new A.Footer("\u901a\u8fc7\u6062\u590d\u7533\u8bf7", new A._CoachRecoveryReviewState_build_closure(_this), _this.saving, _null) : _null;
+      t6 = A.Text$0(member, _null, _null, _null, _null);
+      t7 = B.JSArray_methods.join$1(request.get$reportedAreas(), "\u3001");
+      t8 = A.DiscomfortSeverity_displayLabel(request.severity);
+      t9 = t1 ? "\u7b2c " + request.reviewRound + " \u6b21\u6062\u590d\u7533\u8bf7 \xb7 \u4f1a\u5458\u5df2\u53cd\u9988\u7f13\u89e3" : "\u5df2\u6536\u5230\u4e0d\u9002\u53cd\u9988\uff0c\u7b49\u5f85\u4f1a\u5458\u4e3b\u52a8\u7533\u8bf7\u6062\u590d\u3002";
+      t10 = request.get$blocksAll() ? "\u5f53\u524d\u6240\u6709\u8bad\u7ec3\u6682\u7f13" : "\u5f53\u524d\u4ec5\u6682\u7f13\u76f8\u5173\u52a8\u4f5c";
+      t11 = type$.JSArray_Widget;
+      t10 = A._setArrayType([new A.Surface(A.Column$(A._setArrayType([t6, new A.Meta("\u53cd\u9988\u65f6\u95f4 \xb7 " + A.Primitives_getYear(time) + " \u5e74 " + A.Primitives_getMonth(time) + " \u6708 " + A.Primitives_getDay(time) + " \u65e5 " + (t3 + ":" + t4), _null, 13, _null), B.SizedBox_null_6_null_null, new A.Meta(t7 + " \xb7 " + A.S(t8), _null, 13, _null), new A.Meta(t9, _null, 13, _null), new A.Meta(t10, _null, 13, _null)], t11), B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 0, B.VerticalDirection_1), _null, B.EdgeInsets_16_16_16_16, _null, 18, false, false, _null)], t11);
+      if (details != null && details.length !== 0) {
+        t3 = A._setArrayType([], t11);
+        for (t4 = details.split("\n"), t6 = t4.length, _i = 0; _i < t6; ++_i) {
+          line = t4[_i];
+          if (line === "\u53cd\u9988\u65f6\u5df2\u7ec3" || line === "\u53cd\u9988\u65f6\u672a\u6267\u884c")
+            t3.push(new A.Padding(B.EdgeInsets_0_14_0_5, A.Text$0(line, _null, _null, B.TextStyle_C1X, _null), _null));
+          else
+            t3.push(new A.Padding(B.EdgeInsets_0_3_0_3, new A.Meta(line, _null, 13, _null), _null));
+        }
+        B.JSArray_methods.addAll$1(t10, A._setArrayType([B.SizedBox_null_12_null_null, new A.Surface(A.Column$(t3, B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 0, B.VerticalDirection_1), _null, B.EdgeInsets_16_16_16_16, _null, 18, false, false, _null)], t11));
+      }
       if (t1)
-        t9.push(A.TextButton$(B.Text_3M9, _this.saving ? _null : new A._CoachRecoveryReviewState_build_closure0(_this), _null));
-      return new A.Screen(t2, t9, _null, t3, _null);
+        t10.push(A.TextButton$(B.Text_3M9, _this.saving ? _null : new A._CoachRecoveryReviewState_build_closure0(_this), _null));
+      return new A.Screen(t2, t10, _null, t5, _null);
     }
   };
   A._CoachRecoveryReviewState_review_closure.prototype = {
@@ -276623,7 +276649,9 @@
     B.EdgeInsets_0_12_0_8 = new A.EdgeInsets(0, 12, 0, 8);
     B.EdgeInsets_0_13_0_13 = new A.EdgeInsets(0, 13, 0, 13);
     B.EdgeInsets_0_14_0_14 = new A.EdgeInsets(0, 14, 0, 14);
+    B.EdgeInsets_0_14_0_5 = new A.EdgeInsets(0, 14, 0, 5);
     B.EdgeInsets_0_2_0_2 = new A.EdgeInsets(0, 2, 0, 2);
+    B.EdgeInsets_0_3_0_3 = new A.EdgeInsets(0, 3, 0, 3);
     B.EdgeInsets_0_48_0_0 = new A.EdgeInsets(0, 48, 0, 0);
     B.EdgeInsets_0_52_0_0 = new A.EdgeInsets(0, 52, 0, 0);
     B.EdgeInsets_0_5_0_0 = new A.EdgeInsets(0, 5, 0, 0);
