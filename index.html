@@ -3940,7 +3940,10 @@ function docPage(){
   const extra=group==='安排与准备'?[['推荐计划与加入详情','training-catalog-review','原版推荐计划的查看、选择训练日和加入。']]:group==='训练执行'?[['组间负重建议','loop-load','查看各体感选项对应的下一组阻力。'],['不适反馈与恢复核对','loop-discomfort','多选不适部位、跳过受影响动作及复核。']]:[];
   body='<p class="lead">'+esc(description[group])+'</p>'+table(['功能','用途'],[...entries.map(item=>[item.title,item.intent]),...extra.map(([label,,intent])=>[label,intent])])+'<div class="modulelinks">'+[...entries.map(item=>navlink(item.id,item.title)),...extra.map(([label,id])=>navlink(id,label))].join('')+'</div>';
  }else if(active==='overview'){
- body=`<p class="lead">${esc(o.goal)}</p><h2>使用角色</h2><p>${esc(o.roles)}</p><h2>功能范围</h2><p>${esc(o.scope)}</p><h2>业务主流程</h2><p>${esc(o.handoff)}</p><h2>共同约定</h2>${ul(o.contracts)}<h2>功能详细设计</h2><div class="modulelinks">`+lists[side].map(p=>`<a href="${link(p.id)}">${esc(p.title)}</a>`).join('')+'</div>';
+ const flowOverview=side==='app'
+  ? '<div class="modulelinks"><a href="Visbody训练系统流程总览.html" target="_blank" rel="noopener">训练系统流程总览 ↗</a></div>'
+  : '';
+ body=`<p class="lead">${esc(o.goal)}</p>${flowOverview}<h2>使用角色</h2><p>${esc(o.roles)}</p><h2>功能范围</h2><p>${esc(o.scope)}</p><h2>业务主流程</h2><p>${esc(o.handoff)}</p><h2>共同约定</h2>${ul(o.contracts)}<h2>功能详细设计</h2><div class="modulelinks">`+lists[side].map(p=>`<a href="${link(p.id)}">${esc(p.title)}</a>`).join('')+'</div>';
  }else if(active==='training-structure'){
  body='<p class="lead">动作定义练什么，课程定义一次怎么练，计划定义哪天练哪门课程。</p>'+
    '<h2>三者怎么组合</h2>'+
