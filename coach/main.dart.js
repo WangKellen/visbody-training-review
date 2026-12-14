@@ -252953,13 +252953,12 @@
       }
     },
     build$1(context) {
-      var stale, review, adjustment, start, actionable, $status, t3, t4, t5, t6, t7, t8, t9, t10, value, result, t11, t12, t13, index, week, t14, t15, t16, t17, t18, t19, t20, offset, _this = this, _null = null,
+      var stale, review, start, actionable, $status, t3, t4, t5, t6, t7, t8, t9, value, result, t10, t11, t12, index, week, t13, t14, t15, t16, t17, t18, t19, offset, _this = this, _null = null,
         t1 = _this.get$_opened(),
         t2 = _this.get$_latest();
       t1 = t1.id === t2.id && t1.memberId === t2.memberId && t1.shopId === t2.shopId && t1.version === t2.version;
       stale = !t1;
       review = stale ? _this.get$_opened() : _this.get$_latest();
-      adjustment = review.approvedVersion != null && review.stage !== B.KuafuStage_1;
       start = review.approvedStart;
       if (start == null)
         start = review.plannedStart;
@@ -252969,7 +252968,7 @@
       else {
         switch (review.stage.index) {
           case 0:
-            t1 = adjustment ? "\u5f85\u786e\u8ba4 \xb7 \u8865\u6d4b\u8c03\u6574" : "\u5f85\u786e\u8ba4 \xb7 \u9996\u4efd\u8ba1\u5212";
+            t1 = "\u5f85\u786e\u8ba4 \xb7 \u9996\u4efd\u8ba1\u5212";
             break;
           case 1:
             t1 = "\u7b2c 1 \u5468\u5df2\u4e0b\u53d1";
@@ -252979,25 +252978,20 @@
         }
         $status = t1;
       }
-      t1 = adjustment ? "\u5ba1\u6838\u8c03\u6574\u8ba1\u5212" : "\u9996\u4efd\u5938\u7236\u8ba1\u5212";
-      if (actionable) {
-        t2 = adjustment ? "\u786e\u8ba4\u8c03\u6574" : "\u786e\u8ba4\u5e76\u4e0b\u53d1\u7b2c 1 \u5468";
-        t2 = new A.Footer(t2, new A._CoachKuafuPreviewState_build_closure(_this), false, _null);
-      } else
-        t2 = _null;
-      t3 = $._active;
-      t4 = _this._widget;
-      t4.toString;
-      t5 = A.Text$0("\u4e00\u7136 \xb7 \u5938\u7236\u8bad\u7ec3\u8ba1\u5212", _null, _null, B.TextStyle_htJ, _null);
-      t6 = review.version;
-      t7 = review.motionReportId;
-      t8 = t7 != null;
-      t9 = t8 ? "\u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30" : "\u4f53\u6d4b \xb7 \u6682\u5b9a\u65b9\u6848";
-      t10 = type$.JSArray_Widget;
-      t9 = A._setArrayType([new A.Meta($status, t3.blue, 13, _null), t5, new A.Meta("\u4f1a\u5458\u7f16\u53f7 " + t4.member.number + " \xb7 \u6ee8\u6c5f\u8bad\u7ec3\u9986", _null, 13, _null), new A.Meta("\u65b9\u6848 v" + t6 + " \xb7 " + t9, _null, 13, _null)], t10);
+      t1 = actionable ? new A.Footer("\u786e\u8ba4\u5e76\u4e0b\u53d1\u7b2c 1 \u5468", new A._CoachKuafuPreviewState_build_closure(_this), false, _null) : _null;
+      t2 = $._active;
+      t3 = _this._widget;
+      t3.toString;
+      t4 = A.Text$0("\u4e00\u7136 \xb7 \u5938\u7236\u8bad\u7ec3\u8ba1\u5212", _null, _null, B.TextStyle_htJ, _null);
+      t5 = review.version;
+      t6 = review.motionReportId;
+      t7 = t6 != null;
+      t8 = t7 ? "\u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30" : "\u4f53\u6d4b";
+      t9 = type$.JSArray_Widget;
+      t8 = A._setArrayType([new A.Meta($status, t2.blue, 13, _null), t4, new A.Meta("\u4f1a\u5458\u7f16\u53f7 " + t3.member.number + " \xb7 \u6ee8\u6c5f\u8bad\u7ec3\u9986", _null, 13, _null), new A.Meta("\u65b9\u6848 v" + t5 + " \xb7 " + t8, _null, 13, _null)], t9);
       if (stale)
-        t9.push(A.TextButton$(B.Text_2gs, new A._CoachKuafuPreviewState_build_closure0(_this), _null));
-      t4 = A.Column$(t9, B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 6, B.VerticalDirection_1);
+        t8.push(A.TextButton$(B.Text_2gs, new A._CoachKuafuPreviewState_build_closure0(_this), _null));
+      t3 = A.Column$(t8, B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 6, B.VerticalDirection_1);
       value = _this.___CoachKuafuPreviewState__bodyBinding_FI;
       if (value === $) {
         result = _this.get$_session().checkBodyBinding$0();
@@ -253005,39 +252999,37 @@
         _this.___CoachKuafuPreviewState__bodyBinding_FI = result;
         value = result;
       }
-      t5 = t8 ? "\u62a5\u544a \xb7 \u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30\u5747\u5df2\u5165\u5e93" : "\u62a5\u544a \xb7 \u4f53\u6d4b\u6709\u6548\uff0c\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30\u5f85\u8865\u6d4b";
-      t5 = A._setArrayType([new A.FutureBuilder(value, new A._CoachKuafuPreviewState_build_closure1(), _null, type$.FutureBuilder_Record_2_bool_accepted_and_Record_4_String_bodyMemberId_and_String_memberId_and_String_shopId_and_String_shopName_binding), B.Meta_dgY, B.Meta_cJB, B.Meta_F8j, new A.Meta(t5, _null, 13, _null), new A.Meta("\u4f53\u6d4b\u62a5\u544a\u7f16\u53f7 " + ("M60-" + _this._widget.member.number + "-01"), _null, 12, _null)], t10);
-      if (t8)
-        t5.push(new A.Meta("\u52a8\u4f5c\u8bc4\u4f30\u7f16\u53f7 " + t7, _null, 12, _null));
-      if (adjustment && review.reduced)
-        t5.push(new A.Meta("\u7ad9\u59ff\u63a8\u4e3e \xb7 \u6bcf\u4fa7 6 kg \u2192 4 kg\uff0c\u4ec5\u5e94\u7528\u4e8e\u5c1a\u672a\u5f00\u7ec3\u7684\u9002\u7528\u573a\u6b21", $._active.blue, 13, _null));
-      t3 = A._setArrayType([new A.Surface(t4, _null, B.EdgeInsets_16_16_16_16, t3.paleBlue, 18, false, false, _null), B.SizedBox_null_12_null_null, B.SectionTitle_3bs, new A.Surface(A.Column$(t5, B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 5, B.VerticalDirection_1), _null, B.EdgeInsets_16_16_16_16, _null, 18, false, false, _null), B.SizedBox_null_12_null_null, B.SectionTitle_n47], t10);
-      for (t4 = A.IndexedIterable_IndexedIterable(B.List_HfE, 0, type$.Record_3_String_detail_and_String_frequency_and_String_title), t5 = J.get$iterator$ax(t4._source), t7 = t4._start, t4 = new A.IndexedIterator(t5, t7, A._instanceType(t4)._eval$1("IndexedIterator<1>")), t8 = review.id, t9 = type$.ValueKey_Record_3_String_and_int_and_int, t11 = type$.int, t12 = review.reduced; t4.moveNext$0();) {
-        t13 = t4.__internal$_index;
-        t13 = t13 >= 0 ? new A._Record_2(t7 + t13, t5.get$current()) : A.throwExpression(A.IterableElementError_noElement());
-        index = t13._0;
-        week = t13._1;
-        t13 = index === 0;
-        t14 = A.Text$0("\u7b2c " + (index + 1) + " \u5468 \xb7 " + week._2, _null, _null, _null, _null);
-        t15 = week._1;
-        t15 = t13 ? t15 : t15 + " \xb7 \u8def\u7ebf\u9884\u89c8 \xb7 \u5f85\u751f\u6210";
-        t16 = A._setArrayType([new A.Align(B.Alignment_m1_0, _null, _null, new A.Meta(week._0, _null, 13, _null), _null)], t10);
-        if (t13)
-          for (t17 = A.IndexedIterable_IndexedIterable(B.List_0_2_4, 0, t11), t18 = J.get$iterator$ax(t17._source), t19 = t17._start, t17 = new A.IndexedIterator(t18, t19, A._instanceType(t17)._eval$1("IndexedIterator<1>")); t17.moveNext$0();) {
-            t20 = t17.__internal$_index;
-            t20 = t20 >= 0 ? new A._Record_2(t19 + t20, t18.get$current()) : A.throwExpression(A.IterableElementError_noElement());
-            offset = t20._1;
-            t16.push(new A._SessionTile(t20._0 + 1, A.DateTime$(A.Primitives_getYear(start), A.Primitives_getMonth(start), A.Primitives_getDay(start) + offset, 0, 0), A.kuafuSessionExercises(offset, t12), _null));
+      t4 = t7 ? "\u62a5\u544a \xb7 \u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30\u5747\u5df2\u5165\u5e93" : "\u62a5\u544a \xb7 \u4f53\u6d4b\u6709\u6548";
+      t4 = A._setArrayType([new A.FutureBuilder(value, new A._CoachKuafuPreviewState_build_closure1(), _null, type$.FutureBuilder_Record_2_bool_accepted_and_Record_4_String_bodyMemberId_and_String_memberId_and_String_shopId_and_String_shopName_binding), B.Meta_dgY, B.Meta_cJB, B.Meta_F8j, new A.Meta(t4, _null, 13, _null), new A.Meta("\u4f53\u6d4b\u62a5\u544a\u7f16\u53f7 " + ("M60-" + _this._widget.member.number + "-01"), _null, 12, _null)], t9);
+      if (t7)
+        t4.push(new A.Meta("\u52a8\u4f5c\u8bc4\u4f30\u7f16\u53f7 " + t6, _null, 12, _null));
+      t2 = A._setArrayType([new A.Surface(t3, _null, B.EdgeInsets_16_16_16_16, t2.paleBlue, 18, false, false, _null), B.SizedBox_null_12_null_null, B.SectionTitle_3bs, new A.Surface(A.Column$(t4, B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 5, B.VerticalDirection_1), _null, B.EdgeInsets_16_16_16_16, _null, 18, false, false, _null), B.SizedBox_null_12_null_null, B.SectionTitle_n47], t9);
+      for (t3 = A.IndexedIterable_IndexedIterable(B.List_HfE, 0, type$.Record_3_String_detail_and_String_frequency_and_String_title), t4 = J.get$iterator$ax(t3._source), t6 = t3._start, t3 = new A.IndexedIterator(t4, t6, A._instanceType(t3)._eval$1("IndexedIterator<1>")), t7 = review.id, t8 = type$.ValueKey_Record_3_String_and_int_and_int, t10 = type$.int, t11 = review.reduced; t3.moveNext$0();) {
+        t12 = t3.__internal$_index;
+        t12 = t12 >= 0 ? new A._Record_2(t6 + t12, t4.get$current()) : A.throwExpression(A.IterableElementError_noElement());
+        index = t12._0;
+        week = t12._1;
+        t12 = index === 0;
+        t13 = A.Text$0("\u7b2c " + (index + 1) + " \u5468 \xb7 " + week._2, _null, _null, _null, _null);
+        t14 = week._1;
+        t14 = t12 ? t14 : t14 + " \xb7 \u8def\u7ebf\u9884\u89c8 \xb7 \u5f85\u751f\u6210";
+        t15 = A._setArrayType([new A.Align(B.Alignment_m1_0, _null, _null, new A.Meta(week._0, _null, 13, _null), _null)], t9);
+        if (t12)
+          for (t16 = A.IndexedIterable_IndexedIterable(B.List_0_2_4, 0, t10), t17 = J.get$iterator$ax(t16._source), t18 = t16._start, t16 = new A.IndexedIterator(t17, t18, A._instanceType(t16)._eval$1("IndexedIterator<1>")); t16.moveNext$0();) {
+            t19 = t16.__internal$_index;
+            t19 = t19 >= 0 ? new A._Record_2(t18 + t19, t17.get$current()) : A.throwExpression(A.IterableElementError_noElement());
+            offset = t19._1;
+            t15.push(new A._SessionTile(t19._0 + 1, A.DateTime$(A.Primitives_getYear(start), A.Primitives_getMonth(start), A.Primitives_getDay(start) + offset, 0, 0), A.kuafuSessionExercises(offset, t11), _null));
           }
-        t3.push(new A.Padding(B.EdgeInsets_0_0_0_8, new A.Surface(A.ExpansionTile$(t16, B.EdgeInsets_0_0_0_10, _null, _null, _null, t13, _null, _null, _null, new A.Meta(t15, _null, 12, _null), B.EdgeInsets_0_0_0_0, t14, _null), _null, B.EdgeInsets_12_0_12_0, _null, 18, false, false, new A.ValueKey(new A._Record_3(t8, t6, index), t9)), _null));
+        t2.push(new A.Padding(B.EdgeInsets_0_0_0_8, new A.Surface(A.ExpansionTile$(t15, B.EdgeInsets_0_0_0_10, _null, _null, _null, t12, _null, _null, _null, new A.Meta(t14, _null, 12, _null), B.EdgeInsets_0_0_0_0, t13, _null), _null, B.EdgeInsets_12_0_12_0, _null, 18, false, false, new A.ValueKey(new A._Record_3(t7, t5, index), t8)), _null));
       }
       if (!B.Set_ZxUed.contains$1(0, A.Uri_base().get$host()))
-        t4 = B.JSString_methods.startsWith$1(A.Uri_base().get$path(), "/visbody-training-review/");
+        t3 = B.JSString_methods.startsWith$1(A.Uri_base().get$path(), "/visbody-training-review/");
       else
-        t4 = true;
-      if (t4)
-        t3.push(A.TextButton$(B.Text_WM4, new A._CoachKuafuPreviewState_build_closure2(_this), _null));
-      return new A.Screen(t1, t3, _null, t2, _null);
+        t3 = true;
+      if (t3)
+        t2.push(A.TextButton$(B.Text_WM4, new A._CoachKuafuPreviewState_build_closure2(_this), _null));
+      return new A.Screen("\u9996\u4efd\u5938\u7236\u8ba1\u5212", t2, _null, t1, _null);
     }
   };
   A._CoachKuafuPreviewState_initState_closure.prototype = {
@@ -254535,7 +254527,7 @@
         review = t11._1;
         switch (review.stage.index) {
           case 0:
-            t11 = review.approvedVersion != null ? "\u5938\u7236\u8865\u6d4b \xb7 \u8c03\u6574\u5f85\u786e\u8ba4" : "\u9996\u4efd\u5938\u7236\u8ba1\u5212 \xb7 \u5f85\u786e\u8ba4";
+            t11 = "\u9996\u4efd\u5938\u7236\u8ba1\u5212 \xb7 \u5f85\u786e\u8ba4";
             break;
           case 1:
             t11 = "\u7b2c 1 \u5468\u5df2\u4e0b\u53d1";
@@ -254543,7 +254535,7 @@
           default:
             t11 = _null;
         }
-        t13 = review.motionReportId != null ? "\u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30" : "\u4f53\u6d4b \xb7 \u6682\u5b9a\u65b9\u6848";
+        t13 = review.motionReportId != null ? "\u4f53\u6d4b\u4e0e\u9996\u6b21\u52a8\u4f5c\u8bc4\u4f30" : "\u4f53\u6d4b";
         B.JSArray_methods.addAll$1(t6, A._setArrayType([new A._PendingCard("\u4e00\u7136 \xb7 " + ("\u4f1a\u5458\u7f16\u53f7 " + member.number), t11, "\u6ee8\u6c5f\u8bad\u7ec3\u9986 \xb7 " + t13 + " \xb7 v" + review.version, _null, new A._WorkbenchList_build__closure0(_box_0, context), _null), B.SizedBox_null_10_null_null], t17));
       }
       _box_1 = {};
