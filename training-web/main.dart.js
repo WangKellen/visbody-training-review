@@ -318587,10 +318587,14 @@
     }
   };
   A._TodayTabState.prototype = {
+    get$_firstUse() {
+      var t1 = this._widget.store;
+      return t1._enrollment.planId == null && t1.ofKind$1(B.TrainingKind_3).length === 0;
+    },
     _today$_refresh$0() {
       var $async$goto = 0,
         $async$completer = A._makeAsyncAwaitCompleter(type$.void),
-        $async$returnValue, $async$self = this;
+        $async$returnValue, $async$self = this, t1;
       var $async$_today$_refresh$0 = A._wrapJsFunctionForAsync(function($async$errorCode, $async$result) {
         if ($async$errorCode === 1)
           return A._asyncRethrow($async$result, $async$completer);
@@ -318598,11 +318602,12 @@
           switch ($async$goto) {
             case 0:
               // Function start
+              t1 = $async$self.get$_firstUse();
               $async$goto = 3;
               return A._asyncAwait($async$self._widget.onRefresh$0(), $async$_today$_refresh$0);
             case 3:
               // returning from await.
-              if ($async$self._framework$_element == null) {
+              if ($async$self._framework$_element == null || t1 || $async$self.get$_firstUse()) {
                 // goto return
                 $async$goto = 1;
                 break;
@@ -318619,12 +318624,11 @@
       var motivation, firstUse, devices, t2, offerAssessment, assessed, showSchedule, invite, t3, t4, _0_0, opening, _i, plan, _this = this, _null = null,
         samplePlan = _this._widget.store.find$1("p1"),
         scheduled = _this._widget.store.get$todaySchedule(),
-        records = _this._widget.store.ofKind$1(B.TrainingKind_3),
         t1 = _this._motivationIndex;
       if (!(t1 < 3))
         return A.ioore(B.List_RtB, t1);
       motivation = B.List_RtB[t1];
-      firstUse = records.length === 0 && _this._widget.store._enrollment.planId == null;
+      firstUse = _this.get$_firstUse();
       t1 = _this._widget.store;
       devices = t1.enrollmentDevices;
       t2 = devices !== B.EnrollmentDevices_1;
@@ -318644,7 +318648,7 @@
       t1 = A._setArrayType([B.SizedBox_null_6_null_null, new A.Padding(B.EdgeInsets_6_7_6_0, A.Column$(A._setArrayType([new A.Meta(t1, B.Color_YNg, 14, _null), B.SizedBox_null_4_null_null, A.Text$(firstUse ? "\u5f00\u59cb\u4f60\u7684\u7b2c\u4e00\u6b21\u8bad\u7ec3" : motivation, _null, _null, _null, _null, B.TextStyle_twL, _null, _null, _null)], t2), B.CrossAxisAlignment_0, B.MainAxisAlignment_0, B.MainAxisSize_1, 0), _null), B.SizedBox_null_15_null_null], t2);
       t3 = _this._widget;
       t4 = t3.store;
-      if (t4._enrollment.planId != null)
+      if (t4._enrollment.pending != null)
         B.JSArray_methods.addAll$1(t1, A._setArrayType([new A.EnrollmentStatusCard(t4, t3.workout, _null), B.SizedBox_null_10_null_null], t2));
       _0_0 = _this._widget.store._recovery;
       if (_0_0 != null) {
