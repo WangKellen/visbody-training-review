@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VisBody · 训练需求文档</title>
 <style>
-:root{--ink:#18243a;--muted:#52637a;--line:#dbe1e9;--blue:#2459ad;--wash:#eff3f8;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #749be1;outline-offset:2px}header{height:62px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}header img{width:96px;display:block}.brand{display:flex;align-items:center;gap:17px}.brand strong{border-left:1px solid var(--line);padding-left:17px}.edition,.minor,small{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:195px minmax(408px,1.15fr) minmax(345px,1fr);height:calc(100dvh - 62px)}nav,main,aside{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bec9d7 transparent}nav{padding:17px 12px;border-right:1px solid var(--line)}nav a{display:block;color:#344762;padding:6px 11px;border-radius:6px}nav a[aria-current]{background:#eaf1fe;color:#184b9c;font-weight:650;box-shadow:inset 3px 0 #3977d9}main{background:#edf1f6;padding:17px clamp(10px,1.9vw,32px) 24px}.stage{max-width:590px;margin:0 auto}.head,.inline{display:flex;align-items:center;justify-content:space-between;gap:10px}.head{max-width:390px;margin:0 auto 10px}.stage:has(.screen.admin) .head{max-width:none}.head strong{font-size:17px}button,.action{background:white;border:1px solid #c7d1df;border-radius:6px;padding:5px 9px;font-size:13px}.head select{max-width:160px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:white;font:inherit;font-size:12px}.review-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.review-gallery figure{margin:0}.review-gallery img{display:block;width:100%;max-width:390px;height:auto;border:1px solid var(--line);border-radius:14px}.review-gallery figcaption{margin:6px 0 12px;font-size:13px;color:var(--muted)}.head a{font-size:12px;font-weight:600;flex-shrink:0}.screen{position:relative;width:min(100%,390px);height:clamp(610px,calc(100dvh - 168px),810px);margin:auto;border-radius:20px;border:1px solid #bcc9d8;background:white;box-shadow:0 7px 24px #24375414;overflow:hidden}.screen iframe{display:block;border:0;width:100%;height:100%;background:#fff}.screen img{display:block;width:100%;height:100%;object-fit:contain;object-position:top;background:white}.screen.still{height:auto;aspect-ratio:390/760}.screen.admin{width:100%;max-width:none;border-radius:8px}.screen.admin iframe{width:100%;height:100%;border:0}.help{margin:12px auto 0;max-width:440px;color:var(--muted);font-size:12px}.help:empty{display:none}.help a{margin-left:5px}.loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#fff;color:#59718b;font-size:13px;pointer-events:none}.loading:before{content:"";border:2px solid #dbe4f0;border-top-color:#285db5;border-radius:50%;width:21px;height:21px;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}aside{padding:23px clamp(16px,2vw,33px) 28px;border-left:1px solid var(--line)}.eyebrow{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.06em}h1{font-size:24px;line-height:1.35;margin:5px 0 7px}p{margin:5px 0 10px}.purpose{color:#465973}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 8px}.tabs button{border:0;background:white;border-radius:0;padding:7px 8px;color:var(--muted)}.tabs button.on{color:var(--blue);box-shadow:inset 0 -2px var(--blue);font-weight:650}ul{padding-left:19px;margin:7px 0 16px}li{margin:7px 0}h3{font-size:15px;margin:15px 0 6px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:650}.color{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}.mobile{display:none}[hidden]{display:none!important}
+:root{--ink:#18243a;--muted:#52637a;--line:#dbe1e9;--blue:#2459ad;--wash:#eff3f8;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #749be1;outline-offset:2px}header{height:62px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}header img{width:96px;display:block}.brand{display:flex;align-items:center;gap:17px}.brand strong{border-left:1px solid var(--line);padding-left:17px}.edition,.minor,small{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:195px minmax(408px,1.15fr) minmax(345px,1fr);height:calc(100dvh - 62px)}nav,main,aside{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bec9d7 transparent}nav{padding:17px 12px;border-right:1px solid var(--line)}nav a{display:block;color:#344762;padding:6px 11px;border-radius:6px}nav a[aria-current]{background:#eaf1fe;color:#184b9c;font-weight:650;box-shadow:inset 3px 0 #3977d9}main{background:#edf1f6;padding:17px clamp(10px,1.9vw,32px) 24px}.stage{max-width:590px;margin:0 auto}.head,.inline{display:flex;align-items:center;justify-content:space-between;gap:10px}.head{max-width:390px;margin:0 auto 10px}.stage:has(.screen.admin) .head{max-width:none}.head strong{font-size:17px}.stage:has([data-review-tools]) .head{gap:6px;flex-wrap:wrap}.stage:has([data-review-tools]) .head strong{font-size:15px;white-space:nowrap}.stage:has([data-review-tools]) .head select{max-width:142px}button,.action{background:white;border:1px solid #c7d1df;border-radius:6px;padding:5px 9px;font-size:13px}.head select{max-width:160px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:white;font:inherit;font-size:12px}.review-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.review-gallery figure{margin:0}.review-gallery img{display:block;width:100%;max-width:390px;height:auto;border:1px solid var(--line);border-radius:14px}.review-gallery figcaption{margin:6px 0 12px;font-size:13px;color:var(--muted)}.head a{font-size:12px;font-weight:600;flex-shrink:0}.screen{position:relative;width:min(100%,390px);height:clamp(610px,calc(100dvh - 168px),810px);margin:auto;border-radius:20px;border:1px solid #bcc9d8;background:white;box-shadow:0 7px 24px #24375414;overflow:hidden}.screen iframe{display:block;border:0;width:100%;height:100%;background:#fff}.screen img{display:block;width:100%;height:100%;object-fit:contain;object-position:top;background:white}.screen.still{height:auto;aspect-ratio:390/760}.screen.admin{width:100%;max-width:none;border-radius:8px}.screen.admin iframe{width:100%;height:100%;border:0}.help{margin:12px auto 0;max-width:440px;color:var(--muted);font-size:12px}.help:empty{display:none}.help a{margin-left:5px}.loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#fff;color:#59718b;font-size:13px;pointer-events:none}.loading:before{content:"";border:2px solid #dbe4f0;border-top-color:#285db5;border-radius:50%;width:21px;height:21px;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}aside{padding:23px clamp(16px,2vw,33px) 28px;border-left:1px solid var(--line)}.eyebrow{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.06em}h1{font-size:24px;line-height:1.35;margin:5px 0 7px}p{margin:5px 0 10px}.purpose{color:#465973}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 8px}.tabs button{border:0;background:white;border-radius:0;padding:7px 8px;color:var(--muted)}.tabs button.on{color:var(--blue);box-shadow:inset 0 -2px var(--blue);font-weight:650}ul{padding-left:19px;margin:7px 0 16px}li{margin:7px 0}h3{font-size:15px;margin:15px 0 6px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:650}.color{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}.mobile{display:none}[hidden]{display:none!important}
 @media(max-width:1010px) and (min-width:781px){.layout{grid-template-columns:142px minmax(330px,1fr) minmax(280px,.86fr)}nav{padding:14px 6px}main{padding:13px 8px}aside{padding:16px 12px}.tabs button{padding:6px 4px}}@media(max-width:780px){header{height:54px;padding:0 12px}.brand{gap:8px}.brand img{width:75px}.brand strong{padding-left:8px}.edition{display:none}.layout{display:block;height:auto}.mobile{display:block}nav{padding:0;border:0}nav .links{display:none}nav.open .links{display:block;padding:8px 14px}main{padding:12px 8px}aside{border:0;padding:17px}.screen{height:clamp(610px,88dvh,810px)}}
 .switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:9px;background:#eaf0f6;padding:4px;margin-bottom:14px}.switcher button{background:transparent;border:0;padding:6px 2px;font-size:12px;font-weight:600;white-space:nowrap}.switcher button[aria-pressed="true"]{background:white;color:#1856a9;box-shadow:0 1px 4px #23375126}.docnav{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.acclink{display:flex;align-items:center}.acclink a{flex:1}.acclink button{border:0;padding:2px 7px}.subnav{border-left:2px solid #dbe6f4;margin:4px 0 6px 13px;padding-left:3px}.subnav a{font-size:12px;padding:4px 7px}.filterrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.doccontent{margin:auto;max-width:1250px;padding:clamp(18px,3vw,48px)}.doccontent h1{font-size:28px}.doccontent h2{font-size:17px;margin:20px 0 7px}.doccontent .lead{font-size:16px;max-width:850px;color:#425670}.modulelinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.modulelinks a{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:8px 10px}.filterrow{justify-content:flex-start;margin:14px 0}.tablewrap{max-width:100%;overflow:auto;margin:10px 0 17px}.tablewrap table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65}.tablewrap th,.tablewrap td{padding:9px 8px;vertical-align:top;text-align:left;border-bottom:1px solid #dce3ec}.tablewrap th{background:#eff3f8;color:#304865}.tablewrap tr:nth-child(even) td{background:#fafbfd}.doccontent table{min-width:620px}.doccontent th:first-child{min-width:100px}.doccontent td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}.doccontent th:nth-child(2){min-width:108px}aside .tablewrap table{min-width:315px}aside .tabs{position:sticky;top:-1px;background:white;z-index:1}@media(max-width:780px){.switcher{margin:6px 12px;max-width:260px}.doccontent{padding:18px 12px}.tablewrap table{font-size:12px}.doccontent table{min-width:670px}.tablewrap{overscroll-behavior-x:contain}}
 nav .navfolder{padding:0;margin:4px 0;border:0}
@@ -190,12 +190,17 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p class="lead">查看本人负责会员的待办与训练信息，按已分配门店处理事项。</p>
 <h2>界面布局</h2>
 <p>顶部显示教练和当前门店。上半区是今天待处理事项，下半区是「我的会员」。待办卡显示姓名、事项、状态及关联部位，点卡片进入对应审核或跟进页。</p>
+<h2>数据来源</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">事项</th><th>谁触发、从哪里来</th><th>什么时候移出待办</th></tr></thead><tbody><tr><td>首份计划</td><td>会员在手机申请，夸父生成方案并成功送审。按门店、会员、计划实例、版本派发。</td><td>确认并下发第 1 周，或申请已失效。仅收到评估报告不派单。</td></tr><tr><td>第 2 周调整</td><td>会员在有效建议上选择「交给教练确认」。首周报告与本周处方随委托提交。</td><td>确认生效、暂不通过、到期、无适用场次或计划被替换。</td></tr><tr><td>训练不适跟进</td><td>会员在编排训练中确认因不适结束，读取反馈时的记录，独立于训练报告。</td><td>只读跟进。会员发起恢复后，按本次申请进入复核，避免重复计数。</td></tr><tr><td>恢复复核</td><td>会员确认缓解并主动申请。按不适记录及申请轮次识别。</td><td>通过、继续暂缓或新反馈使旧申请失效。</td></tr><tr><td>原体测训练大纲</td><td>沿用门店原体测业务及审批配置，按大纲编号进入。</td><td>沿用原审核流程。「退回重生成」仅属于原大纲。</td></tr></tbody></table></div>
 <h2>业务规则</h2>
 <ul>
   <li>沿用 WellnessHub 的门店、员工角色与会员分配。待办及会员列表只显示当前教练有权处理或查看的范围。</li>
   <li>训练业务包括首份夸父计划下发、第 2 周建议审核、不适跟进及恢复复核。教练处理收到的事项，会员的自建课程仍由会员维护。</li>
   <li>教练端首版没有主动为会员创建训练计划的入口。复测提醒及会员自主复测报告入库不产生教练待办。</li>
 </ul>
+<h2>交互流程</h2>
+<p>登录并选择门店 → 按员工权限读取待办 → 核对会员及业务类型 → 进入对应详情 → 提交成功后刷新待办数量和会员状态。返回列表不提交决定。已处理事项不计待确认数。</p>
+<p><a href="#coach/first-plan">首份计划审核</a> · <a href="#coach/week-two-review">第 2 周调整</a> · <a href="#coach/recovery">不适与恢复</a></p>
 <h2>异常处理</h2>
 <p>无待办时保留我的会员列表。尚未分配负责教练的计划由门店分配，会员看到等待状态，待办不会投给无权限员工。</p>
 </template>
@@ -203,23 +208,29 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p class="lead">从分配给自己的会员进入档案，查看审核需要的报告和历史。</p>
 <h2>界面布局</h2>
 <p>会员列表显示姓名、最近信息和更新时间。档案查看体测和动作评估等已有记录，用关联的原报告打开详情。</p>
+<h2>数据来源</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">资料</th><th>唯一来源</th><th>展示和缺项</th></tr></thead><tbody><tr><td>身份与归属</td><td>沿用体测线会员唯一标识、当前绑定门店、员工负责关系。</td><td>会员姓名用于展示。同名时按编号和门店区分，不用姓名关联数据。</td></tr><tr><td>性别、年龄、目标与伤病</td><td>会员基本资料和本人确认的健康档案。年龄按出生日期及查看日计算。</td><td>性别、年龄缺失时隐藏，未填项显示「未填写」。只有会员明确选择无伤病才显示无。</td></tr><tr><td>频率、限制</td><td>本次计划周排期、当前生效的不适限制。</td><td>频率按该周计划场次，历史伤病和当前限制分列。无权限或读取失败不推断为无限制。</td></tr><tr><td>年表与指标</td><td>当前会员的体测、MotionStation 练前评估、已保存训练报告及反馈记录。</td><td>按发生时间倒序。体测指标展示报告日期和设备。变化值取本次减去同设备上一份可比完整报告，体脂率差用百分点。无可比上次不展示差值。人体标记仅指向有记录的部位。</td></tr></tbody></table></div>
 <h2>业务规则</h2>
 <ul>
   <li>沿用体测端既有的会员唯一标识与所属门店关系。待办和审核页显示姓名、会员编号与门店，审批关联会员 ID、方案 ID、审核版本及对应报告编号。</li>
   <li>两名同名会员分别读取各自的基线、报告和待办。按负责关系控制可查看范围，已结束的事项保留历史。</li>
 </ul>
-<h2>查验场景</h2>
+<h2>交互流程</h2>
+<p>从会员列表进入完整档案。从审核页点头像或会员资料区，查看同一会员的档案和本事项关联记录。点记录查看详情，返回保留原待办及浏览位置。查看档案不提交审核。提交前重新校验处理权限、归属和版本。</p>
+<h2>异常处理</h2>
 <p>打开两位同名会员的待办，核对会员编号与报告编号。确认其中一位的方案后，另一位仍保持原状态。归属校验失败时拒绝引用该份报告，原基线和计划保持原状态。</p>
 </template>
 <template data-loop="first-plan" data-title="夸父首份计划审核">
 <p class="lead">教练核对四周路线和第 1 周逐场处方，确认后只下发第 1 周。</p>
 <h2>界面布局</h2>
-<p>审核页先显示会员、门店、评估依据、当前限制及可用器材，再列四周目标、主要内容和频次。第 1 周可展开拟训练日、动作、组次或时长、阻力和休息。第 2 至 4 周标「路线预览 · 待生成」。</p>
+<p>顶部会员资料区可查看档案及关联记录。提示区说明审核原因和下发范围。正文列出本次采用的评估依据、四周目标、主要内容和频次。第 1 周可展开拟训练日、动作、组次或时长、阻力和休息。第 2 至 4 周标「路线预览 · 待生成」。</p>
+<h2>数据来源</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">内容</th><th>来源和读取时间</th><th>处理结果</th></tr></thead><tbody><tr><td>身份与申请</td><td>会员手机主动提交时的会员编号、门店、申请版本、计划实例及报告编号。</td><td>归属不一致或必要依据不可读时不能下发。</td></tr><tr><td>评估依据</td><td>申请时选用的有效体测或 MotionStation 练前评估。两项都有则合并。</td><td>只列实际引用报告。日常 AI 训练、旧体测大纲、后到的报告均不替换本次依据。</td></tr><tr><td>四周路线与首周处方</td><td>夸父根据本次申请、已填目标、门店器材、训练频次和可用评估输出。</td><td>四周列阶段与频次。仅首周逐场列动作、组数、每组次数或时长、重量和休息。</td></tr><tr><td>开练资格</td><td>教练确认时查当前有效限制，每次开练再查一次。</td><td>审批只下发计划，不解除限制。全局暂缓拦截开练，局部暂缓按当场动作过滤。</td></tr></tbody></table></div>
 <h2>业务规则</h2>
 <ul>
   <li>采用最新审核版本。首审仅提供「确认并下发第 1 周」。成功后会员收到第 1 周排期及首个可练场次。</li>
   <li>常规的第 2 至 4 周处方在首审确认的目标、器材及训练范围内逐周生成。第 2 周延续可对照的核心动作，第 3 周评估进阶条件，第 4 周完成总结与复测建议。</li>
-  <li>常规周处方按已审核模板生成。教练确认的周度建议只有在仍适用时才能生效，第 2 周还须会员接受。开练时由训练模块核对当前限制。</li>
+  <li>常规周处方按已审核模板生成。第 2 周可由会员直接接受，或由会员委托教练确认。开练时另行核对当前不适限制。</li>
 </ul>
 <h2>交互流程</h2>
 <div data-flow-source="first-approval-title"></div>
@@ -231,24 +242,31 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </ul>
 </template>
 <template data-loop="week-two-review" data-title="夸父第 2 周调整审核">
-<p class="lead">会员点「问教练」后生成待办。教练确认建议，会员接受后才更新符合条件的后续处方。</p>
+<p class="lead">会员点「交给教练确认」才产生第 2 周待办。教练确认后直接生效，会员收到结果，无需再次接受。</p>
 <h2>界面布局</h2>
-<p>待办显示会员、建议原因和当前状态。审核页展示首周训练证据、动作以及组次、负荷或时长的改前改后值，并说明影响的场次。</p>
+<p>顶部为会员头像、姓名、会员编号、门店、已填目标及本周频次，点击查看本人档案。提示区说明谁发起、为什么需要确认、确认会改哪些训练。下方逐动作显示原处方、建议值、依据和场次。点击首周训练日期查看对应记录。</p>
+<p>待处理时底栏固定「暂不通过」「确认并生效」。完成或关闭后隐藏底栏，保留原建议与首周依据，显示结论、处理时间及哪些场次发生变化。已关闭页面不再提示等待确认。</p>
+<h2>数据来源</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">字段</th><th>从哪里来</th><th>判定与输出</th></tr></thead><tbody><tr><td>委托</td><td>会员端提交成功的委托，携带所属门店、会员、计划实例、建议版本和原始场次清单。</td><td>按负责关系派发一次。仅查看、直接接受、暂不和不适反馈均不派发。</td></tr><tr><td>训练依据</td><td>原属本计划第 1 周的已保存报告。按实际开练日期、动作、侧别、器材、负荷、次数或时长及对应组反馈匹配。</td><td>至少两个不同训练日各有同条件完成组反馈「吃力」。同日多组只算一天。可点日期核对训练时间、动作、组次、实做量和反馈。</td></tr><tr><td>改前、改后</td><td>改前取第 2 周已生效处方。改后取夸父建议。</td><td>每个命中动作只去掉最后一组，最低保留 1 组。原来只有 1 组不建议。其余组、重量、休息及其他动作不变。</td></tr><tr><td>生效范围</td><td>提交时重新读取当前排期、开练状态、已保存记录、跳过状态及生效限制。</td><td>只取原委托内仍属本周且未开练的适用场次。已开练或已结束的保留原处方，改期不新增适用场次。</td></tr><tr><td>处理结果</td><td>当前委托的处理回执及排期写入结果。</td><td>成功后双方显示相同结果。区分已更新、保持原安排及原因。等待、写入失败时不能显示已生效。</td></tr></tbody></table></div>
 <h2>业务规则</h2>
 <ul>
-  <li>只处理本轮仍有效的审核版本。重复提交复用同一待办。教练确认后，会员页显示「教练已确认 · 等你接受」。</li>
-  <li>未处理、未确认或会员未接受时，会员仍按已生效处方开练。会员接受时再核对不适限制、排期和开练状态，只改符合条件且尚未开练的原第 2 周场次。</li>
+  <li>首份计划、不适跟进和恢复复核各自独立。会员直接接受、暂不、只查看或训练中反馈不适均不会生成第 2 周待办。同一会员、计划、轮次及版本只保留一条委托。</li>
+  <li>教练点「确认并生效」时复核版本、训练限制和排期，直接更新本周仍适用且未开练的场次，通知会员「教练已确认本次调整，后续训练计划已更新。」点「暂不通过」则关闭并保留原处方，不要求填写原因，不发起重新生成。</li>
 </ul>
 <h2>交互流程</h2>
 <div data-flow-source="week2-flow-title"></div>
 <p><a href="#app/loop-week2">查看会员端核对、接受和改期</a></p>
 <h2>异常处理</h2>
-<p>会员选「暂不」、教练未通过、第 15 日 00:00 到期，或最后一个适用场次失效时关闭本轮待办。迟到确认只返回关闭原因，不写入处方，不顺延至第 3 周。</p>
+<p>第 8 日 09:00 起满足条件才发建议。委托期间不锁定训练。会员先开练的场次退出调整范围，剩余场次仍可确认。无适用场次时自动关闭。暂缓限制独立判断，受限动作不能应用，限制解除后仅在原窗口内重新核对。</p>
+<p>同一委托重复提交仅返回既有结果。版本变化、归属变化、证据缺失时拒绝写入并刷新。网络失败保留原安排，允许在有效期内重试。</p>
+<p>教练未通过、第 15 日 00:00 到期，或最后一个适用场次失效时关闭本轮待办。迟到确认只返回关闭原因，不写入处方，不顺延至第 3 周。</p>
 </template>
 <template data-loop="recovery" data-title="不适跟进与恢复复核">
 <p class="lead">原始不适反馈用于跟进。会员确认已缓解并提交后，教练处理本轮恢复申请。</p>
 <h2>界面布局</h2>
 <p>待办按门店及会员唯一标识关联，显示反馈时间、训练来源、计划与课程名称（如有）、反馈动作和组次、部位与程度。按反馈时刻列出已练动作和各组实做次数或时长，以及尚未执行的动作、组数和目标次数或时长。标明选择结束还是跳过受限动作。缺失字段不推算。「明显疼」用待跟进标签，「疼 · 肿」优先关注。恢复申请另显示会员确认、申请时间及上一轮结论。</p>
+<h2>数据来源</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">字段</th><th>来源</th><th>处理</th></tr></thead><tbody><tr><td>不适事件</td><td>组间反馈保存的时间、动作、组次、部位、程度和训练来源。</td><td>独立单个 AI 动作及自由训练无组间反馈。不能从评分或训练时长推断不适。</td></tr><tr><td>反馈时已练、未执行</td><td>反馈当时的执行记录和当场处方快照。</td><td>以当时的实做组和剩余组为准，不能用后续排期倒推。未保存训练报告仍可保留反馈。无明细展示未记录。</td></tr><tr><td>限制范围</td><td>会员确认的程度和部位。</td><td>有点疼且部位明确时局部暂缓。明显疼、疼 · 肿或部位含其他时全局暂缓。</td></tr><tr><td>恢复申请</td><td>本人申请时间、当前限制、申请轮次及上次处理回执。</td><td>只有有效待审轮次才有「通过恢复申请」「继续暂缓」。原始反馈不显示审批操作。</td></tr></tbody></table></div>
 <h2>业务规则</h2>
 <ul>
   <li>原始不适与报告独立保存。确认结束时，无论报告是否保存，均向负责教练发送反馈当时的训练快照。仅选择继续时不立即发送结束跟进，后续申请恢复时附上反馈快照。未执行清单只供复核，不创建训练任务。申请待审时有新不适，合并保留限制和各次反馈，原申请失效，会员缓解后重新申请。</li>
@@ -380,7 +398,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="loop" data-title="训练闭环总览">
 <p class="lead">选课程或进入已排场次 → 开始训练 → 组间反馈 → 结束保存 → 回到训练记录与日历。训练报告采用 APP 与 Motion 的统一结构。</p>
   <h2>界面布局</h2>
-  <p>「今天」和「训练」显示当日场次。「训练」提供动作跟练、肌肉、自定义课程、推荐计划和动作库。「我的」通过最近训练和训练历史进入单场报告。训练评估与首份计划见「夸父相关」，复测见对应章节。</p>
+  <p>「今天」和「训练」显示当日场次。「训练」提供动作跟练、肌肉、自定义课程、推荐计划和动作库。训练首页底部显示最近 3 条记录。「我的 → 训练统计」可按周或月查看汇总与单场报告。训练评估与首份计划见「夸父相关」，复测见对应章节。</p>
   <h2>功能设计</h2>
   <ul>
     <li>动作跟练使用后台发布的普通课程、统一动作库和逐组训练规则。管理员配置课程与推荐位，会员可跟练、加入推荐计划或创建个人课程。</li>
@@ -575,7 +593,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <section data-assessment-tab="门店与入口">
 <h2>门店与入口</h2>
 <h3>手机端统一申请</h3>
-<p>三处入口打开同一份「训练评估与夸父计划」。显示可用报告和生成依据。只有在此页点「生成夸父训练计划」才提交，按钮下提示「教练确认后，你会收到第 1 周的训练计划。」没有有效报告时隐藏提交按钮。</p>
+<p>三处入口打开同一份「训练评估与夸父计划」。显示可用报告和生成依据。提交前说明「夸父将为你制定 4 周训练计划。第 2 周根据训练表现提供调整建议，第 4 周提供总结和复测建议。」只有在此页点「生成夸父训练计划」才提交，按钮下提示「教练确认后，你会收到第 1 周的训练计划。」没有有效报告时隐藏提交按钮。</p>
 <div class="tablewrap"><table><thead><tr><th>业务</th><th>发起与输出</th><th>相互影响</th></tr></thead><tbody>
 <tr><td>原体测训练建议／训练大纲</td><td>保留体测线既有入口、购买、生成、审核和查看流程。</td><td>不创建夸父待办、训练日历或周度任务。已有大纲不占用夸父首份计划名额。</td></tr>
 <tr><td>夸父训练计划</td><td>手机会员端主动申请。教练端仅审核。体测仪及 MotionStation 不发起新计划。</td><td>只按授权读取有效报告，不读取旧大纲处方或审批状态。新计划生成、下发、调整和换计划都不覆盖旧大纲。</td></tr>
@@ -877,7 +895,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <figcaption>夸父四周流程 · 会员端、夸父与教练端</figcaption>
   <svg class="enrollment-flowchart" viewBox="0 0 566 958" role="img" aria-labelledby="kuafu-cycle-title kuafu-cycle-desc">
     <title id="kuafu-cycle-title">夸父四周计划跨端泳道图</title>
-    <desc id="kuafu-cycle-desc">会员完成评估后主动生成首份方案并提交教练，教练确认后下发第1周。第2周调整由教练确认、会员接受后作用于尚未开练场次。第3、4周照常训练。四周结束时结算，向达标会员给一次复测建议，本轮流程结案。</desc>
+    <desc id="kuafu-cycle-desc">会员完成评估后主动生成首份方案并提交教练，教练确认后下发第1周。第 2 周会员直接接受或委托教练确认后，只更新尚未开练的适用场次。第3、4周照常训练。四周结束时结算，向达标会员给一次复测建议，本轮流程结案。</desc>
     <defs><marker id="kuafu-cycle-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
     <rect x="9" y="13" width="166" height="935" rx="10" fill="#f3f7ff"/><rect x="9" y="13" width="166" height="36" rx="10" fill="#e1eeff"/><text x="92" y="36">会员端</text>
     <rect x="202" y="13" width="166" height="935" rx="10" fill="#edf7f6"/><rect x="202" y="13" width="166" height="36" rx="10" fill="#dbefec"/><text x="285" y="36">夸父</text>
@@ -890,10 +908,12 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
       <path d="M91 212V235H285V252"/>
       <path d="M198 290H91V347"/>
       <path d="M285 328V347"/>
-      <path d="M91 398V422H478V442"/>
-      <path d="M403 467H174"/>
-      <path d="M91 505V519H285V543"/>
-      <path d="M9 467H5V565H17"/>
+      <path d="M91 398V429"/>
+      <path d="M174 467H403"/>
+      <path d="M91 505V543"/>
+      <path d="M132 486V518H252V543"/>
+      <path d="M478 493V520H319V543"/>
+      <path d="M553 467H560V610H187V567H165"/>
       <path d="M359 373H379V625H285V648"/>
       <path d="M285 592V648"/>
       <path d="M91 592V626H285V648"/>
@@ -910,11 +930,11 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <rect class="flow-step" x="210" y="161" width="149" height="51" rx="9"/><text x="284.5" y="191.5">第 1 周处方生效</text>
     <rect class="flow-step" x="17" y="161" width="148" height="51" rx="9"/><text x="91" y="182">按处方训练</text><text x="91" y="201">保存实做与体感</text>
     <polygon class="flow-choice" points="285,252 372,290 285,328 198,290"/><text x="285" y="285.5">证据达标且有</text><text x="285" y="304.5">可调整场次？</text>
-    <rect class="flow-step" x="17" y="347" width="148" height="51" rx="9"/><text x="91" y="368">查看减组建议</text><text x="91" y="387">点「问教练」</text>
+    <rect class="flow-step" x="17" y="347" width="148" height="51" rx="9"/><text x="91" y="368">查看减组建议</text><text x="91" y="387">查看适用场次</text>
     <rect class="flow-step" x="210" y="347" width="149" height="51" rx="9"/><text x="284.5" y="368">未生成调整</text><text x="284.5" y="387">按常规处方练</text>
-    <rect class="flow-terminal" x="403" y="442" width="150" height="51" rx="9"/><text x="478" y="463">确认调整建议</text><text x="478" y="482">等待会员接受</text>
-    <polygon class="flow-choice" points="91.5,429 174,467 91.5,505 9,467"/><text x="91.5" y="472">会员点「接受」？</text>
-    <rect class="flow-step" x="17" y="543" width="148" height="49" rx="9"/><text x="91" y="563">按当前处方练</text><text x="91" y="582">到期关闭待办</text>
+    <rect class="flow-terminal" x="403" y="442" width="150" height="51" rx="9"/><text x="478" y="463">教练审核</text><text x="478" y="482">确认即生效</text>
+    <polygon class="flow-choice" points="91.5,429 174,467 91.5,505 9,467"/><text x="91.5" y="472">会员如何处理？</text>
+    <rect class="flow-step" x="17" y="543" width="148" height="49" rx="9"/><text x="91" y="563">按当前处方练</text><text x="91" y="582">暂不或到期关闭</text>
     <rect class="flow-step" x="210" y="543" width="149" height="49" rx="9"/><text x="284.5" y="563">更新适用的</text><text x="284.5" y="582">未开练场次</text>
     <rect class="flow-step" x="210" y="648" width="149" height="52" rx="9"/><text x="284.5" y="669.5">第 3、4 周</text><text x="284.5" y="688.5">按周生成常规处方</text>
     <rect class="flow-step" x="17" y="648" width="148" height="52" rx="9"/><text x="91" y="669.5">照常训练与保存</text><text x="91" y="688.5">改期保留原场次</text>
@@ -923,9 +943,9 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <polygon class="flow-choice" points="285,807 375,845.5 285,884 195,845.5"/><text x="285" y="841">结案时核对</text><text x="285" y="860">有效场次达标？</text>
     <rect class="flow-step" x="17" y="819" width="148" height="51" rx="9"/><text x="91" y="840">收到一次复测建议</text><text x="91" y="859">本轮结案</text>
     <rect class="flow-step" x="210" y="904" width="149" height="42" rx="9"/><text x="284.5" y="930">保留总结并结案</text>
-    <text class="flow-label" x="145" y="280">是</text><text class="flow-label" x="302" y="342">否</text><text class="flow-label" x="113" y="514">是</text><text class="flow-label" x="24" y="528">否</text><text class="flow-label" x="181" y="835">是</text><text class="flow-label" x="302" y="900">否</text>
+    <text class="flow-label" x="145" y="280">是</text><text class="flow-label" x="302" y="342">否</text><text class="flow-label" x="286" y="458">交给教练确认</text><text class="flow-label" x="43" y="525">暂不 / 未处理</text><text class="flow-label" x="194" y="511">直接接受</text><text class="flow-label" x="425" y="513">通过</text><text class="flow-label" x="456" y="602">未通过 / 到期</text><text class="flow-label" x="181" y="835">是</text><text class="flow-label" x="302" y="900">否</text>
   </svg>
-  <p class="enrollment-flow-note">第 2 周待审、未接受或教练未通过时，会员按已生效处方练。四周结束后，是否复测由会员决定。</p>
+  <p class="enrollment-flow-note">第 2 周未处理、等待教练或教练未通过时，会员按已生效处方练。四周结束后，是否复测由会员决定。</p>
 </figure>
 <h2>业务规则</h2>
 <ul>
@@ -941,15 +961,19 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="loop-week2" data-title="夸父第 2 周核对与调整">
 <p class="lead">第 2 周核对读取本计划首周已执行的有效训练，按本节规则触发调整。</p>
 <h2>界面布局</h2>
-<p>「今天」在计划卡下显示核对状态。调整页参照老板 v8.9「夸父调整 · 正式版」，标题是「调整计划」，直接按下次适用课的原顺序列出动作卡。卡片保留实拍缩略图及处方，变化项展示改前改后、改动标签和可打开报告的依据。底栏为「暂不」「问教练」「接受」，接受在教练确认后开放。当前 Flutter 用实际的减组场景展示这一结构。</p>
+<p>「今天」在计划卡下显示核对状态。「调整计划」按下次适用训练的动作顺序展示原处方、减组前后值、依据和其他适用场次。底栏为「暂不」「交给教练确认」「接受」。选择前提示「只调整本周尚未开练的适用场次。交给教练后，教练确认即生效，等待期间仍可按原计划训练。」</p>
+<h3>交给教练后的进度页</h3>
+<p>提交成功后进入「调整计划」，显示「这次调整要等教练确认」。进度依次为整理建议、发给负责教练、教练确认、通知会员。前两步采用建议生成时间与委托成功时间。未完成节点留空心圆，不预填确认时间。未分配时显示等待门店分配，不能显示已送达具体教练。</p>
+<p>下方保留建议动作、减组前后值、原建议场次和原因。返回不撤销，等待期间原计划可练。收到结果后原页更新为只读结果，不再显示接受或再次委托。</p>
+<div class="tablewrap"><table><thead><tr><th style="width:19%">结果</th><th>会员端显示</th><th>排期结果</th></tr></thead><tbody><tr><td>教练确认</td><td>调整已生效，列出实际更新场次</td><td>仅修改仍适用场次。已开练场次保留原组数。</td></tr><tr><td>暂不通过</td><td>本周继续按原计划训练</td><td>不改处方，不重新生成。</td></tr><tr><td>超时或没有适用场次</td><td>显示关闭的具体原因</td><td>不改处方，不转入下一周。</td></tr></tbody></table></div>
 <h2>功能设计</h2>
 <h3>四周计划与第 2 周怎么衔接</h3>
-<p>首审提供四周路线和第 1 周具体处方，后续场次按周生成。第 1、2 周保留可对照的核心动作及测量条件。第 2 周常规处方按已审核模板生成，有足够证据并完成教练确认、会员接受后，才应用本轮调整。</p>
+<p>首审提供四周路线和第 1 周具体处方，后续场次按周生成。第 1、2 周保留可对照的核心动作及测量条件。第 2 周常规处方按已审核模板生成，证据达标且存在可调整场次时，会员可直接接受，或委托教练作出本轮决定。任一路径通过后只生效一次。</p>
 <p><a href="#coach/week-two-review">查看教练端第 2 周调整审核</a></p>
 <ul>
   <li>第 2 周按动作标识、侧别、器材和实际训练条件匹配第 1 周已保存的报告。比如首周两天做坐姿划船都反馈吃力，第 2 周仍有同条件的坐姿划船，才有依据建议减组。</li>
   <li>第 2 周新增动作先记录自己的训练起点。如整周没有可对照的动作，展示首周完成情况，仍按原安排执行。动作替换依照已审核映射，不沿用旧动作的评分、负荷或次数。</li>
-  <li>当前 Flutter 已显示四周路线，核心动作沿用同一套模板。教练确认后排出首周，第 2 周在核对窗口准备，后续周按进度展开。</li>
+  <li>提交申请前说明四周安排。核心动作沿用同一套模板。教练确认后排出首周，第 2 周在核对窗口准备，后续周按进度展开。</li>
 </ul>
 <h3>何时出现，何时建议调整</h3>
 <ul>
@@ -957,16 +981,18 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <li>改期只移动这一场，保留原计划、原周次、场次身份和编排。同一场从第 1 周移到第 2 周，按实际开练日期判断不同训练日，训练保存后仍可作为原第 1 周证据参加本轮核对。第 15 日起不再追发第 2 周建议。跳过按未练，取消该场的等待，不拿同日其他训练补证据。</li>
   <li>例如 12 月 7 日起计划，第 8 日为 12 月 14 日。首周第 2 场改到 12 月 15 日 19:00，且恰好是所需的第二个同条件训练日，保存并验真后当晚更新同一任务。若改到 12 月 21 日以后或跳过，只显示证据不足，不发已过期建议。</li>
 </ul>
-<h3>建议发出后，会员没点接受怎么练</h3>
-<p>每次开练前，由训练模块读取该会员当前仍生效的不适限制。全局暂缓时停在开练前；有动作清单的训练只跳过受限动作，其余动作可以开始。自由训练和独立 AI 动作按各自的开练规则校验。已解除的限制只保留历史。第 2 周接受建议时同样读取当前生效的限制。全局暂缓时暂缓本轮调整；动作级暂缓时，只允许与限制无冲突且仍适用的调整生效。教练已有的确认和生成新计划都不解除训练限制。</p>
-<p>未打开、看过返回、等教练确认和教练已确认但会员没点「接受」，都按该场<strong>当前已生效的夸父处方</strong>正常开练。跨天保留同一待办，现有不适限制优先。已经开练的场次按开练时的处方执行。到第 15 日 00:00 或失去最后一个适用场次时，结束本轮待办，已生效处方继续执行。</p>
-<div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">状态或操作</th><th scope="col">会员与教练看到什么</th><th scope="col">处方怎么处理</th></tr></thead><tbody>
-<tr><td>未打开、只看过或直接返回</td><td>原建议保留为待处理。再次打开「今天」可返回建议，跨日沿用同一张卡。</td><td>照当前已生效处方练。只查看不发起教练确认。</td></tr>
-<tr><td>已点「问教练」，教练尚未确认</td><td>会员卡片显示「等待教练确认 · 可按当前计划训练」。「接受」不可用，仍可点「暂不」。教练端保留同一审核待办，重复提交只返回同一请求。</td><td>训练日历、开练和保存照常。例：今天提交、明天有划船 3 组，开练时仍是 3 组。完成并保存的 3 组一直留在该场报告。</td></tr>
-<tr><td>教练确认，会员尚未接受</td><td>同一卡片更新为「教练已确认 · 等你接受」，仅显示仍适用的场次。教练决定和会员决定分别记录。</td><td>照当前处方练。若会员已开练，哪怕同日还未结束，这一场也从可调整范围撤下。</td></tr>
-<tr><td>会员点「接受」</td><td>提交时核对最新排期、场次、审核版本和不适限制。对受限动作保持原处方并依训练限制执行。仍适用时回执列出实际生效场次。</td><td>只更新仍在适用范围、当日或以后且尚未开练的原第 2 周场次。例：明天的划船已练完，教练之后确认，会员接受时只调整后续符合条件的场次。</td></tr>
-<tr><td>会员点「暂不」、教练驳回、到期或无适用场次</td><td>关闭会员端及教练端的本轮待办，原因记为「暂不调整」「教练未通过」「已过期」或「无适用场次」。历史保留处理结果。先到第 15 日 00:00 或先失去最后一个适用场次，就按对应原因关闭。</td><td>已生效的计划继续。超时不批准，迟到的确认或接受只返回该建议已关闭及原因，不写入训练处方，也不顺延到第 3 周。</td></tr>
+<h3>谁决定，什么时候生效</h3>
+<p>第一版只建议减组。会员选择一次处理方式。等待期间按原安排训练，每次开练仍检查不适限制。未处理或未通过不会自动调整。</p>
+<div class="tablewrap" tabindex="0"><table><thead><tr><th>操作</th><th>会员与教练看到什么</th><th>结果</th></tr></thead><tbody>
+<tr><td>未查看、只看过或返回</td><td>「今天」保留同一建议，已查看标为待处理。教练无待办。</td><td>跨日可继续处理，开练仍用当前生效处方。</td></tr>
+<tr><td>会员点「接受」</td><td>立即核对最新可调整范围，提示已更新适用场次。</td><td>直接应用并结束，不发送教练待办。</td></tr>
+<tr><td>会员点「暂不」</td><td>关闭本轮建议。教练无待办。</td><td>原安排不变，本轮不重复提醒。</td></tr>
+<tr><td>会员点「交给教练确认」</td><td>会员页显示「等待教练确认」，仅可查看。所属教练收到一条待办，包含依据、减组前后值及范围。</td><td>等待不阻塞开练。会员不再重复提交或再作决定。</td></tr>
+<tr><td>教练点「确认并生效」</td><td>教练待办关闭。会员收到「教练已确认本次调整，后续训练计划已更新。」</td><td>只更新仍适用的未开练场次，会员无需再点接受。例如周一已开练的划船保留 3 组，周四未开练的改为 2 组。</td></tr>
+<tr><td>教练点「暂不通过」</td><td>双方结束本轮，会员获知继续原安排。</td><td>不填写退回原因，不重新生成计划，也不解除不适限制。</td></tr>
+<tr><td>到期、无适用场次或计划失效</td><td>第 15 日 00:00、最后一场失效、退出或替换计划，最先发生时关闭双方待办。迟到操作提示本轮已结束。</td><td>保留当前处方。重复回执不重复减组，已结束的建议不再开启。</td></tr>
 </tbody></table></div>
+<p><strong>生效前复核</strong>　核对同一会员、计划实例、建议版本和证据。仅处理原属第 2 周、实际排期仍在本周且未开练、未跳过、未保存的匹配场次。开练和确认同时发生时，以先成功的操作为准，已开练立即锁定处方。全局暂缓时不能应用，局部暂缓排除受限动作。教练确认不替代恢复复核。</p>
 <h3>夸父读取的训练报告与计划数据</h3>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">数据来源</th><th scope="col">可取信息</th><th scope="col">用于什么</th></tr></thead><tbody>
 <tr><td>当前夸父计划和排期</td><td>计划实例、原周次、实际排期、场次状态、动作顺序、侧别、设备配件和逐组处方。</td><td>确认建议适用哪几场，只预览可修改的后续场次。</td></tr>
@@ -986,7 +1012,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </tbody></table></div>
 <h3>首版证据和输出</h3>
 <ul>
- <li>同一动作在两个不同实际训练日各有一个同条件、有效且明确反馈「吃力」的完成组时，可建议对匹配处方减少最后 1 组，最低留 1 组。建议列出原组数、调整后组数、记录日期及最早可生效场次。Flutter 展示这一条链路。</li>
+ <li>同一动作在两个不同实际训练日各有一个同条件、有效且明确反馈「吃力」的完成组时，可建议对匹配处方减少最后 1 组，最低留 1 组。建议列出原组数、调整后组数、记录日期及最早可生效场次。</li>
  <li>首版第 2 周上线减组建议。换动作、移顺序、左右起手和延长热身，随各自的配置和证据规则发布后扩展。配件冲突或当前受限时，按当前可执行的安全安排训练。</li>
  <li>话术用明确事实。例如「你有 2 次反馈坐姿划船吃力，建议下一场少做 1 组」。只有两次有效可比的同向测量才用「仍」。幅度、左右线绳出力和主观体感独立解读。热身标签取目标时长减原时长，如 8 − 5 = 3 分钟；确实替换、移动或延长才计为一处。</li>
 </ul>
@@ -1025,24 +1051,27 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 </figure>
 <figure class="enrollment-flow">
   <figcaption>第 2 周建议待处理与生效</figcaption>
-  <svg class="enrollment-flowchart" viewBox="0 0 500 561" role="img" aria-labelledby="week2-flow-title week2-flow-desc">
-    <title id="week2-flow-title">第 2 周建议待处理与生效</title>
-    <desc id="week2-flow-desc">建议发出后，每次处理先判断是否到期、是否还有适用场次。会员未接受时继续按当前处方训练。教练确认且会员点接受后，按最新版本复核并只更新仍适用的未开练场次。</desc>
-    <defs><marker id="week2-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
+  <svg class="enrollment-flowchart" viewBox="0 0 540 601" role="img" aria-labelledby="week2-flow-title week2-flow-desc">
+    <title id="week2-flow-title">第 2 周减组建议的处理方式</title>
+    <desc id="week2-flow-desc">会员直接接受或委托教练确认，两种路径共用生效检查。未处理时继续原安排，暂不、未通过或到期时关闭。</desc>
+    <defs><marker id="week2-flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#47698d"/></marker></defs>
     <g class="flow-link" marker-end="url(#week2-flow-arrow)">
-      <path d="M250 50V88"/><path d="M354 130H376"/><path d="M250 172V198"/><path d="M342 238H410V157"/><path d="M250 278V309"/><path d="M143 353H135"/><path d="M76 326V130H146"/><path d="M250 397V421"/><path d="M367 467H481V157"/><path d="M250 513V533"/>
+      <path d="M269 52V86"/><path d="M163 130H84V201"/><path d="M375 130H457V201"/><path d="M269 174V206"/>
+      <path d="M269 252V285"/><path d="M368 327H457V249"/>
+      <path d="M269 369V410"/><path d="M84 249V454H156"/>
+      <path d="M382 454H457V249"/><path d="M269 498V540"/>
     </g>
-    <rect x="147" y="12" width="206" height="38" rx="16" class="flow-terminal"/><text x="250" y="36">已生成第 2 周调整建议</text>
-    <polygon points="250,88 354,130 250,172 146,130" class="flow-choice"/><text x="250" y="125.5">到期或已无</text><text x="250" y="144.5">适用场次？</text>
-    <rect x="376" y="103" width="115" height="54" rx="16" class="flow-terminal"/><text x="433.5" y="125.5">关闭本轮</text><text x="433.5" y="144.5">按当前处方练</text>
-    <polygon points="250,198 342,238 250,278 158,238" class="flow-choice"/><text x="250" y="233.5">会员选「暂不」</text><text x="250" y="252.5">或教练未通过？</text>
-    <polygon points="250,309 357,353 250,397 143,353" class="flow-choice"/><text x="250" y="348.5">教练已确认且</text><text x="250" y="367.5">会员已点「接受」？</text>
-    <rect x="17" y="326" width="118" height="54" rx="9" class="flow-step"/><text x="76" y="348.5">原待办保留</text><text x="76" y="367.5">按当前处方练</text>
-    <polygon points="250,421 367,467 250,513 133,467" class="flow-choice"/><text x="250" y="462.5">复核最新排期后</text><text x="250" y="481.5">仍有适用场次？</text>
-    <rect x="128" y="533" width="244" height="27" rx="16" class="flow-terminal"/><text x="250" y="551.5">只更新适用且尚未开练的场次</text>
-    <text x="363" y="120" class="flow-label">是</text><text x="267" y="187" class="flow-label">否</text><text x="364" y="227" class="flow-label">是</text><text x="267" y="296" class="flow-label">否</text><text x="103" y="312" class="flow-label">还没接受</text><text x="267" y="413" class="flow-label">是</text><text x="385" y="456" class="flow-label">否</text><text x="267" y="528" class="flow-label">是</text>
+    <rect class="flow-terminal" x="157" y="10" width="224" height="42" rx="18"/><text x="269" y="36">会员收到减组建议</text>
+    <polygon class="flow-choice" points="269,86 375,130 269,174 163,130"/><text x="269" y="135">会员如何决定？</text>
+    <rect class="flow-step" x="12" y="201" width="144" height="48" rx="9"/><text x="84" y="221">直接接受</text><text x="84" y="239">不产生教练待办</text>
+    <rect class="flow-step" x="185" y="206" width="168" height="46" rx="9"/><text x="269" y="225">交给教练确认</text><text x="269" y="243">等待期间按原计划练</text>
+    <rect class="flow-terminal" x="388" y="201" width="138" height="48" rx="14"/><text x="457" y="221">关闭本轮</text><text x="457" y="239">原处方不变</text>
+    <polygon class="flow-choice" points="269,285 368,327 269,369 170,327"/><text x="269" y="332">教练确认？</text>
+    <polygon class="flow-choice" points="269,410 382,454 269,498 156,454"/><text x="269" y="449">版本有效且仍有</text><text x="269" y="468">可调整场次？</text>
+    <rect class="flow-terminal" x="131" y="540" width="276" height="49" rx="16"/><text x="269" y="560">只更新未开练的适用场次</text><text x="269" y="579">通知会员，无需再次接受</text>
+    <g class="flow-label"><text x="411" y="119">暂不 / 到期</text><text x="409" y="316">未通过 / 到期</text><text x="286" y="391">是</text><text x="413" y="445">否</text><text x="286" y="524">是</text></g>
   </svg>
-  <p class="enrollment-flow-note">关闭以第 15 日 00:00 和最后一个适用场次失效两者中先发生的为准。开练、跳过、改出第 2 周都会让该场退出可调整范围。依据或处方有变，或出现新增候选场次时，按新版重新送审。</p>
+  <p class="enrollment-flow-note">查看后返回不代表接受。会员未处理或教练未回复时继续原计划。第 15 日 00:00 或提前失去最后一个适用场次，自动关闭待办。</p>
 </figure>
 <figure class="enrollment-flow">
   <figcaption>改期或跳过夸父的一场训练</figcaption>
@@ -1080,14 +1109,14 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>改期、跳过怎样影响夸父</h3>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">操作</th><th scope="col">夸父怎么处理</th></tr></thead><tbody>
 <tr><td>原第 1 周某场延到第 2 周</td><td>仍归原第 1 周。实际练完并保存后，在第 15 日 00:00 前可作为第 2 周核对的证据，以实际开练日期区分训练日。若两场改到同一天，两场都计执行，吃力证据只算一个训练日。</td></tr>
-<tr><td>原第 2 周的候选场次改期、开练或跳过</td><td>只给原属第 2 周、实际排期仍在第 2 周、尚未开练且条件匹配的场次应用本轮建议。同一场在第 2 周内改期且处方和证据相同，可沿用审核。改到窗口外、开练或跳过后从候选范围移出。仅剩余部分场次且内容不变时，原审核仍可用于这些场次。范围新增或依据、处方变化时重新送审当前版本。范围为空关闭待办。</td></tr>
+<tr><td>原第 2 周的候选场次改期、开练或跳过</td><td>只给原属第 2 周、实际排期仍在第 2 周、尚未开练且条件匹配的场次应用本轮建议。同一场在第 2 周内改期且处方和证据相同，可沿用审核。改到窗口外、开练或跳过后从候选范围移出。仅剩余部分场次且内容不变时，原审核仍可用于这些场次。范围新增或依据、处方变化时旧版本失效，须由会员重新决定。范围为空关闭待办。</td></tr>
 <tr><td>计划的其他周提前到第 2 周</td><td>按它所属周的现行处方执行。原第 1 周场次可提供首周证据，未来周场次保留自身处方，二者均不成为本轮第 2 周调整目标。</td></tr>
-<tr><td>调整已经生效后才改期</td><td>移动这场当前已生效的处方，包括已经接受的调整。改日期不撤销已生效内容，也不把该改动推广到其它原定场次。</td></tr>
+<tr><td>调整已经生效后才改期</td><td>移动这场当前已生效的处方，包括已生效的减组。改日期不撤销已生效内容，也不把该改动推广到其它原定场次。</td></tr>
 <tr><td>第 4 周总结与复测</td><td>四周结束时按前 28 日的有效完成量结算。延期场次仍归原计划，已超出四周的训练单独保留。后续改期和报告回传不重开本轮复测建议。</td></tr>
 </tbody></table></div>
-<p><strong>当前 Flutter</strong>已加入的推荐计划可点「改期」「跳过」。夸父页已有「问教练」等审核状态，夸父的单场改期、跳过入口和跨周联动待接入。</p>
+<p>改期只影响被选中的场次。移动日期后保留场次身份，不把减组复制到其他周。</p>
 <h2>异常处理</h2>
-<p>按会员、计划实例和本轮任务去重。每次教练确认、会员接受及排期变更均核对当前场次和已审建议版本。仅缩小范围且内容相同时沿用原审核，新增适用场次、依据变化或处方变化须重新送审；过期或范围为空时拒绝旧操作并返回关闭原因。有效训练限制优先处理。迟到报告只刷新当前有效任务，到期后不补发。</p>
+<p>按会员、计划实例和本轮任务去重。范围缩小且处方与依据未变时只对剩余场次生效。新增范围或依据、处方变化会使旧委托失效，会员可在有效期内重新决定。迟到报告不触发已结束的建议。</p>
 </template>
 
 <template data-loop="loop-week4" data-title="夸父第 4 周总结与复测">
@@ -1119,7 +1148,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <details><summary>第 3 周个性化进阶的扩展规则</summary><h3>第 3 周进阶</h3>
   <ul>
     <li>进阶可增加组数或时长，设定重量、阻力档和强度档沿用原处方。以第 2 周实际完成的同类场次为依据：至少两个训练日各有一场按计划完成的同类训练，有明确「轻松」或「刚好」反馈，且这些记录没有「吃力」或正在限制目标动作的不适，才允许提出进阶。未通过条件时继续已确认的可执行安排。</li>
-    <li>同一动作在第 3 周只采用一次已发布的官方计划进阶档。按次动作最多加 1 组，定时段只取官方处方定义的下一档时长。同一动作只改其中一个维度。没有合法的官方进阶处方或已达上限时维持原安排。沿用教练确认和会员接受的变更流程，只改第 3 周尚未开练的适用场次。</li>
+    <li>同一动作在第 3 周只采用一次已发布的官方计划进阶档。按次动作最多加 1 组，定时段只取官方处方定义的下一档时长。同一动作只改其中一个维度。没有合法的官方进阶处方或已达上限时维持原安排。沿用直接接受或委托教练确认的变更流程，只改第 3 周尚未开练的适用场次。</li>
     <li>漏练不重排过去场次，也不将过去漏练量堆到下一场。资料不足、晚过核对窗口或仍有限制时按当前可用排期继续，显示维持原安排的原因。</li>
   </ul>
   </details>
@@ -1128,7 +1157,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
   <figcaption>第 3 周个性化进阶启用后的流程</figcaption>
   <svg class="enrollment-flowchart" viewBox="0 0 500 495" role="img" aria-labelledby="week3-flow-title week3-flow-desc">
     <title id="week3-flow-title">第 3 周进阶与维持原处方</title>
-    <desc id="week3-flow-desc">有足够的第 2 周同类训练和体感反馈，并且存在可执行的官方下一档时，才提出进阶。教练确认且会员接受后只更新第 3 周适用场次。</desc>
+    <desc id="week3-flow-desc">有足够的第 2 周同类训练和体感反馈，并且存在可执行的官方下一档时，才提出进阶。直接接受或委托确认后只更新第 3 周适用场次。</desc>
     <defs><marker id="week3-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#47698d"/></marker></defs>
     <g class="flow-link" marker-end="url(#week3-flow-arrow)">
       <path d="M250 49V77"/><path d="M355 123H372"/><path d="M250 169V197"/><path d="M353 241H426V149"/><path d="M250 285V310"/><path d="M250 350V369"/><path d="M365 401H480V149"/><path d="M250 433V451"/>
@@ -1138,11 +1167,11 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
     <rect x="372" y="97" width="120" height="52" rx="16" class="flow-terminal"/><text x="432" y="118.5">维持当前安排</text><text x="432" y="137.5">显示原因</text>
     <polygon points="250,197 353,241 250,285 147,241" class="flow-choice"/><text x="250" y="236.5">有可执行的</text><text x="250" y="255.5">官方下一档？</text>
     <rect x="129" y="310" width="242" height="40" rx="9" class="flow-step"/><text x="250" y="335">出具一项进阶建议</text>
-    <polygon points="250,369 365,401 250,433 135,401" class="flow-choice"/><text x="250" y="406">教练确认且会员接受？</text>
+    <polygon points="250,369 365,401 250,433 135,401" class="flow-choice"/><text x="250" y="406">直接接受或委托通过？</text>
     <rect x="128" y="451" width="244" height="35" rx="16" class="flow-terminal"/><text x="250" y="473.5">更新第 3 周适用的未开练场次</text>
     <text x="363" y="112" class="flow-label">否</text><text x="267" y="186" class="flow-label">是</text><text x="373" y="230" class="flow-label">否</text><text x="267" y="301" class="flow-label">是</text><text x="409" y="390" class="flow-label">未满足</text><text x="267" y="445" class="flow-label">是</text>
   </svg>
-  <p class="enrollment-flow-note">未接受期间维持当前安排。证据不足或仍有训练限制时，执行当前可用处方。</p>
+  <p class="enrollment-flow-note">建议未生效期间维持当前安排。证据不足或仍有训练限制时，执行当前可用处方。</p>
 </figure>
 <figure class="enrollment-flow">
   <figcaption>第 28 日结算与跨周改期</figcaption>
@@ -1211,7 +1240,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h2>提醒时机和输出</h2>
 <p>第 2 周按实际排期和有效训练报告生成调整建议。第 4 周结算前 28 日的实际执行，按模板门槛只产生一次会员端复测建议。</p>
 <h2>状态和回执</h2>
-<p>同计划同周同类提醒保留一条，查看与决定独立。改期、跳过、数据补传和计划退出都触发复算。第 2 周有变更须教练确认、会员接受，保存后返回实际生效场次。计划退出、跨窗口、已经开始或保存的场次不写入新处方。第 4 周建议可单独关闭。只有会员主动生成且新方案生效，才替换旧计划。</p>
+<p>同计划同周同类提醒保留一条，查看与决定独立。改期、跳过、数据补传和计划退出都触发复算。第 2 周由会员直接接受或委托教练确认，保存后返回实际生效场次。计划退出、跨窗口、已经开始或保存的场次不写入新处方。第 4 周建议可单独关闭。只有会员主动生成且新方案生效，才替换旧计划。</p>
 </template>
 
 <script>
@@ -3415,198 +3444,203 @@ const moduleSpecs = {
     ]
   },
   "profiledata": {
-    "story": "作为会员，我想在「我的」快速看最近 7 天练了几次、练了多久，并与上一个 7 天比较。",
+    "story": "从「我的」进入训练统计。从「训练」快速找到刚练完的场次。",
     "rules": [
-      "「用户数据」沿用旧版最近 7 天训练统计口径。四项依次为近7日训练、累计时长、训练容量、消耗热量。",
-      "本期含今天和前 6 个本地自然日，上期为紧邻的前 7 天。按本地开练日期归档；同日多场逐场计数。时长、容量、热量取对应单场已保存结果。",
-      "累计时长不足 1 小时按分钟，达到 1 小时按小时，最多一位小数。容量按当前项目单位 kg 显示，最多一位小数；热量按整数 kcal 显示。",
-      "次数环比展示场次差；时长差不足 1 分钟显示持平，不足 1 小时按四舍五入的整数分钟，达到 1 小时按小时。容量和热量与上期比较百分比，最多一位小数。上期为零、本期大于零显示新增，两期相等显示持平。",
-      "「最近训练」沿用旧版记录卡。左侧图标旁第一行显示训练名称，例如「自由训练 · 普拉提」；第二行显示本地开练时间 YYYY/MM/DD HH:mm 和训练时长 HH:mm:ss。旧记录沿用已有时间。右侧显示该场报告的消耗热量（kcal）与详情箭头。标题统一为「类别 · 名称」。计划训练取计划名称，跟练训练取跟练课程名称。自定义课程直接开练或预约后开练均显示「自定义课程 · 课程名」。",
-      "最近训练按记录时间倒序最多展示 3 场，独立于 7 天统计窗口。点整张记录卡打开本场报告，点「全部记录」进入训练历史。"
+      "「我的」按顺序显示会员信息、体测记录、健康与评估、账号与设置。体测记录最多展示最近 4 份，点击查看该份报告。「健康与评估」保留健康档案和门店支持的评估入口。",
+      "「账号与设置」首项为「训练统计」，右侧标注「周 / 月」。点击默认打开本周。「我的」首页不展示滚动 7 天统计或最近训练，设置页不重复放训练记录入口。",
+      "「训练」首页底部显示「最近训练」，取全部训练记录按开练时间倒序的前 3 条，含首次评估、动作复测。少于 3 条按实际数量展示。点「全部记录」直接查历史。",
+      "「今天」身体年表、最近训练、统计明细、全部记录共用同一次保存的报告。打开历史报告只读，不提交夸父申请。体测报告不混入训练列表。"
     ],
     "flow": [
       {
-        "title": "查看最近 7 天数据",
-        "entry": "底部导航 · 我的",
-        "action": "查看用户数据及与上一周期的比较。",
-        "result": "展示四项既有指标及环比。日期仍按最近 7 个自然日计算。"
+        "title": "看统计",
+        "entry": "我的 → 账号与设置",
+        "action": "点「训练统计」。",
+        "result": "显示本周汇总、趋势及本期记录，可切月或查全部记录。"
       },
       {
-        "title": "打开最近一场报告",
-        "entry": "我的 · 最近训练",
-        "action": "点击一张记录卡。",
-        "result": "进入这一场报告。卡片仍按名称、记录时间、时长和消耗热量排列。"
-      },
-      {
-        "title": "查阅更早的训练",
-        "entry": "最近训练 · 全部记录",
-        "action": "点「全部记录」打开「全部训练记录」。",
-        "result": "跳到历史页面，首页仍按原最近 7 天口径显示。"
+        "title": "回看单场",
+        "entry": "训练 → 最近训练",
+        "action": "点一条记录，查看后返回。",
+        "result": "打开该次保存的报告。返回保留原列表位置。"
       }
-    ],
-    "errors": [
-      [
-        "缺少上一周期数据",
-        "本期数值可用时照常显示。上期缺失则隐藏环比，明确返回 0 时按零基数规则显示。",
-        "仅展示本期指标"
-      ]
     ],
     "tests": [
       [
-        "跨周窗口",
-        "今天周一，上周日保存了两场",
-        "打开我的",
-        "两场均计入最近 7 天。切换历史页周期不影响该统计。"
+        "入口唯一",
+        "已有训练和体测记录",
+        "打开「我的」并查看设置",
+        "体测与训练分开。账号与设置只有一个训练统计入口。"
       ],
       [
-        "容量与热量的零基数",
-        "上期容量、热量均为 0，本期两者大于 0",
-        "查看环比",
-        "两项均显示上升及新增。"
-      ],
-      [
-        "旧版显示精度",
-        "仅一场，时长 177 秒、容量 157.1 kg、热量 9 kcal；上期无训练",
-        "打开我的",
-        "显示 1 次、3 分钟、157.1 kg、9 kcal。"
-      ],
-      [
-        "起止边界",
-        "今天之前第 6 天和第 7 天各一场",
-        "查看本期与环比",
-        "前者属于本期，后者属于上期。"
-      ],
-      [
-        "恢复旧版记录卡",
-        "有一条自由普拉提记录，记录时间为 2026/12/04 18:16，时长 177 秒，热量 9 kcal",
-        "打开「我的」",
-        "显示「自由训练 · 普拉提」，下方「2026/12/04 18:16 · 00:02:57」，右侧「9 kcal」；点击可看该场报告。"
-      ],
-      [
-        "上期数据缺失",
-        "本期有已知数据，接口没有返回上期",
-        "打开「我的」用户数据",
-        "展示本期四项数值，隐藏环比；上期返回零时仍按零基数处理。"
-      ],
-      [
-        "自定义课程标题",
-        "直接和通过课程预约各训练一次「肩背力量」",
-        "打开「我的」查看最近训练",
-        "两场标题均为「自定义课程 · 肩背力量」，点开对应各自的报告。"
+        "最近训练",
+        "同日保存 4 场",
+        "查看训练首页底部并点全部记录",
+        "首页展示最近 3 条，全部记录可见 4 条。"
       ]
     ],
     "normalStates": [
       [
-        "当前周期没有训练",
-        "本期四项显示零，仍按已有上一期统计显示比较。"
-      ],
-      [
-        "报告未提供时长或热量",
-        "记录卡对应一项显示「—」。实际为 0 kcal 时显示 0 kcal。"
+        "没有训练记录",
+        "「最近训练」显示「暂无训练记录」。统计和全部记录入口可用。"
       ]
     ],
     "related": [
       [
         "history",
-        "全部训练记录"
-      ]
-    ]
-  },
-  "history": {
-    "story": "从「我的 → 最近训练 → 全部记录」查看历史训练、周期统计和单场报告。",
-    "rules": [
-      "默认显示「周」。周查看连续 7 个本地自然日并和前 7 日对比，月查看自然月并与前一自然月对比。「周」「月」展示训练次数、累计时长、容量与消耗热量以及可用趋势。",
-      "「全部」按实际开练日期分组，日期和同日记录均倒序。类型筛选依次为「全部训练」「计划训练」「自由训练」「跟练训练」「自定义课程」。类型栏可横滑，日期按钮保留在右侧。选中类型后可同时按日期筛选。",
-      "「最近训练」与「全部训练记录」使用相同的「类别 · 名称」标题。计划场次以外的记录按本场的开练来源归类，取开练时保存的名称，后续改名不回写历史。各场只归一个类型。",
-      "训练类型用于筛选来源。周／月图表和月历颜色继续按力量、普拉提、有氧等训练内容区分。",
-      "按开练当地日期归档，跨午夜保存仍归开练当天。点记录进入本场训练报告。每场已保存的训练只展示一次。",
-      "月历每天最多显示最近 3 场的颜色圆点，颜色按主要训练内容区分。点击有记录的日期查看当天卡片。同日倒序显示。",
-      "容量和热量按有有效值的训练逐场累加。容量柱按日期和主要训练场景堆叠。每日折线取当天有容量各场的算术平均。当天有训练但容量全部缺失时断开折线，没训练时为 0。AI 趋势按天平均有效 AI 动作分，缺评分的日期留空，整个周期无分时显示「暂无 AI 动作评分」。"
-    ],
-    "classification": [
-      [
-        "计划训练",
-        "从计划场次开练。取本场保存的计划名称。旧记录没有计划名称时保留历史训练名。",
-        "计划训练 · 背部与肩胛稳定"
-      ],
-      [
-        "自由训练",
-        "从自由训练入口开练。取本场自由训练模式名称。",
-        "自由训练 · 普拉提"
-      ],
-      [
-        "跟练训练",
-        "从动作跟练开练时取保存的跟练课程名称。从动作库直接跟练单个动作时取动作名称。",
-        "跟练训练 · 有氧燃脂"
-      ],
-      [
-        "自定义课程",
-        "直接开练和预约后开练都取本场保存的自定义课程名称。",
-        "自定义课程 · 肩背力量"
-      ]
-    ],
-    "flow": [
-      {
-        "title": "看周期统计",
-        "entry": "全部训练记录 · 周／月",
-        "action": "切换周期。月视图可点日历日期看当天记录。",
-        "result": "查看当期统计和趋势。"
-      },
-      {
-        "title": "按类型和日期查看报告",
-        "entry": "全部训练记录 · 全部",
-        "action": "选择类型，按需选日期，再点一条记录。",
-        "result": "列出满足条件的训练，打开对应的本场报告。"
-      }
-    ],
-    "normalStates": [
-      [
-        "官方跟练另存为个人课程",
-        "从官方课程开练记为跟练训练，从另存后的个人课程开练记为自定义课程。"
-      ],
-      [
-        "预约与计划同日同名",
-        "课程预约与计划各按实际开练来源归类，分别保留记录。"
-      ],
-      [
-        "旧记录来源不明确",
-        "「全部训练」保留原名称及报告。能确认旧类型的记录归入对应筛选。"
+        "训练统计与记录"
       ]
     ],
     "errors": [
       [
-        "所选周期或筛选没有记录",
-        "保留当前筛选，可调整类型或日期。",
+        "训练记录加载失败",
+        "保留上次可用列表和统计入口，重试时只查询当前会员。",
+        "训练记录暂未加载，请重试"
+      ]
+    ]
+  },
+  "history": {
+    "story": "按周或月看训练量、AI 本节均分和左右力量。向下浏览本期记录，或直接查找任意一场的报告。",
+    "rules": [
+      "周期按开练当地日期划分。本周为周一至周日，本月为 1 日至月末。跨午夜归开练日。左右箭头逐期翻看，最早一期和当前期分别禁用向前、向后。点击本周或本月回到当前周期。未来场次不计。",
+      "统计范围为当前会员已保存的日常训练，同一训练会话只算一次。同日多场分别计数。提前结束且成功保存也计 1 次，只累计实练。未保存、保存失败、未达到保存条件、仅预约、跳过和漏练不计。首次评估和动作复测只列记录，不参与次数、汇总、评分或趋势。体测只进体测记录。",
+      "本期记录按日期分组，日期和同日记录均倒序。行内显示「类别 · 名称」、开练时间、有效时长和热量，有缺项就省略该字段。以开练时保存的来源和名称为准，后续改名不回写。点记录打开原报告，返回保留周期、筛选和滚动位置。",
+      "统计页右上角和训练首页「最近训练」的「全部记录」均打开同一列表，默认全部日期和类型。横滑类型栏筛选，右侧日历可叠加单日条件。清除日期保留类型，选「全部」保留日期。列表不重复展示统计。"
+    ],
+    "classification": [
+      [
+        "计划训练",
+        "官方计划或夸父计划的实际场次，取计划名称。",
+        "计划训练 · 背部与肩胛稳定"
+      ],
+      [
+        "自由训练",
+        "力量、有氧、普拉提取模式名。独立 AI 动作显示动作名。",
+        "自由训练 · AI 动作 · 单臂斜拉"
+      ],
+      [
+        "跟练训练",
+        "取本场跟练课程或直接跟练的动作名称。",
+        "跟练训练 · 有氧燃脂"
+      ],
+      [
+        "自定义课程",
+        "模板直接开练或预约后开练，均取当次课程名。",
+        "自定义课程 · 肩背力量"
+      ],
+      [
+        "评估",
+        "取 MotionStation 评估会话类型，仅列出已生成报告的首次评估或动作复测。普通 AI 训练不作为评估。",
+        "评估 · 动作复测"
+      ]
+    ],
+    "flow": [
+      {
+        "title": "按周期查单场",
+        "entry": "我的 → 训练统计",
+        "action": "选择周期，点有训练的柱，点一条记录。",
+        "result": "定位对应日期并打开单场报告。"
+      },
+      {
+        "title": "按类型和日期查找",
+        "entry": "训练 → 最近训练 → 全部记录",
+        "action": "选择「自定义课程」，再选日期。",
+        "result": "仅列该日保存的自定义课程。清除日期可回看所有自定义课程。"
+      }
+    ],
+    "normalStates": [
+      [
+        "只有评估",
+        "训练 0 次，其他汇总显示「—」，评估保留在本期记录。"
+      ],
+      [
+        "无评分或无双侧数据",
+        "对应显示「本期暂无 AI 评分」或「本期暂无双侧力量数据」。"
+      ],
+      [
+        "旧记录缺字段",
+        "未知类型只进入全部，缺开练时间使用已存记录日期。日期也缺失则排在全部末尾，不入周期统计。"
+      ]
+    ],
+    "errors": [
+      [
+        "没有匹配记录",
+        "保留筛选，允许清除日期或切换类型。",
         "暂无训练记录"
       ],
       [
-        "历史查询失败",
-        "保留上次可用结果，可重试。",
+        "查询失败",
+        "保留原结果和筛选，允许重试。",
         "训练记录暂未加载，请重试"
       ]
     ],
     "tests": [
       [
-        "来源分类",
-        "准备一场计划训练、一场普拉提自由训练、一场官方跟练，以及直接和预约的两场自定义课程",
-        "依次看最近训练与全部训练记录，切换类型",
-        "两场自定义课程都显示「自定义课程 · 课程名」，计划和跟练各自归类。"
+        "次数与跨日",
+        "周日跨午夜保存 1 场，周一另存 1 场、放弃 1 场、完成评估 1 次",
+        "查看周一所在周",
+        "训练 1 次。本期记录含训练和评估各 1 条，跨午夜场次归上周。"
       ],
       [
-        "旧记录与跨日",
-        "有一条无法识别来源的旧记录，另一场训练跨午夜保存",
-        "查看全部训练并按日期查询",
-        "旧记录显示原名称。跨日训练只在开练当天出现一次。"
+        "月末",
+        "31 日保存训练，另有 29 日的记录",
+        "点月末一柱",
+        "29–31 日共计 2 次，定位 31 日。"
+      ],
+      [
+        "均分",
+        "四场本节分数为 90、缺失、85、86，上周均分 85",
+        "查看本节分数 · 平均",
+        "本周 87，3 / 4 次，比上周 +2。"
+      ],
+      [
+        "左右力量",
+        "同日两场双侧做功分别为 60 / 40 J 与 120 / 180 J",
+        "查看当日趋势",
+        "左侧 180 ÷ 400 = 45%，右侧 55%。"
+      ],
+      [
+        "记录去重",
+        "同一报告重复同步并从不同入口查看",
+        "打开本期记录和全部记录",
+        "每个列表各出现一次，均打开同一报告。"
       ]
     ],
     "related": [
       [
         "profiledata",
-        "我的 · 训练数据"
+        "我的 · 训练统计入口"
       ],
       [
         "loop-report",
         "训练报告"
+      ]
+    ],
+    "ruleTables": [
+      [
+        "汇总与趋势",
+        [
+          "指标",
+          "取数与展示"
+        ],
+        [
+          [
+            "汇总",
+            "四项依次为训练次数、时长（h）、容量（t）、卡路里（kcal）。取每场报告的有效实际时长、容量和消耗，先分别累加再换算。秒除以 3600，kg 除以 1000，热量保持 kcal。最多显示一位小数，正数小于 0.1 显示「<0.1」。缺失、负数、非有限值逐项排除，整项缺失显示「—」，实测为 0 保留 0。部分缺项时说明仅汇总已记录数据。"
+          ],
+          [
+            "次数",
+            "训练次数柱状图按本地开练日计。周视图一天一柱，月视图按 1–7、8–14、15–21、22–28、29 日至月末分段，平年 2 月无末段。空段不显示数值。点击有训练的柱定位该段最近一个训练日的记录。"
+          ],
+          [
+            "本节均分",
+            "本节分数 · 平均取报告页首 0 至 100 的有效整场分。每场权重相等，按有分场次求平均并四舍五入取整，同时显示有分场数 / 本期训练数。混合课程和独立 AI 动作有本节分数才计入。缺分不计零，不跨场混合动作分。比上周或上月为两期展示均分之差，任一期无分时隐藏差值。"
+          ],
+          [
+            "左右力量",
+            "左右力量 · 趋势与次数图同一时间分段，蓝左橙右。编排训练累计有效组的两侧线绳拉出做功，设备自由训练取同批有效区间的双侧做功。分段内先求左右各自总做功，再算左侧百分比并四舍五入，右侧取 100 减左侧。单侧、缺一侧、双侧合计为零、仅有旧比例时跳过该样本。没有有效数据的分段省略。不得平均各场百分比或补成 50∶50。"
+          ]
+        ]
       ]
     ]
   },
@@ -3690,8 +3724,8 @@ const moduleSpecs = {
   }
 };
 const overviews = {"app":{"title":"APP 训练需求概述","goal":"会员选择课程后，可在已连接的设备上训练。结束时由用户决定保存或放弃，日历、个人记录与肌群统计遵从同一结算结果。","roles":"会员使用手机；本人专属设备执行指令并保留设备记录；运营发布官方课程和推荐计划，会员也可维护自定义课程。首份计划及首次评估见「夸父相关」。","scope":"本轮覆盖训练 Banner、动作跟练、肌肉、自定义课程、推荐计划、加入计划、动作库及训练日历。","contracts":["开始一份课程即建立独立场次。离开手机仍可接回设备上正在进行的同一场。","训练保存后只记实练，本场显示「已训练」，仅可回看。未保存不计进度，当天可重新开练。已确认的不适独立保留。","保存的记录保留实际训练结果和原定目标。汇总以已保存场次为准。"],"handoff":"运营发布课程版本 → APP 获取已发布快照 → 开始时固定本场内容 → 设备记录训练结果 → 按保存决定进入报告和统计。"},"admin":{"title":"后台管理需求概述","goal":"管理员编排公共课程并发布，会员从 App 动作跟练查看同一份内容并开始。","roles":"管理员编辑、发布与下架公共课程。会员浏览和执行已发布课程。","scope":"管理员在「动作跟练」编排公共训练课程，配置运营专用动作，管理 APP 跟练卡片的顺序、发布和下架。","contracts":["同一份课程直接决定 App 卡片和详情。","普通会员可在已发布课程和对应训练记录中查看运营专用动作，个人课程不能新增这些动作。","已进入训练确认的场次使用当时的课程快照。"],"handoff":"创建课程 → 编排动作与逐组参数 → 发布到 App → 会员查看详情并开始"}};
-const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练数据","intent":"沿用旧版 7 天统计与「最近训练」记录卡，支持查看课程与计划产生的训练记录。"},{"id":"history","group":"训练结果","title":"训练记录","intent":"按实际训练日期回看单次报告、来源、完成情况及可用指标。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
-const variants={'loop-load':['同一动作下一组','即将换动作'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','中途结束并保存 · 训练报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请','开练分流 · Flutter','退出不保存 · 不适复核'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练数据'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练日历','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
+const pages=[{"id":"home","group":"训练总览","title":"训练首页","intent":"选择今天要做的训练，区分安排、独立开练和跟练内容。"},{"id":"follow","group":"训练总览","title":"动作跟练详情","intent":"直接使用管理员发布的训练课程，查看动作和组数后开练。"},{"id":"library","group":"训练总览","title":"动作库","intent":"用户可从类别找到动作，判断所需器材与记录方式，再独立开练。"},{"id":"templates","group":"安排与准备","title":"自定义课程","intent":"以一份课程启动一次训练；课程可以复用，每次开练都有新的场次。"},{"id":"plans","group":"安排与准备","title":"我的计划","intent":"查看计划来源、加入时间和排期，管理已采纳的夸父计划与已加入的推荐计划。"},{"id":"schedule","group":"安排与准备","title":"训练日历","intent":"按日期查看计划、课程预约和实际训练记录。"},{"id":"confirm","group":"安排与准备","title":"计划执行","intent":"在开练前查看所属计划、场次状态和当次课程。"},{"id":"prep","title":"开练与安装示意","group":"安排与准备","intent":"先进控制页设置负荷，手动播放开练。后续安装示意变化时提供提醒。"},{"id":"free","group":"训练执行","title":"自由训练设置","intent":"本人上机后选择自由训练模式，设置设备能力范围内的参数再开练。"},{"id":"device","group":"训练执行","title":"设备训练","intent":"一人一机。手机发送控制指令，用户可以在设备上继续训练，设备保留训练事实。"},{"id":"settle","group":"训练执行","title":"结束与同步","intent":"明确区分离开遥控器、结束保存和结束不保存。"},{"id":"loop-report","group":"训练结果","title":"训练报告","intent":"查看本场训练概况、动作和逐组数据。"},{"id":"profiledata","group":"训练结果","title":"我的 · 训练统计入口","intent":"从账号与设置进入统计，从训练首页查看最近训练。"},{"id":"history","group":"训练结果","title":"训练统计与记录","intent":"按周或月查看训练量、平均本节分数和左右力量，从记录打开单场报告。"},{"id":"muscle","group":"训练总览","title":"肌肉模块","intent":"回顾选定周期内，哪些肌群在已保存的训练中出现，以及出现得有多频繁。"},{"id":"loop-load","group":"训练流程","title":"组间负重建议","intent":"按本组反馈显示实际的下一组阻力，会员确认后再同步设备。"},{"id":"loop-discomfort","group":"训练流程","title":"不适反馈与恢复核对","intent":"组间反馈支持多选部位，查看受影响动作与会员、教练双确认流程。"}];
+const variants={'loop-load':['同一动作下一组','即将换动作'],'loop-discomfort':['组间反馈 · 有点疼','组间反馈 · 明显疼','组间反馈 · 疼 · 肿','不足 1 分钟 · 结束确认','可以保存 · 结束确认','中途结束并保存 · 训练报告','首次申请恢复','等教练确认','继续暂缓 · 再次申请','开练分流 · Flutter','退出不保存 · 不适复核'],prep:['首个动作待开始','换动作提醒'],home:['训练首页','切换今日场次','没有训练安排','今天 · 计划 Banner'],recommended:['推荐计划入口','推荐计划详情','加入计划 · 选择训练日','全部训练 · 计划'],follow:['动作跟练详情','动作详情弹窗','编辑官方课程副本'],library:['首页预览','全部动作','我的收藏','动作详情','首页 AI 入口'],templates:['自定义课程','个人课程详情','训练日历 · 预约／取消'],plans:['我的计划','已加入推荐计划','夸父生成计划'],schedule:['训练日历','同日多来源 · 跳转'],confirm:['今日计划执行','独立课程详情','过期未训练'],free:['力量','普拉提','有氧'],device:['训练控制','连接的设备','扫码连接'],settle:['训练不足 1 分钟','已保存报告'],profiledata:['我的 · 训练统计入口'],history:['周 · 训练统计','单次报告','坐姿划船 · 逐组明细','月 · 训练统计','全部训练记录','自定义课程筛选'],muscle:['本周','30 天','90 天','全部','部位详情 · 30 天'],publish:['入口管理','课程管理','发布记录']};
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const loopPages=new Map(Array.from(document.querySelectorAll('template[data-loop]'),item=>[item.dataset.loop,item]));
 const rulePanels=new Map(Array.from(document.querySelectorAll('template[data-rule-panel]'),item=>[item.dataset.rulePanel,item]));
@@ -3791,8 +3825,8 @@ const kuafuLinks=[
 ];
 const liveRuleViews={
  'loop-training-start':{module:'training-start',states:['动作级暂缓','全局暂缓','无生效限制','局部暂缓与恢复']},
- 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动','首周复测换计划','确认后新增训练限制']},
- 'loop-week2':{module:'kuafu-week-two',states:['今天 · 新建议','教练已确认 · 会员未接受','证据不足','会员已查看 · 尚未处理','等待教练确认','到期自动关闭','接受建议 · 仅改未开练场次']},
+ 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动','首周复测换计划','委托后新增训练限制']},
+ 'loop-week2':{module:'kuafu-week-two',states:['今天 · 新建议','教练确认 · 已生效','证据不足','会员已查看 · 尚未处理','等待教练确认','到期自动关闭','教练确认 · 已开练场次不变','调整详情 · 选择处理方式','教练暂不通过','已过第 2 周','已无适用场次','会员暂不调整','会员直接接受']},
  'loop-week4':{module:'kuafu-week-four',states:['结案 · 复测建议','详情 · 去复测或不再提醒','第 4 周阶段总结','暂无训练记录','今天 · 已关闭提醒']},
 };
 const groupOverviewIds={'训练总览':'training-checklist','安排与准备':'setup-overview','训练执行':'execution-overview','训练结果':'results-overview'};
@@ -3813,8 +3847,8 @@ const screenLayouts={
  free:'从训练首页选择力量、普拉提或有氧后进入设置页。中间布局显示相应阻力、弹簧或档位，底部提供开始操作。',
  device:'设备页显示连接对象和状态。训练控制顶部是设备状态和当前动作，中央控制阻力等参数，底部处理开始、暂停和结束。',
  settle:'结束确认面板显示训练时长与保存、放弃、继续的选项。保存成功后进入本场报告，展示已保存的结果。',
- profiledata:'头像与概况在上，之后是最近七天的训练统计、最近训练和体测记录。',
- history:'顶部沿用「周／月／全部」。周、月保留训练次数、时长、容量、消耗和趋势，月视图保留训练日历。「全部」在类型和日期筛选下按天展示卡片。卡片标题为「类别 · 名称」，下方是开练时间和时长，右侧显示消耗热量。',
+ profiledata:'会员信息、体测记录、健康与评估、账号与设置依次排列。账号与设置首项为「训练统计」。',
+ history:'训练统计按周、月展示四项汇总、训练次数、本节均分、左右力量趋势与本期记录。右上角进入全部记录，可按类型和日期筛选。',
  muscle:'肌肉模块上方是周期筛选与训练汇总，左侧人体热图，右侧九个部位列表。详情顶部可切换部位、周期与起止日期，下方显示计数和对应训练。',
  entries:'顶部显示课程管理与新增入口，下面是筛选、课程表和上架／展示操作。',
  builder:'上方为课程基本信息，下方为动作编排与逐组参数，底部放保存和发布操作。',
@@ -3830,7 +3864,7 @@ let active='muscle',variant=0,tab=0,rulePage=active,timer=null,readyMark=null;
 const localFlutter='http://127.0.0.1:8811/';
 const memberPreview=new URL(hosted?'training-web/index.html':localFlutter,location.href);
 const coachPreview=new URL('coach/index.html',hosted?location.href:localFlutter);
-const appStates=id=>id==='history'?['周 · 训练统计','月 · 训练日历','全部训练记录','自定义课程筛选']:variants[id];
+const appStates=id=>id==='history'?['周 · 训练统计','月 · 训练统计','全部训练记录','自定义课程筛选']:variants[id];
 const previewVariant=(id,v)=>id==='history'?[0,3,4,5][v]:v;
 const flutterUrl=(module,variant=0)=>'training-web/index.html?module='+module+'&v='+variant+(localApi?'':'&static=1');
 const url=(id,v)=>side==='admin'?(localApi?'/admin':'动作跟练后台演示.html')+'#/'+moduleSpecs[id].paths[v]:flutterUrl(id,previewVariant(id,v));
@@ -3840,8 +3874,8 @@ const adminPages=Object.entries(moduleSpecs).filter(([,m])=>m.paths).map(([id,m]
 const coachScenes={
  workbench:[['健身房工作台','gym'],['无待办','empty']],
  members:[['会员档案','member']],
- 'first-plan':[['同名会员待办','enrollment'],['会员 VB1042','enrollment',{member:'member-1042'}],['会员 VB2076','enrollment',{member:'member-2076'}]],
- 'week-two-review':[['等待教练确认','weekTwo',{v:'4'}],['到期自动关闭','weekTwo',{v:'5'}]],
+ 'first-plan':[['同名会员待办','enrollment'],['会员 VB1042','enrollment',{member:'member-1042'}],['会员 VB2076','enrollment',{member:'member-2076'}],['报告归属异常','enrollment',{member:'member-1042',mismatch:'1'}],['双评估 · 待审','enrollment',{member:'member-1042',basis:'both'}]],
+ 'week-two-review':[['等待教练确认','weekTwo',{v:'4'}],['已确认并生效','weekTwo',{v:'1'}],['到期自动关闭','weekTwo',{v:'5'}],['教练暂不通过','weekTwo',{v:'8'}],['已过第 2 周','weekTwo',{v:'9'}],['已无适用场次','weekTwo',{v:'10'}],['已开练场次不变','weekTwo',{v:'6'}]],
  recovery:[['恢复申请','recovery'],['不适跟进','recovery',{resume:'609'}]]
 };
 const lists={app:appPages,admin:adminPages};
@@ -3873,7 +3907,7 @@ function resultLinks(){
      :'<details class="navfolder report-nav" data-group="'+esc(name)+'" '+(collapsedGroups.has(name)?'':'open')+'>'+
        '<summary>'+esc(name)+'</summary><div class="folderlinks">'+(parent?navlink(parent,'报告一览'):'')+
       ids.map(id=>navlink(id,reportDetails[id].title)).join('')+'</div></details>'),
-   navlink('profiledata','我的 · 训练数据'),navlink('history','训练记录')
+   navlink('profiledata','我的 · 训练统计入口'),navlink('history','训练统计与记录')
  ];
 }
 function moduleLinks(){
@@ -3999,7 +4033,7 @@ function rules(){
  const m=specFor(p.id);
  $('group').textContent=names[side]+' / 功能详细设计';$('title').textContent=p.title;
  $('purpose').textContent=p.intent;
- const labels=p.id==='loop-report'?['界面布局','通用规则','交互流程','异常处理','查验场景']:['界面布局','功能设计','交互流程','异常处理'];document.querySelector('.tabs').innerHTML=labels.map((t,i)=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" data-tab="${i}">${t}</button>`).join('');
+ const labels=p.id==='loop-report'?['界面布局','通用规则','交互流程','异常处理','查验场景']:['界面布局','功能设计','交互流程','异常处理',...(['profiledata','history'].includes(p.id)?['查验场景']:[])];document.querySelector('.tabs').innerHTML=labels.map((t,i)=>`<button class="${tab===i?'on':''}" aria-pressed="${tab===i}" data-tab="${i}">${t}</button>`).join('');
  let html;
  if(tab===0){
   html='<h3>界面布局</h3><p>'+esc(m.layout||screenLayouts[p.id]||p.intent)+'</p>';
@@ -4095,7 +4129,7 @@ function docPage(){
  if(active==='results-overview'){
   body='<p class="lead">课程与计划训练按动作的 AI 识别能力分为 AI、普通、混合。自由训练区域下的力量、有氧、普拉提按整场数据展示，AI 动作支持单动作直接训练及复盘。报告仍按开练来源显示名称。</p>'+
     '<div class="modulelinks">'+navlink('loop-report','训练报告 · 通用规则')+'</div>'+reportCatalog()+
-    '<h2>历史与汇总</h2><div class="modulelinks">'+navlink('profiledata','我的 · 训练数据')+navlink('history','训练记录')+'</div>';
+    '<h2>历史与汇总</h2><div class="modulelinks">'+navlink('profiledata','我的 · 训练统计入口')+navlink('history','训练统计与记录')+'</div>';
  }else if(overviewGroups[active]){
   const [group]=overviewGroups[active];
   const entries=lists.app.filter(item=>item.group===group);
@@ -4148,7 +4182,8 @@ const enrollmentScenes=[
  ['两项均有效 · 2/2','enrollmentReady'],
  ['等待教练确认','enrollmentWaiting'],
  ['第 1 周已下发','enrollmentIssued'],
- ['会员与教练 · 待审','enrollmentCoach'],
+ ['会员 VB1042 · 待审','enrollmentCoach'],
+ ['会员 VB2076 · 待审','enrollmentCoach'],
 ];
 const directScenes={
  'loop-outline':enrollmentScenes,
@@ -4196,12 +4231,72 @@ function previewAddress(){
  }
  return flutterUrl(module,index);
 }
+// These controls live outside the Flutter product viewport. One run per pair.
+function reviewPair(href){
+ if(!href||side==='admin')return null;
+ const current=new URL(href,location.href),p=current.searchParams;
+ const module=p.get('module'),scene=p.get('scene'),v=p.get('v')||'0';
+ const coach=side==='coach';
+ const run=Date.now().toString()+Math.floor(Math.random()*1e5).toString().padStart(5,'0');
+ const buttons=[],links=[];
+ const member=(params,label='打开会员端')=>{const u=new URL(memberPreview);u.search=new URLSearchParams({static:'1',...params,run});links.push([label,u.href])};
+ const staff=params=>{const u=new URL(coachPreview);u.search=new URLSearchParams({static:'1',...params,run});links.push(['打开教练端',u.href])};
+ if(module==='kuafu-week-two'||scene==='weekTwo'){
+   if(coach)member({module:'kuafu-week-two',v});
+   else{
+     if(!['2','11','12'].includes(v))staff({scene:'weekTwo',v});
+     buttons.push(['核对处方','rx']);
+   }
+ }else if(scene==='enrollmentCoach'||scene==='enrollment'){
+   if(coach){
+     if(!p.has('mismatch')){
+       for(const id of p.has('member')?[p.get('member')]:['member-1042','member-2076'])
+         member({module:'app-preview',scene:'enrollmentCoach',member:id,...(p.get('basis')?{basis:'both'}:{})},'会员端 VB'+id.slice(-4));
+     }
+   }else{
+     const id=variant===enrollmentScenes.length-1?'member-2076':'member-1042';
+     p.set('member',id);staff({scene:'enrollment',member:id});
+     if(id==='member-1042')buttons.push(['收到本人评估','mine'],['收到同名会员评估','other']);
+   }
+ }else if(module==='kuafu-cycle'){
+   staff({scene:'kuafuCycle',v});
+   if(v==='0')buttons.push(['收到首评','assess']);
+   buttons.push(['下个训练日','next'],['第 8 日','day8'],['第 15 日','day15'],['第 22 日','day22'],['四周结束','day29'],['收到复测','retest']);
+   if(v==='2')buttons.push(['局部暂缓','local'],['全局暂缓','all'],['解除限制','clear']);
+ }else if(module==='training-start'&&v==='3'){
+   p.set('resume',run);staff({scene:'recovery',resume:run});
+ }else if(!coach)return null;
+ p.set('run',run);
+ return {href:current.href,origin:current.origin,run,links,buttons,deadline:v==='5'&&(scene==='weekTwo'||module==='kuafu-week-two')};
+}
+function reviewTools(pair,frame,screen){
+ const bar=document.createElement('div');bar.dataset.reviewTools='true';
+ bar.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:5px;max-width:390px;margin:0 auto 9px;font-size:12px';
+ for(const [label,href] of pair.links){
+   const a=document.createElement('a');a.href=href;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener';a.style.marginRight='6px';bar.append(a);
+ }
+ for(const [label,cmd] of [...pair.buttons,['重置场景','reset']]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='font-size:12px;padding:4px 7px';
+   b.onclick=()=>cmd==='reset'?startFrame():frame.contentWindow?.postMessage('visbody:'+pair.run+':'+cmd,pair.origin);
+   bar.append(b);
+ }
+ if(pair.deadline)bar.append('演示时钟约 15 秒后到期');
+ screen.before(bar);
+ const fit=()=>{
+   if(!screen.isConnected||!bar.isConnected)return;
+   const top=screen.getBoundingClientRect().top;
+   screen.style.height=Math.max(565,Math.min(810,window.innerHeight-top-14))+'px';
+ };
+ requestAnimationFrame(fit);
+}
 function startFrame(){
  clearInterval(timer);readyMark=null;
  const admin=side==='admin',screen=$('screen'),external=$('external'),help=$('help');
  screen.className='screen'+(admin?' admin':'');
  screen.replaceChildren();help.textContent='';
- const href=previewAddress();
+ screen.style.removeProperty('height');
+ screen.parentElement.querySelector('[data-review-tools]')?.remove();
+ const base=previewAddress(),pair=reviewPair(base),href=pair?.href||base;
  external.hidden=!href;
  if(!href){
    const note=document.createElement('p');
@@ -4211,11 +4306,12 @@ function startFrame(){
    return;
  }
  external.href=href;
- external.textContent=admin?'独立打开后台 ↗':side==='coach'?'独立打开教练端 ↗':'独立打开 Flutter ↗';
+ external.textContent=admin?'独立打开后台 ↗':pair?'独立预览 ↗':side==='coach'?'独立打开教练端 ↗':'独立打开 Flutter ↗';
  const frame=document.createElement('iframe');
  frame.title=admin?'内容运营后台':side==='coach'?'Visbody 教练端 Flutter 原型':'Visbody Flutter 实际原型';
  frame.src=href;
  screen.append(frame);
+ if(pair)reviewTools(pair,frame,screen);
  if(side!=='app'||active==='loop-discomfort'||new URL(href,location.href).origin!==location.origin)return;
  const expected=new URL(href,location.href).searchParams.get('module');
  timer=setInterval(()=>{
