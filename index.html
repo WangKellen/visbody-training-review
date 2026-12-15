@@ -371,7 +371,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <template data-loop="today-training" data-title="今天 · 训练卡片与激励语">
   <p class="lead">在「今天」浏览当次训练的全部动作，并通过列表刷新切换激励语。</p>
   <h2>首次引导</h2>
-  <p>未保存过训练且尚未申请夸父计划时，首页只提供「开始评估」和「直接开练」。有有效报告时主按钮改为「申请夸父计划」，无评估设备时只保留「直接开练」。首次训练保存后，从「训练 → 我的计划」或「我的 → 健康与评估」仍可进入。<a href="#app/loop-outline">查看入口流程</a></p>
+  <p>首页按本店设备展示首次引导。有评估设备时提供「开始评估」，有有效报告时改为「申请夸父计划」；有 MotionStation 才追加「直接开练」。无设备时从「我的 → 健康与评估 → 训练评估与夸父计划」查看可用状态。<a href="#app/loop-outline">查看入口流程</a></p>
   <h2>夸父计划在「今天」的显示规则</h2>
   <p>首份计划待审核时，「今天」显示「夸父计划 · 待教练确认」，点「查看审核进度」查看本次申请。当天已排的其他训练照常显示。</p>
   <p>第 1 周下发后立即移除待审核卡。「今天」不再单独展示「夸父训练计划」或「查看我的训练计划」入口。完整计划和后续排期从「训练 → 我的计划」查看。当天有排期时展示今日训练卡片，多场共用「切换场次」。当天无排期时显示「今天暂无训练安排」和「去训练」。</p>
@@ -521,7 +521,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <p class="lead">新版夸父计划仅由会员在手机 App 主动申请。体测和练前评估有一项有效即可申请，两项均有效时合并为一份方案。教练确认后只下发第 1 周。</p>
 <section data-assessment-tab="流程总览">
 <h2>先评估或先训练，由会员选择</h2>
-<p>首次进入不弹窗。会员可以直接开练，之后从「训练 → 我的计划」或「我的 → 健康与评估」回到统一申请页。体测仪和 MotionStation 只向新版计划提供报告，不代会员申请。</p>
+<p>首次进入不弹窗。门店有 MotionStation 时，会员可跳过评估直接开练。所有门店均保留「我的 → 健康与评估 → 训练评估与夸父计划」，返回后可从原入口再次进入。体测仪和 MotionStation 只同步报告，申请由会员在手机发起。</p>
 <figure class="enrollment-flow"><figcaption>从首次进入到收到第 1 周训练计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 810" role="img" aria-label="直接开练、稍后评估、生成计划与教练确认流程">
 <defs><marker id="member-entry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
 <path class="flow-link" d="M260 49V68" marker-end="url(#member-entry-arrow)"/>
@@ -541,7 +541,7 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <rect class="flow-terminal" x="150" y="5" width="220" height="44" rx="22"/>
 <text x="260" y="32">绑定门店，进入「今天」</text>
 <polygon class="flow-choice" points="260,68 342,104 260,140 178,104"/>
-<text x="260" y="109">会员选择</text>
+<text x="260" y="109">有设备时自选</text>
 <rect class="flow-step" x="24" y="165" width="218" height="54" rx="9"/>
 <text x="133" y="187">训练评估</text>
 <text x="133" y="207">按本店设备任选一项</text>
@@ -550,14 +550,14 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <text x="391" y="207">首次保存后收起首页引导</text>
 <rect class="flow-step" x="286" y="253" width="210" height="60" rx="9"/>
 <text x="391" y="278">训练 → 我的计划</text>
-<text x="391" y="298">我的 → 健康与评估</text>
+<text x="391" y="298">或「我的」的固定入口</text>
 <rect class="flow-step" x="24" y="253" width="218" height="60" rx="9"/>
 <text x="133" y="278">查看当前评估结果</text>
 <text x="133" y="298">可选择再做另一项</text>
 <polygon class="flow-choice" points="133,345 242,387 133,429 24,387"/>
 <text x="133" y="392">评估有效吗？</text>
 <rect class="flow-terminal" x="293" y="361" width="210" height="52" rx="26"/>
-<text x="398" y="382">可直接训练</text>
+<text x="398" y="382">保留评估状态</text>
 <text x="398" y="402">暂不生成计划</text>
 <rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
 <text x="133" y="480">手机展示申请依据</text>
@@ -572,12 +572,12 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <text x="133" y="701">提交教练审核</text>
 <rect class="flow-terminal" x="293" y="660" width="210" height="52" rx="26"/>
 <text x="398" y="681">保留待审状态</text>
-<text x="398" y="701">日常训练照常</text>
+<text x="398" y="701">可查看申请进度</text>
 <rect class="flow-terminal" x="15" y="747" width="236" height="54" rx="27"/>
 <text x="133" y="769">收到第 1 周训练计划</text>
 <text x="133" y="789">按排期训练</text>
 <text class="flow-label" x="133" y="139">开始评估</text>
-<text class="flow-label" x="391" y="139">直接开练</text>
+<text class="flow-label" x="391" y="139">有 MotionStation 时</text>
 <text class="flow-label" x="409" y="242">以后想生成计划</text>
 <text class="flow-label" x="267" y="377">否</text>
 <text class="flow-label" x="153" y="449">是</text>
@@ -593,19 +593,20 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <section data-assessment-tab="门店与入口">
 <h2>门店与入口</h2>
 <h3>手机端统一申请</h3>
-<p>三处入口打开同一份「训练评估与夸父计划」。显示可用报告和生成依据。提交前说明「夸父将为你制定 4 周训练计划。第 2 周根据训练表现提供调整建议，第 4 周提供总结和复测建议。」只有在此页点「生成夸父训练计划」才提交，按钮下提示「教练确认后，你会收到第 1 周的训练计划。」没有有效报告时隐藏提交按钮。</p>
+<p>有评估设备时，以下入口读取同一份「训练评估与夸父计划」。无评估设备时用「我的」长期入口查看门店状态。显示可用报告和生成依据。提交前说明「夸父将为你制定 4 周训练计划。第 2 周根据训练表现提供调整建议，第 4 周提供总结和复测建议。」只有在此页点「生成夸父训练计划」才提交，按钮下提示「教练确认后，你会收到第 1 周的训练计划。」没有有效报告时隐藏提交按钮。</p>
 <div class="tablewrap"><table><thead><tr><th>业务</th><th>发起与输出</th><th>相互影响</th></tr></thead><tbody>
 <tr><td>原体测训练建议／训练大纲</td><td>保留体测线既有入口、购买、生成、审核和查看流程。</td><td>不创建夸父待办、训练日历或周度任务。已有大纲不占用夸父首份计划名额。</td></tr>
 <tr><td>夸父训练计划</td><td>手机会员端主动申请。教练端仅审核。体测仪及 MotionStation 不发起新计划。</td><td>只按授权读取有效报告，不读取旧大纲处方或审批状态。新计划生成、下发、调整和换计划都不覆盖旧大纲。</td></tr>
 </tbody></table></div>
 <h3>三个入口指向同一份评估记录</h3>
 <ul>
-<li><strong>今天。</strong>未保存过训练且未申请计划时，展示「开启你的个性化训练」。点「开始评估」进入手机统一申请页，已有有效评估时改为「申请夸父计划」。首页不单列健康档案。点「直接开练」进入训练页。已有官方计划的当日场次照常展示。</li>
+<li><strong>今天。</strong>未保存过训练且未申请计划时，展示「开启你的个性化训练」。点「开始评估」进入手机统一申请页，已有有效评估时改为「申请夸父计划」。首页不单列健康档案。有 MotionStation 时，点「直接开练」进入训练页。仅体测门店只展示评估或申请操作。无设备时首页不展示此引导。已有训练排期可查看；设备开练前校验本店训练设备。</li>
 <li><strong>训练 → 我的计划。</strong>训练首页及「查看全部」都保留夸父入口，可与官方计划共存。未申请的入口不计作已加入计划，不生成日历场次。</li>
-<li><strong>我的 → 健康与评估。</strong>健康档案、体测记录和练前评估独立于账号设置。体测记录按报告打开。点「练前评估」进入训练评估页，可查看评估报告、重新评估或选择另一项。做练前评估须先确认健康档案，保存档案不计已测。仅体测门店显示「体测」。无设备时保留历史记录，隐藏评估入口。</li>
+<li><strong>我的 → 健康与评估。</strong>健康档案、体测记录和练前评估独立于账号设置。体测记录按报告打开。固定显示「训练评估与夸父计划」。点击后按本店设备显示可做项目和进度。做练前评估须先确认健康档案，保存档案不计已测。无设备时仅展示「本店暂无评估设备」说明，仍可按权限在原入口查看历史。左上角返回「我的」，再次点击进入同一状态。</li>
 </ul>
 <div class="tablewrap"><table><thead><tr><th>计划或评估状态</th><th>我的计划</th><th>点击后</th></tr></thead><tbody>
-<tr><td>无有效报告</td><td>让夸父为你制定专属计划</td><td>去评估</td></tr>
+<tr><td>无评估设备</td><td>隐藏夸父申请卡</td><td>从「我的 → 健康与评估」查看门店状态</td></tr>
+<tr><td>有评估设备、无有效报告</td><td>让夸父为你制定专属计划</td><td>去评估</td></tr>
 <tr><td>仅体测有效</td><td>已获取你的体测数据</td><td rowspan="3">点「申请计划」进入手机统一申请页，核对依据后点「生成夸父训练计划」提交。</td></tr>
 <tr><td>仅练前评估有效</td><td>已了解你的动作表现</td></tr>
 <tr><td>两项有效</td><td>已获取体测和练前评估结果</td></tr>
@@ -615,10 +616,10 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <h3>门店设备决定可做项目</h3>
 <p>使用会员与当前门店的绑定关系，向 WellnessHub 读取本店已开通设备。切换门店时重新读取设备、报告授权和本店计划。姓名不作为归属依据。</p>
 <div class="tablewrap"><table><thead><tr><th>本店设备</th><th>会员可以选择</th><th>提示及进度</th></tr></thead><tbody>
-<tr><td>仅体测仪</td><td>做体测、直接开练</td><td>体测有效即可申请，无需健康档案。按门店可用器材生成，排除必须使用 MotionStation 的动作。隐藏练前评估和双项进度。</td></tr>
+<tr><td>仅体测仪</td><td>做体测、查看已同步的报告，报告有效时申请计划</td><td>沿用体测依据生成，排除必须使用 MotionStation 的动作。隐藏直接开练、练前评估和双项进度。可查看计划；无法开启 MotionStation 训练。</td></tr>
 <tr><td>仅 MotionStation</td><td>做练前评估、直接开练</td><td>先确认健康档案，完成所选版本的四项评估后可申请。隐藏本店不可用的体测入口。</td></tr>
 <tr><td>两者都有</td><td>做体测、做练前评估、直接开练</td><td>0/2 可任选一项。1/2 显示生成按钮，可选做另一项。2/2 合并两份结果生成一份计划。</td></tr>
-<tr><td>无设备或配置不可用</td><td>直接开练</td><td>隐藏不可用的评估入口，不创建计划。已保存的报告仍可按权限查看。</td></tr>
+<tr><td>无设备或配置不可用</td><td>从「我的」查看门店状态和已有记录</td><td>隐藏评估操作、申请计划和直接开练。已保存报告和计划仍可按权限查看。</td></tr>
 </tbody></table></div>
 <p>进度按有效报告类型去重。同类做两次仍算一项。已完成项可打开报告。仅有体测时提示可结合动作表现，只有练前评估时提示结合体测会更精准。提示只出现在提供另一项的门店，无弹窗、倒计时或强制下一步。</p>
 <figure class="enrollment-flow"><figcaption>会员选择与首份计划</figcaption><svg class="enrollment-flowchart" viewBox="0 0 520 590" role="img" aria-label="会员选择与首份计划">
@@ -650,8 +651,8 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <text x="347" y="224">双设备</text>
 <text x="347" y="244">任选一项</text>
 <rect class="flow-terminal" x="409" y="199" width="102" height="60" rx="30"/>
-<text x="460" y="224">进入训练</text>
-<text x="460" y="244">选择页</text>
+<text x="460" y="224">查看门店说明</text>
+<text x="460" y="244">返回「我的」</text>
 <polygon class="flow-choice" points="204,289 323,334 204,379 85,334"/>
 <text x="204" y="339">至少一项有效？</text>
 <rect class="flow-step" x="342" y="309" width="148" height="50" rx="9"/>
@@ -663,21 +664,20 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 <rect class="flow-terminal" x="45" y="524" width="318" height="56" rx="28"/>
 <text x="204" y="547">按申请时的有效报告生成</text>
 <text x="204" y="567">一份方案交给教练审核</text>
-<text class="flow-label" x="385" y="21">直接开练</text>
-<text class="flow-label" x="438" y="80">或无评估设备</text>
+<text class="flow-label" x="438" y="80">无评估设备</text>
 
 <text class="flow-label" x="333" y="320">否</text>
 <text class="flow-label" x="224" y="399">是</text>
 <text class="flow-label" x="333" y="442">否</text>
 <text class="flow-label" x="224" y="518">是</text>
 </svg></figure>
-<p>每种门店都可直接进入训练选择。实际开练执行<a href="#app/loop-training-start">统一开练检查</a>。普通训练、单个 AI 动作及其训练报告不增加评估进度，不自动生成或提交计划。</p>
+<p>本店有 MotionStation 才展示「直接开练」。从课程、计划或动作详情开设备训练时，先校验本店设备配置，再执行<a href="#app/loop-training-start">统一开练检查</a>。普通训练、单个 AI 动作及其训练报告不增加评估进度，不自动生成或提交计划。</p>
 </section>
 <section data-assessment-tab="生成依据">
 <h2>生成依据</h2>
 <p>会员在手机统一申请页点击「生成夸父训练计划」。按当前会员和门店读取每类最新一份已入库、通过授权与协议校验的报告，固定报告 ID、版本和申请时间。有效报告有一类就采用这一类，有两类就合并。会员关闭报告只保留记录。</p>
 <h3>四种场景的输入和输出</h3>
-<p>体测只取授权报告数据。原训练大纲与夸父计划按独立业务类型、计划 ID 和审核记录保存。原大纲的购买或审核状态不参与夸父准入。仅体测且无档案时，训练频次和可练日使用已发布的模板默认值，缺失的健康信息保留为空。普通训练照常开放。</p>
+<p>体测只取授权报告数据。原训练大纲与夸父计划按独立业务类型、计划 ID 和审核记录保存。原大纲的购买或审核状态不参与夸父准入。仅体测且无档案时，训练频次和可练日使用已发布的模板默认值，缺失的健康信息保留为空。MotionStation 的开练权限由设备配置决定，已生成计划可继续查看。</p>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">已有有效基线</th><th scope="col">实际使用的数据和缺项</th><th scope="col">触发和输出</th></tr></thead><tbody>
 <tr><td>两项均无</td><td>未做、只有功能筛查、动作评估未达标或有效报告尚未入库，都归此路径。可用门店器材和会员偏好用于展示可练入口。当前训练限制继续执行。</td><td>本轮没有首份方案或教练待办。可做普通课程、自由训练、独立 AI 动作或加入推荐计划。保存日常训练单独出报告。有评估设备时保留对应评估入口，无设备时可直接训练。</td></tr>
 <tr><td>仅有效体测</td><td>取体重、有效体成分与可用体态。动作能力、单侧表现、逐次分和 1RM 留空。仅体测仪门店走默认动作库。双设备门店可选符合器材和限制的 Motion 动作，起始负荷来自已审核的无动作基线处方。</td><td>从体测报告或训练评估页主动生成。方案注明「依据体测」。</td></tr>
@@ -890,6 +890,15 @@ aside .doccontent{padding:0}aside .doccontent h1{font-size:22px}aside .docconten
 
 <template data-loop="loop-kuafu-cycle" data-title="夸父四周联动">
 <p class="lead">从首次评估送审到第 4 周总结及复测，使用同一会员及计划。</p>
+<h2>页面入口</h2>
+<table><thead><tr><th>页面</th><th>实际入口与出现条件</th></tr></thead><tbody>
+<tr><td>训练评估与夸父计划</td><td>会员从「今天 → 开始评估」或「我的 → 健康与评估 → 训练评估与夸父计划」进入。首评报告入库后可查看原报告，会员点「生成夸父训练计划」才送审。</td></tr>
+<tr><td>教练首审、第 2 周调整审核</td><td>教练从工作台的待确认列表打开对应会员的待办。首份计划由会员主动申请产生；第 2 周待办由会员委托确认产生。处理后从待确认列表移除。</td></tr>
+<tr><td>夸父训练计划详情</td><td>教练下发第 1 周后，会员从「训练 → 我的计划 → 夸父训练计划」进入。同一份计划可查看已下发排期、实练报告、第 2 周核对和第 4 周总结。审核期间只显示审核进度。</td></tr>
+</tbody></table>
+<h2>原型查验</h2>
+<p>「四周联动」从会员「今天」开始。手机框上方的「收到首评」模拟报告入库，会员再从首页申请计划。用同一轮的「打开教练端」进入工作台，确认下发后，在会员「训练 → 我的计划」打开计划卡片，开始、保存或改期场次。</p>
+<p>「下个训练日」和各周日期是评审台的时钟模拟。首周下发后可用，场次进行中先保存或退出。跳过某个待练日会保留为「未练」。「收到复测」模拟报告同步，从计划详情查看。重置会创建一轮新演示，重新从同一工具栏打开教练端。</p>
 <h2>交互流程</h2>
 <figure class="enrollment-flow">
   <figcaption>夸父四周流程 · 会员端、夸父与教练端</figcaption>
@@ -3825,7 +3834,7 @@ const kuafuLinks=[
 ];
 const liveRuleViews={
  'loop-training-start':{module:'training-start',states:['动作级暂缓','全局暂缓','无生效限制','局部暂缓与恢复']},
- 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动','首周复测换计划','委托后新增训练限制']},
+ 'loop-kuafu-cycle':{module:'kuafu-cycle',states:['四周联动 · 会员今天','首周复测换计划','委托后新增训练限制']},
  'loop-week2':{module:'kuafu-week-two',states:['今天 · 新建议','教练确认 · 已生效','证据不足','会员已查看 · 尚未处理','等待教练确认','到期自动关闭','教练确认 · 已开练场次不变','调整详情 · 选择处理方式','教练暂不通过','已过第 2 周','已无适用场次','会员暂不调整','会员直接接受']},
  'loop-week4':{module:'kuafu-week-four',states:['结案 · 复测建议','详情 · 去复测或不再提醒','第 4 周阶段总结','暂无训练记录','今天 · 已关闭提醒']},
 };
@@ -3969,7 +3978,7 @@ function liveRules(id){
   : id==='loop-training-start'
   ? ['业务规则','结束与恢复','查验场景']
   : id==='loop-kuafu-cycle'
-  ? ['交互流程','业务规则']
+  ? ['页面入口','交互流程','业务规则','原型查验']
   : id==='loop-week2'
   ? ['界面布局','功能设计','交互流程','改期与跳过','异常处理']
   : ['界面布局','功能设计','交互流程','异常处理'];
@@ -4175,7 +4184,7 @@ const enrollmentScenes=[
  ['双设备 · 自选评估','enrollmentNoAssessment'],
  ['仅体测仪','enrollmentBodyOnlyVenue'],
  ['仅 MotionStation','enrollmentMotionOnlyVenue'],
- ['无评估设备','enrollmentNoDevices'],
+ ['无评估设备 · 我的入口','enrollmentNoDevices'],
  ['双设备 · 已做体测 1/2','enrollmentFlow'],
  ['体测报告 · 1/2','enrollmentBody'],
  ['练前评估报告 · 1/2','enrollmentMotionFirst'],
@@ -4267,18 +4276,45 @@ function reviewPair(href){
    p.set('resume',run);staff({scene:'recovery',resume:run});
  }else if(!coach)return null;
  p.set('run',run);
- return {href:current.href,origin:current.origin,run,links,buttons,deadline:v==='5'&&(scene==='weekTwo'||module==='kuafu-week-two')};
+ return {href:current.href,origin:current.origin,run,links,buttons,cycle:module==='kuafu-cycle',deadline:v==='5'&&(scene==='weekTwo'||module==='kuafu-week-two')};
 }
+let stopReviewTools;
 function reviewTools(pair,frame,screen){
  const bar=document.createElement('div');bar.dataset.reviewTools='true';
  bar.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:5px;max-width:390px;margin:0 auto 9px;font-size:12px';
  for(const [label,href] of pair.links){
    const a=document.createElement('a');a.href=href;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener';a.style.marginRight='6px';bar.append(a);
  }
+ const stateButtons=new Map();
  for(const [label,cmd] of [...pair.buttons,['重置场景','reset']]){
    const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='font-size:12px;padding:4px 7px';
-   b.onclick=()=>cmd==='reset'?startFrame():frame.contentWindow?.postMessage('visbody:'+pair.run+':'+cmd,pair.origin);
+   const send=()=>frame.contentWindow?.postMessage('visbody:'+pair.run+':'+cmd,pair.origin);
+   b.onclick=()=>cmd==='reset'?startFrame():send();
+   if(pair.cycle&&cmd!=='reset'){
+     b.disabled=true;
+     stateButtons.set(cmd,b);
+   }
    bar.append(b);
+ }
+ if(pair.cycle){
+   const status=document.createElement('span');
+   status.setAttribute('role','status');status.textContent='正在连接会员预览…';
+   bar.append(status);
+   const prefix='visbody:'+pair.run+':cycle-state:';
+   const receive=event=>{
+     if(event.source!==frame.contentWindow||event.origin!==pair.origin||
+       typeof event.data!=='string'||!event.data.startsWith(prefix))return;
+     const [message,enabled]=event.data.slice(prefix.length).split('|');
+     status.textContent=message;
+     const commands=new Set((enabled||'').split(','));
+     for(const [cmd,button] of stateButtons){
+       button.disabled=!commands.has(cmd);
+       button.title=button.disabled?message:'';
+     }
+   };
+   window.addEventListener('message',receive);
+   frame.addEventListener('load',()=>frame.contentWindow?.postMessage('visbody:'+pair.run+':cycle-state',pair.origin),{once:true});
+   stopReviewTools=()=>window.removeEventListener('message',receive);
  }
  if(pair.deadline)bar.append('演示时钟约 15 秒后到期');
  screen.before(bar);
@@ -4290,7 +4326,7 @@ function reviewTools(pair,frame,screen){
  requestAnimationFrame(fit);
 }
 function startFrame(){
- clearInterval(timer);readyMark=null;
+ clearInterval(timer);stopReviewTools?.();stopReviewTools=null;readyMark=null;
  const admin=side==='admin',screen=$('screen'),external=$('external'),help=$('help');
  screen.className='screen'+(admin?' admin':'');
  screen.replaceChildren();help.textContent='';
@@ -4306,6 +4342,7 @@ function startFrame(){
    return;
  }
  external.href=href;
+ if(pair?.cycle)external.hidden=true;
  external.textContent=admin?'独立打开后台 ↗':pair?'独立预览 ↗':side==='coach'?'独立打开教练端 ↗':'独立打开 Flutter ↗';
  const frame=document.createElement('iframe');
  frame.title=admin?'内容运营后台':side==='coach'?'Visbody 教练端 Flutter 原型':'Visbody Flutter 实际原型';

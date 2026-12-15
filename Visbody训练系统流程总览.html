@@ -151,7 +151,7 @@
         <text class="detail" x="867" y="172">按本店设备选择体测或练前评估</text>
         <polygon class="decision" points="867,213 993,252 867,291 741,252"/>
         <text class="label" x="867" y="259">手机已申请？</text>
-        <text class="edge-label" x="563" y="242">否 · 可以直接开练</text>
+        <text class="edge-label" x="563" y="242">否 · 按门店训练设备开放</text>
         <text class="edge-label" x="893" y="308">是</text>
         <rect class="node" x="651" y="314" width="432" height="66" rx="13"/>
         <text class="label" x="867" y="342">夸父生成方案 → 教练首审</text>
@@ -172,7 +172,7 @@
 
   <section id="assessment" class="panel">
     <h2>评估与首份计划</h2>
-    <p>「今天」提供首次引导，直接开练并保存后收起。以后从「训练 → 我的计划」或「我的 → 健康与评估」随时进入训练评估。原体测训练大纲继续独立运行。手机 App 只读取已授权的有效报告，会员在统一申请页点击「生成夸父训练计划」才提交教练。</p>
+    <p>「今天」按门店设备提供首次引导。有 MotionStation 时可直接开练，首次训练保存后收起。所有门店均可从「我的 → 健康与评估 → 训练评估与夸父计划」查看当前状态。原体测训练大纲继续独立运行。手机 App 只读取已授权的有效报告，会员在统一申请页点击「生成夸父训练计划」才提交教练。</p>
     <details class="entry-flow"><summary>查看流程图 · 练前评估与健康档案</summary><figure class="enrollment-flow"><figcaption>从选择练前评估到返回手机申请页</figcaption>
 <svg class="enrollment-flowchart" viewBox="0 0 520 720" role="img" aria-label="健康档案校验、评估准备、设备连接、完成评估与申请计划">
 <defs><marker id="motion-health-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47698d"/></marker></defs>
@@ -218,7 +218,7 @@
 <rect class="flow-terminal" x="150" y="5" width="220" height="44" rx="22"/>
 <text x="260" y="32">绑定门店，进入「今天」</text>
 <polygon class="flow-choice" points="260,68 342,104 260,140 178,104"/>
-<text x="260" y="109">会员选择</text>
+<text x="260" y="109">有设备时自选</text>
 <rect class="flow-step" x="24" y="165" width="218" height="54" rx="9"/>
 <text x="133" y="187">训练评估</text>
 <text x="133" y="207">按本店设备任选一项</text>
@@ -227,14 +227,14 @@
 <text x="391" y="207">首次保存后收起首页引导</text>
 <rect class="flow-step" x="286" y="253" width="210" height="60" rx="9"/>
 <text x="391" y="278">训练 → 我的计划</text>
-<text x="391" y="298">我的 → 健康与评估</text>
+<text x="391" y="298">或「我的」的固定入口</text>
 <rect class="flow-step" x="24" y="253" width="218" height="60" rx="9"/>
 <text x="133" y="278">查看当前评估结果</text>
 <text x="133" y="298">可选择再做另一项</text>
 <polygon class="flow-choice" points="133,345 242,387 133,429 24,387"/>
 <text x="133" y="392">评估有效吗？</text>
 <rect class="flow-terminal" x="293" y="361" width="210" height="52" rx="26"/>
-<text x="398" y="382">可直接训练</text>
+<text x="398" y="382">保留评估状态</text>
 <text x="398" y="402">暂不生成计划</text>
 <rect class="flow-step" x="24" y="456" width="218" height="58" rx="9"/>
 <text x="133" y="480">手机展示申请依据</text>
@@ -249,12 +249,12 @@
 <text x="133" y="701">提交教练审核</text>
 <rect class="flow-terminal" x="293" y="660" width="210" height="52" rx="26"/>
 <text x="398" y="681">保留待审状态</text>
-<text x="398" y="701">日常训练照常</text>
+<text x="398" y="701">可查看申请进度</text>
 <rect class="flow-terminal" x="15" y="747" width="236" height="54" rx="27"/>
 <text x="133" y="769">收到第 1 周训练计划</text>
 <text x="133" y="789">按排期训练</text>
 <text class="flow-label" x="133" y="139">开始评估</text>
-<text class="flow-label" x="391" y="139">直接开练</text>
+<text class="flow-label" x="391" y="139">有 MotionStation 时</text>
 <text class="flow-label" x="409" y="242">以后想生成计划</text>
 <text class="flow-label" x="267" y="377">否</text>
 <text class="flow-label" x="153" y="449">是</text>
@@ -309,7 +309,7 @@
     <p>明显疼、疼 · 肿或部位含「其他」时全局暂缓。独立动作按该动作判断。设备自由训练没有动作清单，有生效限制时暂停开练。</p>
     <p class="links">
       <a href="训练板块需求文档.html#app/loop-training-start/3">查看统一开练和恢复需求</a>
-      <a href="http://127.0.0.1:8811/?module=training-start&amp;static=1&amp;v=3">在 8811 看局部暂缓与恢复</a>
+      <a href="training-web/index.html?module=training-start&amp;static=1&amp;v=3">查看局部暂缓与恢复</a>
     </p>
   </section>
 
